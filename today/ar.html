@@ -3,437 +3,933 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#F5F5F7">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="theme-color" content="#f7f4ee">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
 <title>جولدن تتش — اليوم</title>
 <style>
+/* ─── الخط: Noto Sans Arabic (عالم "محايد، يومي" من rtl.md) ─── */
 @font-face{font-family:'NotoAr';src:url('fonts/NotoSansArabic-400.woff2') format('woff2');font-weight:400;font-display:swap}
 @font-face{font-family:'NotoAr';src:url('fonts/NotoSansArabic-500.woff2') format('woff2');font-weight:500;font-display:swap}
 @font-face{font-family:'NotoAr';src:url('fonts/NotoSansArabic-600.woff2') format('woff2');font-weight:600;font-display:swap}
-@font-face{font-family:'NotoAr';src:url('fonts/NotoSansArabic-700.woff2') format('woff2');font-weight:700;font-display:swap}
 
-/* ═══════════ TOKENS ═══════════ */
+/* ═══════════════════════════════════════════════════════════════
+   Golden Touch — توكنز unslop
+   الاتجاه: هادية، دقيقة، دافية قليلاً
+   العالم: ورشة تجهيز أعراس — خشب، قماش، نحاس، ضوء دافئ
+   الرمادي: warm (مش graphite بارد)
+   ═══════════════════════════════════════════════════════════════ */
+
 :root{
-  /* surface */
-  --bg:#F5F5F7; --surface:#FFFFFF; --surface-2:#FAFAFC; --scrim:rgba(0,0,0,.32);
-  /* ink */
-  --ink-1:#1D1D1F; --ink-2:#55555A; --ink-3:#8A8A8E; --ink-4:#C7C7CC;
-  --sep:rgba(60,60,67,.12);
-  /* semantic — one meaning each */
-  --critical:#D70015;  --critical-bg:#FFF1F1;   /* late / blocking */
-  --attention:#B25000; --attention-bg:#FFF6EC;  /* due today / soon */
-  --success:#1D7A3E;   --success-bg:#EEF8F1;    /* done / paid */
-  --accent:#0071E3;    --accent-bg:#EAF3FE;     /* the one action */
-  --wa:#1F9D55;
-  /* space (4pt) */
-  --s1:4px; --s2:8px; --s3:12px; --s4:16px; --s5:20px; --s6:24px; --s8:32px; --s10:40px; --s12:48px;
-  /* radius */
-  --r-sm:10px; --r-md:14px; --r-lg:20px; --r-pill:999px;
-  /* type */
-  --t-display:34px; --t-title:22px; --t-head:17px; --t-body:16px; --t-sub:14px; --t-cap:12px;
-  --lh-ar:1.55; --lh-en:1.4;
-  /* motion */
-  --ease:cubic-bezier(.2,.7,.2,1); --dur:200ms;
-  /* touch */
-  --hit:48px;
-  --shadow-1:0 1px 2px rgba(0,0,0,.04),0 1px 1px rgba(0,0,0,.02);
-  --shadow-sheet:0 -8px 40px rgba(0,0,0,.12);
-  --col:680px;
+  /* ── الأسطح (Warm ramp) ── */
+  --bg:            #f7f4ee;
+  --surface:       #fdfbf7;
+  --raised:        #efe9df;
+
+  /* ── النص: 3 أدوار بس ── */
+  --ink-1:         #1f1b16;
+  --ink-2:         #5e554a;
+  --ink-3:         #7b7266;
+
+  /* ── الفاصل ── */
+  --hairline:      rgba(31,27,22,.08);
+  --hairline-soft: rgba(31,27,22,.05);
+
+  /* ── معنى واحد لكل لون ── */
+  --critical:      #c2413a;
+  --attention:     #a8622a;
+  --success:       #3d7a4f;
+
+  /* ── الأكسنت: نحاس من عالم الورشة ── */
+  --copper:        #a86b47;
+  --copper-ink:    #8a5637;
+
+  /* ── النطاقات ── */
+  --r-xs: 4px;
+  --r-sm: 6px;
+  --r-md: 10px;
+  --r-lg: 14px;
+
+  /* ── المسافات: 4px grid ── */
+  --s1: 4px;  --s2: 8px;  --s3: 12px; --s4: 16px;
+  --s5: 20px; --s6: 24px; --s8: 32px; --s10: 40px;
+  --s12: 48px; --s16: 64px;
+
+  /* ── الخط: مقياس مصغّر، وزن 400/500/600 ── */
+  --t-cap:     12px;
+  --t-sub:     13px;
+  --t-body:    15px;
+  --t-lead:    17px;
+  --t-head:    20px;
+  --t-title:   26px;
+  --t-display: 34px;
+
+  /* ── الحركة: منحنى واحد ── */
+  --ease: cubic-bezier(.22,1,.36,1);
+  --fast: 140ms;
+  --mid:  200ms;
+  --slow: 320ms;
+
+  /* ── اللمس ── */
+  --hit: 48px;
+  --col: 660px;
 }
-*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+
+/* ═══ العربي: صفر tracking، سطور أوسع ═══ */
+html[lang=ar]{
+  --t-cap:     13px;
+  --t-sub:     14px;
+  --t-body:    16px;
+  --t-lead:    17px;
+  --t-head:    20px;
+  --t-title:   25px;
+  --t-display: 33px;
+}
+html[lang=ar] *{ letter-spacing: 0 !important; }
+html[lang=ar] body{ line-height: 1.7; }
+html[lang=ar] h1{ line-height: 1.35 !important; }
+html[lang=ar] .task-t,
+html[lang=ar] .ev-name{ line-height: 1.5; }
+
+
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
 html{-webkit-text-size-adjust:100%}
-body{background:var(--bg);color:var(--ink-1);
-  font-family:'NotoAr',-apple-system,BlinkMacSystemFont,'SF Pro Text',system-ui,sans-serif;
-  font-size:var(--t-body);line-height:var(--lh-en);-webkit-font-smoothing:antialiased;
-  padding:env(safe-area-inset-top) env(safe-area-inset-right) 0 env(safe-area-inset-left)}
-html[lang=ar] body{line-height:var(--lh-ar)}
+body{
+  background:var(--bg);color:var(--ink-1);
+  font-family:'NotoAr',-apple-system,BlinkMacSystemFont,system-ui,sans-serif;
+  font-size:var(--t-body);line-height:1.55;
+  -webkit-font-smoothing:antialiased;
+  padding-bottom:env(safe-area-inset-bottom);
+}
 bdi{unicode-bidi:isolate}
 .num{font-variant-numeric:tabular-nums;direction:ltr;unicode-bidi:isolate;display:inline-block}
-button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
-a{color:inherit;text-decoration:none}
-:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:var(--r-sm)}
-.wrap{max-width:var(--col);margin:0 auto;padding:0 var(--s5) calc(var(--s12) + env(safe-area-inset-bottom))}
 
-/* ═══ header ═══ */
-header{padding:var(--s6) 0 var(--s2)}
-.bar{display:flex;align-items:center;justify-content:space-between;min-height:var(--hit)}
-.brand{font-size:var(--t-sub);font-weight:600;color:var(--ink-2)}
-.brand span{color:var(--ink-3);font-weight:400}
-.lang{min-width:var(--hit);height:44px;padding:0 var(--s3);border-radius:var(--r-pill);background:var(--surface);
-  box-shadow:var(--shadow-1);font-size:var(--t-sub);font-weight:600;color:var(--ink-2);display:inline-flex;align-items:center;justify-content:center}
-.date{font-size:var(--t-sub);color:var(--ink-3);font-weight:500;margin-top:var(--s4)}
-h1{font-size:var(--t-display);font-weight:700;letter-spacing:-.02em;line-height:1.15;margin-top:var(--s1)}
-html[lang=ar] h1{letter-spacing:0;line-height:1.3}
-
-/* ═══ progress ═══ */
-.prog{display:flex;align-items:center;gap:var(--s3);margin-top:var(--s4)}
-.prog-track{flex:1;height:6px;border-radius:var(--r-pill);background:rgba(0,0,0,.07);overflow:hidden}
-.prog-fill{height:100%;width:0;background:var(--success);border-radius:inherit;transition:width 400ms var(--ease)}
-.prog-txt{font-size:var(--t-sub);color:var(--ink-2);font-weight:500;white-space:nowrap}
-
-/* ═══ summary — one card, three facts, no repetition ═══ */
-.sum{display:grid;grid-template-columns:repeat(3,1fr);background:var(--surface);border-radius:var(--r-lg);
-  box-shadow:var(--shadow-1);margin-top:var(--s6);overflow:hidden}
-.sum>div{padding:var(--s4) var(--s4)}
-.sum>div+div{border-inline-start:1px solid var(--sep)}
-.sum .k{font-size:var(--t-cap);color:var(--ink-3);font-weight:500}
-.sum .v{font-size:var(--t-title);font-weight:700;letter-spacing:-.02em;margin-top:2px;line-height:1.2}
-.sum .u{font-size:var(--t-cap);color:var(--ink-3);font-weight:500}
-.sum .crit .k,.sum .crit .v{color:var(--critical)}
-
-/* ═══ sections ═══ */
-.sec{margin-top:var(--s8)}
-.sec-h{display:flex;align-items:baseline;justify-content:space-between;padding:0 var(--s1);margin-bottom:var(--s3)}
-.sec-t{font-size:var(--t-title);font-weight:700;letter-spacing:-.015em}
-html[lang=ar] .sec-t{letter-spacing:0}
-.sec-c{font-size:var(--t-sub);color:var(--ink-3)}
-
-/* ═══ focus card (first open task) ═══ */
-.focus{background:var(--surface);border-radius:var(--r-lg);box-shadow:var(--shadow-1);padding:var(--s5);
-  position:relative;transition:opacity var(--dur) var(--ease),transform var(--dur) var(--ease)}
-.focus .eyebrow{font-size:var(--t-cap);font-weight:600;color:var(--accent);letter-spacing:.02em}
-.focus .ft{font-size:var(--t-head);font-weight:600;margin-top:var(--s1);line-height:1.4}
-.focus .fs{font-size:var(--t-sub);color:var(--ink-2);margin-top:var(--s1)}
-.focus .famt{font-size:28px;font-weight:700;letter-spacing:-.02em;margin-top:var(--s3)}
-.focus .famt small{font-size:var(--t-sub);color:var(--ink-3);font-weight:500;margin-inline-start:4px}
-.focus .row{display:flex;gap:var(--s2);margin-top:var(--s4)}
-.btn{flex:1;min-height:var(--hit);border-radius:var(--r-md);font-size:var(--t-body);font-weight:600;
-  display:inline-flex;align-items:center;justify-content:center;gap:var(--s2);
-  transition:background var(--dur) var(--ease),transform 120ms var(--ease),opacity var(--dur)}
-.btn:active{transform:scale(.98)}
-.btn.primary{background:var(--accent);color:#fff}
-.btn.wa{background:var(--wa);color:#fff}
-.btn.soft{background:var(--accent-bg);color:var(--accent)}
-.btn.ok{background:var(--success-bg);color:var(--success)}
-.btn.ghost{background:rgba(0,0,0,.05);color:var(--ink-1)}
-@media(hover:hover){.btn.primary:hover,.btn.wa:hover{opacity:.9}.btn.soft:hover,.btn.ok:hover,.btn.ghost:hover{filter:brightness(.97)}}
-.btn svg{width:18px;height:18px}
-
-/* ═══ task list (inset grouped, Things-like) ═══ */
-.list{background:var(--surface);border-radius:var(--r-lg);box-shadow:var(--shadow-1);overflow:hidden}
-.item{display:flex;align-items:center;gap:var(--s3);min-height:64px;padding:var(--s3) var(--s4);position:relative;
-  transition:background var(--dur) var(--ease),opacity var(--dur) var(--ease)}
-.item+.item::before{content:"";position:absolute;top:0;inset-inline-start:60px;inset-inline-end:0;border-top:1px solid var(--sep)}
-.item.ev+.item.ev::before{inset-inline-start:76px}
-@media(hover:hover){.item:hover{background:var(--surface-2)}}
-.item:active{background:#F0F0F3}
-.check{flex:none;width:var(--hit);height:var(--hit);margin:-8px;margin-inline-end:-4px;display:grid;place-items:center;border-radius:50%}
-.check i{width:24px;height:24px;border-radius:50%;border:2px solid var(--ink-4);display:grid;place-items:center;
-  transition:all var(--dur) var(--ease)}
-.check i svg{width:14px;height:14px;opacity:0;transform:scale(.6);transition:all var(--dur) var(--ease)}
-.item[data-sev="3"] .check i{border-color:var(--critical)}
-.item[data-sev="2"] .check i{border-color:var(--attention)}
-.item.done .check i{background:var(--success);border-color:var(--success)}
-.item.done .check i svg{opacity:1;transform:scale(1)}
-.body{flex:1;min-width:0;text-align:start;padding:var(--s1) 0}
-.it{font-size:var(--t-body);font-weight:600;line-height:1.35;overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
-.is{font-size:var(--t-sub);color:var(--ink-3);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.is .crit{color:var(--critical);font-weight:500}.is .att{color:var(--attention);font-weight:500}
-.amt{flex:none;font-size:var(--t-body);font-weight:600;color:var(--ink-1)}
-.chev{flex:none;width:8px;color:var(--ink-4)}
-html[dir=rtl] .chev{transform:scaleX(-1)}
-.item.done .it{color:var(--ink-3);text-decoration:line-through;text-decoration-color:var(--ink-4)}
-.item.done .amt,.item.done .is{color:var(--ink-4)}
-.item.leaving{opacity:0}
-
-.done-h{display:flex;align-items:center;gap:var(--s2);min-height:var(--hit);padding:0 var(--s1);margin-top:var(--s4);
-  font-size:var(--t-sub);color:var(--ink-3);font-weight:600;width:100%}
-.done-h svg{width:12px;transition:transform var(--dur) var(--ease)}
-.done-h[aria-expanded=true] svg{transform:rotate(90deg)}
-html[dir=rtl] .done-h[aria-expanded=false] svg{transform:scaleX(-1)}
-
-.empty{background:var(--surface);border-radius:var(--r-lg);box-shadow:var(--shadow-1);padding:var(--s8) var(--s5);text-align:center}
-.empty .ic{width:56px;height:56px;border-radius:50%;background:var(--success-bg);color:var(--success);display:grid;place-items:center;margin:0 auto var(--s3)}
-.empty .ic svg{width:28px}
-.empty b{display:block;font-size:var(--t-head)}
-.empty span{font-size:var(--t-sub);color:var(--ink-3)}
-
-/* events */
-.grp{font-size:var(--t-cap);font-weight:600;color:var(--ink-3);margin:var(--s5) var(--s1) var(--s2)}
-.grp:first-child{margin-top:0}
-.cal{flex:none;width:48px;text-align:center}
-.cal b{display:block;font-size:20px;font-weight:700;line-height:1.1}
-.cal span{display:block;font-size:11px;color:var(--ink-3);font-weight:500}
-.cal.soon b{color:var(--critical)}
-.tag{font-size:var(--t-cap);font-weight:600;padding:2px var(--s2);border-radius:var(--r-pill);white-space:nowrap}
-.tag.overdue{background:var(--critical-bg);color:var(--critical)}
-.tag.due_today,.tag.due_soon{background:var(--attention-bg);color:var(--attention)}
-.tag.paid{background:var(--success-bg);color:var(--success)}
-.tag.later{color:var(--ink-3);padding:0}
-.ev-r{flex:none;display:flex;flex-direction:column;align-items:flex-end;gap:2px}
-
-footer{margin-top:var(--s10);font-size:var(--t-cap);color:var(--ink-3);text-align:center;line-height:1.7}
-
-/* ═══ sheet ═══ */
-.scrim{position:fixed;inset:0;background:var(--scrim);opacity:0;pointer-events:none;transition:opacity var(--dur) var(--ease);z-index:40}
-.scrim.on{opacity:1;pointer-events:auto}
-.sheet{position:fixed;inset-inline:0;bottom:0;margin:0 auto;max-width:var(--col);z-index:50;background:var(--surface);
-  border-radius:var(--r-lg) var(--r-lg) 0 0;box-shadow:var(--shadow-sheet);
-  padding:var(--s2) var(--s5) calc(var(--s5) + env(safe-area-inset-bottom));
-  transform:translateY(100%);transition:transform 260ms var(--ease);max-height:88vh;overflow:auto;visibility:hidden}
-.sheet.on{transform:none;visibility:visible}
-.grab{width:36px;height:5px;border-radius:3px;background:var(--ink-4);margin:0 auto var(--s4)}
-.sh-top{display:flex;align-items:flex-start;justify-content:space-between;gap:var(--s3)}
-.sh-t{font-size:var(--t-title);font-weight:700;line-height:1.3}
-.sh-s{font-size:var(--t-sub);color:var(--ink-3);margin-top:2px}
-.x{flex:none;width:36px;height:36px;border-radius:50%;background:rgba(0,0,0,.06);display:grid;place-items:center;color:var(--ink-2)}
-.x svg{width:14px}
-.pay{margin-top:var(--s5)}
-.pay-bar{height:8px;border-radius:var(--r-pill);background:rgba(0,0,0,.07);overflow:hidden;display:flex}
-.pay-bar i{background:var(--success);transition:width 400ms var(--ease)}
-.kv{margin-top:var(--s4);border-radius:var(--r-md);background:var(--surface-2);border:1px solid var(--sep)}
-.kv div{display:flex;justify-content:space-between;gap:var(--s3);padding:var(--s3) var(--s4);font-size:var(--t-sub)}
-.kv div+div{border-top:1px solid var(--sep)}
-.kv dt{color:var(--ink-3)} .kv dd{font-weight:600;text-align:end;min-width:0;overflow-wrap:anywhere}
-.kv dd.crit{color:var(--critical)} .kv dd.ok{color:var(--success)}
-.acts{display:grid;grid-template-columns:1fr 1fr;gap:var(--s2);margin-top:var(--s5)}
-.acts .full{grid-column:1/-1}
-
-/* toast */
-.toast{position:fixed;left:50%;bottom:calc(var(--s5) + env(safe-area-inset-bottom));z-index:60;
-  transform:translate(-50%,16px);opacity:0;pointer-events:none;transition:all var(--dur) var(--ease);
-  background:#1D1D1F;color:#fff;border-radius:var(--r-pill);padding:0 var(--s2) 0 var(--s5);min-height:var(--hit);
-  display:flex;align-items:center;gap:var(--s3);font-size:var(--t-sub);font-weight:500;box-shadow:0 8px 24px rgba(0,0,0,.2)}
-html[dir=rtl] .toast{padding:0 var(--s5) 0 var(--s2)}
-.toast.on{opacity:1;transform:translate(-50%,0);pointer-events:auto}
-.toast button{color:#6CB4FF;font-weight:600;min-height:40px;padding:0 var(--s3)}
-
-@media(max-width:600px){
-  :root{--t-display:30px;--t-title:20px}
-  .wrap{padding-inline:var(--s4)}
-  header{padding-top:var(--s3)}
-  .sum>div{padding:var(--s3)}
-  .sum .v{font-size:19px}
+.wrap{
+  max-width:var(--col);margin:0 auto;
+  padding-inline:var(--s5);
+  padding-top:calc(var(--s8) + env(safe-area-inset-top));
 }
-@media(min-width:1024px){ :root{--t-display:40px} header{padding-top:var(--s10)} }
-@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* ═══ المرحلة 6 · التخطيط: رأس هادي ═══ */
+.top{
+  display:flex;align-items:center;justify-content:space-between;
+  gap:var(--s4);margin-bottom:var(--s6);
+}
+.brand{font-size:var(--t-sub);font-weight:600;color:var(--ink-1)}
+.brand em{font-style:normal;color:var(--ink-3);font-weight:400}
+.langbtn{
+  font-family:inherit;font-size:var(--t-cap);font-weight:500;
+  color:var(--ink-2);background:var(--surface);
+  border:1px solid var(--hairline);border-radius:var(--r-sm);
+  padding:var(--s2) var(--s3);cursor:pointer;
+  min-width:var(--hit);min-height:36px;
+  transition:background var(--fast) var(--ease),color var(--fast) var(--ease);
+}
+.langbtn:hover{background:var(--raised);color:var(--ink-1)}
+.langbtn:focus-visible{outline:2px solid var(--copper);outline-offset:2px}
+
+.date{font-size:var(--t-cap);color:var(--ink-3);margin-bottom:var(--s2)}
+h1{
+  font-size:var(--t-display);font-weight:600;
+  line-height:1.15;color:var(--ink-1);
+  margin-bottom:var(--s3);
+}
+
+/* ═══ المرحلة 7 · شريط التقدّم ═══ */
+.prog{display:flex;align-items:center;gap:var(--s3);margin-bottom:var(--s6)}
+.prog-track{
+  flex:1;height:4px;background:var(--raised);
+  border-radius:var(--r-xs);overflow:hidden;
+}
+.prog-fill{
+  height:100%;width:0;background:var(--success);
+  border-radius:var(--r-xs);
+  transition:width var(--slow) var(--ease);
+}
+.prog-label{
+  font-size:var(--t-cap);color:var(--ink-3);
+  white-space:nowrap;font-variant-numeric:tabular-nums;
+}
+
+/* ═══════════════════════════════════════════════════════
+   المرحلة 8 · اللحظة: كرت «ابدأ من هون»
+   هو الوحيد اللي بياخد لون وثقل — الباقي كله هادي
+   ═══════════════════════════════════════════════════════ */
+.focus{
+  background:var(--surface);
+  border:1px solid var(--hairline);
+  border-radius:var(--r-lg);
+  padding:var(--s5);
+  margin-bottom:var(--s8);
+  position:relative;
+  /* التوقيع: خيط نحاسي رفيع على الحافة */
+  border-inline-start:2px solid var(--copper);
+}
+.focus[hidden]{display:none}
+.eyebrow{
+  font-size:var(--t-cap);font-weight:500;
+  color:var(--copper-ink);
+  margin-bottom:var(--s2);
+}
+.focus-t{
+  font-size:var(--t-lead);font-weight:600;
+  line-height:1.45;color:var(--ink-1);
+  margin-bottom:var(--s1);
+}
+.focus-s{
+  font-size:var(--t-sub);color:var(--ink-2);
+  line-height:1.55;margin-bottom:var(--s4);
+}
+.focus-amt{
+  font-size:var(--t-title);font-weight:600;
+  color:var(--ink-1);margin-bottom:var(--s4);
+  font-variant-numeric:tabular-nums;
+}
+.focus-amt small{
+  font-size:var(--t-sub);font-weight:400;
+  color:var(--ink-3);margin-inline-start:var(--s1);
+}
+.focus-acts{display:flex;gap:var(--s2);align-items:stretch}
+.focus-acts .btn-ghost{flex:0 0 auto;min-width:104px}
+
+/* ═══ المرحلة 3 · أزرار: فعل واحد بارز ═══ */
+.btn{
+  font-family:inherit;font-size:var(--t-sub);font-weight:500;
+  border-radius:var(--r-md);cursor:pointer;
+  padding:0 var(--s4);min-height:44px;
+  display:inline-flex;align-items:center;justify-content:center;
+  gap:var(--s2);border:1px solid transparent;
+  transition:background var(--fast) var(--ease),
+             border-color var(--fast) var(--ease),
+             color var(--fast) var(--ease);
+  text-decoration:none;
+}
+.btn:focus-visible{outline:2px solid var(--copper);outline-offset:2px}
+.btn:active{transform:scale(.98)}
+
+/* الزر الأساسي: نحاس — الأكسنت الوحيد */
+.btn-primary{background:var(--copper);color:#fff;flex:1}
+.btn-primary:hover{background:var(--copper-ink)}
+
+/* الزر الثانوي: سطحي بهايرلاين */
+.btn-ghost{background:var(--raised);color:var(--ink-1);border-color:var(--hairline)}
+.btn-ghost:hover{background:var(--surface)}
+
+/* ═══ المرحلة 2 · العناوين ═══ */
+.sec-h{
+  display:flex;align-items:baseline;justify-content:space-between;
+  gap:var(--s3);margin-bottom:var(--s3);
+}
+.sec-t{font-size:var(--t-head);font-weight:600;color:var(--ink-1)}
+.sec-c{font-size:var(--t-cap);color:var(--ink-3);font-variant-numeric:tabular-nums}
+
+/* ═══ المرحلة 6 · القوائم: inset-grouped، هادية ═══ */
+.group{
+  background:var(--surface);
+  border:1px solid var(--hairline);
+  border-radius:var(--r-lg);
+  overflow:hidden;
+  margin-bottom:var(--s8);
+}
+.group:last-of-type{margin-bottom:var(--s6)}
+
+/* صف المهمة */
+.task{
+  display:flex;align-items:flex-start;gap:var(--s3);
+  padding:var(--s4);
+  border-bottom:1px solid var(--hairline-soft);
+  cursor:pointer;
+  transition:background var(--fast) var(--ease);
+}
+.task:last-child{border-bottom:0}
+.task:hover{background:var(--raised)}
+.task:focus-visible{outline:2px solid var(--copper);outline-offset:-2px}
+.task.done{opacity:.45}
+
+/* التوقيع: خيط نحاسي على الصفوف المتأخرة */
+.task.crit{box-shadow:inset 3px 0 0 var(--copper)}
+html[dir=rtl] .task.crit{box-shadow:inset -3px 0 0 var(--copper)}
+
+/* مربع الاختيار: 48px منطقة لمس، دايرة 22 */
+.chk{
+  flex-shrink:0;width:var(--hit);height:var(--hit);
+  display:flex;align-items:center;justify-content:center;
+  margin:calc(var(--s1) * -1) 0 calc(var(--s1) * -1) calc(var(--s4) * -1);
+  background:none;border:0;cursor:pointer;padding:0;
+  border-radius:var(--r-md);
+}
+html[dir=ltr] .chk{margin:calc(var(--s1)*-1) calc(var(--s4)*-1) calc(var(--s1)*-1) 0}
+.chk i{
+  width:22px;height:22px;border-radius:50%;
+  border:1.5px solid var(--hairline);
+  background:var(--surface);
+  display:flex;align-items:center;justify-content:center;
+  transition:background var(--fast) var(--ease),border-color var(--fast) var(--ease);
+}
+.chk i::after{
+  content:'';width:9px;height:5px;
+  border-left:2px solid #fff;border-bottom:2px solid #fff;
+  transform:rotate(-45deg) translateY(-1px) scale(0);
+  opacity:0;
+  transition:opacity var(--fast) var(--ease),transform var(--fast) var(--ease);
+}
+.task.done .chk i{background:var(--success);border-color:var(--success)}
+.task.done .chk i::after{opacity:1;transform:rotate(-45deg) translateY(-1px) scale(1)}
+.chk:focus-visible i{outline:2px solid var(--copper);outline-offset:3px}
+
+.task-body{flex:1;min-width:0}
+.task-t{
+  font-size:var(--t-body);font-weight:500;
+  color:var(--ink-1);line-height:1.45;
+}
+.task-s{
+  font-size:var(--t-sub);color:var(--ink-3);
+  line-height:1.5;margin-top:2px;
+}
+.task-right{
+  text-align:end;flex-shrink:0;
+  display:flex;flex-direction:column;align-items:flex-end;
+  gap:2px;
+}
+.task-amt{
+  font-size:var(--t-body);font-weight:600;
+  color:var(--ink-1);font-variant-numeric:tabular-nums;
+  white-space:nowrap;
+}
+.task-tag{
+  font-size:var(--t-cap);font-weight:500;
+  white-space:nowrap;
+}
+.tag-crit{color:var(--critical)}
+.tag-attn{color:var(--attention)}
+.tag-mute{color:var(--ink-3)}
+.tag-ok{color:var(--success)}
+
+/* ═══ المناسبات ═══ */
+.grp-label{
+  font-size:var(--t-cap);font-weight:500;
+  color:var(--ink-3);
+  margin:0 0 var(--s2);
+  padding-inline-start:var(--s1);
+}
+.grp-label:not(:first-child){margin-top:var(--s6)}
+
+.ev{
+  display:flex;align-items:center;gap:var(--s4);
+  padding:var(--s3) var(--s4);
+  border-bottom:1px solid var(--hairline-soft);
+  cursor:pointer;
+  transition:background var(--fast) var(--ease);
+}
+.ev:last-child{border-bottom:0}
+.ev:hover{background:var(--raised)}
+.ev:focus-visible{outline:2px solid var(--copper);outline-offset:-2px}
+
+.ev-date{
+  flex-shrink:0;width:44px;text-align:center;
+}
+.ev-d{
+  font-size:var(--t-head);font-weight:600;
+  line-height:1;color:var(--ink-1);
+  font-variant-numeric:tabular-nums;
+}
+.ev-m{
+  font-size:11px;color:var(--ink-3);
+  margin-top:3px;line-height:1;
+}
+html[lang=ar] .ev-m{font-size:12px}
+
+.ev-main{flex:1;min-width:0}
+.ev-name{
+  font-size:var(--t-body);font-weight:500;
+  color:var(--ink-1);
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  display:block;
+}
+.ev-meta{
+  font-size:var(--t-cap);color:var(--ink-3);
+  margin-top:2px;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+
+.ev-right{
+  text-align:end;flex-shrink:0;
+  display:flex;flex-direction:column;align-items:flex-end;gap:2px;
+}
+.ev-rem{
+  font-size:var(--t-body);font-weight:600;
+  color:var(--ink-1);font-variant-numeric:tabular-nums;
+}
+.ev-rem.zero{color:var(--ink-3);font-weight:400}
+
+/* ═══ الملخّص ═══ */
+.summary{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  background:var(--surface);
+  border:1px solid var(--hairline);
+  border-radius:var(--r-lg);
+  overflow:hidden;
+}
+.sum{padding:var(--s4);border-inline-end:1px solid var(--hairline-soft)}
+.sum:last-child{border-inline-end:0}
+.sum-k{font-size:var(--t-cap);color:var(--ink-3);margin-bottom:var(--s1)}
+.sum-v{
+  font-size:var(--t-lead);font-weight:600;
+  color:var(--ink-1);font-variant-numeric:tabular-nums;
+  line-height:1.2;
+}
+.sum-v small{font-size:var(--t-cap);font-weight:400;color:var(--ink-3);margin-inline-start:2px}
+
+/* ═══ الحالة الفاضية ═══ */
+.empty{padding:var(--s8) var(--s5);text-align:center}
+.empty-t{font-size:var(--t-lead);font-weight:500;color:var(--ink-2)}
+.empty-s{font-size:var(--t-sub);color:var(--ink-3);margin-top:var(--s1)}
+
+/* ═══ «خلصت اليوم» — بينطوي ═══ */
+.done-sec{margin-bottom:var(--s6)}
+.done-sec[hidden]{display:none}
+.done-tog{
+  font-family:inherit;font-size:var(--t-cap);font-weight:500;
+  color:var(--ink-3);background:none;border:0;
+  cursor:pointer;padding:var(--s2) 0;
+  display:flex;align-items:center;gap:var(--s1);
+  min-height:36px;
+}
+.done-tog:hover{color:var(--ink-2)}
+
+/* ═══ التذييل ═══ */
+footer{
+  padding:var(--s6) 0 var(--s10);
+  border-top:1px solid var(--hairline-soft);
+  margin-top:var(--s6);
+}
+.foot{font-size:var(--t-cap);color:var(--ink-3);line-height:1.7}
+.foot b{color:var(--ink-2);font-weight:500}
+
+/* ═══════════════════════════════════════════
+   المرحلة 9 · Sheet من تحت (iOS)
+   ═══════════════════════════════════════════ */
+.scrim{
+  position:fixed;inset:0;background:rgba(31,27,22,.32);
+  visibility:hidden;
+  opacity:0;pointer-events:none;
+  transition:opacity var(--mid) var(--ease);
+  z-index:50;
+}
+.scrim.open{opacity:1;pointer-events:auto;visibility:visible}
+.scrim.open{backdrop-filter:blur(2px)}
+
+.sheet{
+  position:fixed;inset-inline:0;bottom:0;
+  background:var(--surface);
+  border-radius:var(--r-lg) var(--r-lg) 0 0;
+  transform:translateY(100%);
+  visibility:hidden;
+  transition:transform var(--slow) var(--ease),visibility 0s linear var(--slow);
+  z-index:51;max-height:88dvh;overflow-y:auto;
+  padding:var(--s2) var(--s5) calc(var(--s6) + env(safe-area-inset-bottom));
+  box-shadow:0 -4px 24px rgba(31,27,22,.10);
+}
+.sheet.open{transform:translateY(0);visibility:visible;transition:transform var(--slow) var(--ease),visibility 0s}
+.sheet-grab{
+  width:36px;height:4px;background:var(--hairline);
+  border-radius:var(--r-xs);margin:var(--s2) auto var(--s5);
+}
+.sheet-close{
+  position:absolute;inset-inline-end:var(--s4);top:var(--s4);
+  width:32px;height:32px;border-radius:50%;
+  background:var(--raised);border:0;cursor:pointer;
+  font-size:16px;color:var(--ink-2);
+  display:flex;align-items:center;justify-content:center;
+}
+.sheet-h{font-size:var(--t-head);font-weight:600;margin-bottom:var(--s1);padding-inline-end:var(--s10)}
+.sheet-sub{font-size:var(--t-sub);color:var(--ink-3);margin-bottom:var(--s5)}
+
+.kv{
+  background:var(--raised);border-radius:var(--r-md);
+  overflow:hidden;margin-bottom:var(--s4);
+}
+.kv-row{
+  display:flex;justify-content:space-between;align-items:center;
+  gap:var(--s4);padding:var(--s3) var(--s4);
+  border-bottom:1px solid var(--hairline-soft);
+}
+.kv-row:last-child{border-bottom:0}
+.kv-k{font-size:var(--t-sub);color:var(--ink-3)}
+.kv-v{font-size:var(--t-sub);font-weight:500;color:var(--ink-1);text-align:end}
+.kv-v.num{font-variant-numeric:tabular-nums}
+
+.sheet-acts{display:flex;flex-direction:column;gap:var(--s2);margin-top:var(--s4)}
+
+/* ═══ Toast ═══ */
+.toast{
+  position:fixed;bottom:calc(var(--s5) + env(safe-area-inset-bottom));
+  inset-inline:50%;transform:translate(-50%,16px);
+  background:var(--ink-1);color:#fff;
+  border-radius:var(--r-md);
+  padding:var(--s3) var(--s4);
+  font-size:var(--t-sub);
+  display:flex;align-items:center;gap:var(--s3);
+  opacity:0;pointer-events:none;
+  transition:opacity var(--mid) var(--ease),transform var(--mid) var(--ease);
+  z-index:60;box-shadow:0 8px 24px rgba(31,27,22,.18);
+  white-space:nowrap;
+}
+html[dir=rtl] .toast{inset-inline:auto;left:50%;right:auto}
+.toast.show{opacity:1;pointer-events:auto;transform:translate(-50%,0)}
+.toast button{
+  font-family:inherit;font-size:var(--t-sub);font-weight:500;
+  color:#fff;background:none;border:0;cursor:pointer;
+  text-decoration:underline;text-underline-offset:2px;padding:0;
+}
+
+/* ═══ الموبايل: التجربة الأساسية ═══ */
+@media(max-width:640px){
+  .wrap{padding-inline:var(--s4)}
+  h1{font-size:30px}
+  .focus{padding:var(--s4)}
+  .focus-amt{font-size:22px}
+  .focus-acts{flex-direction:column}
+  .btn{min-height:var(--hit)}
+  .task{padding:var(--s3) var(--s3) var(--s3) var(--s4);flex-wrap:nowrap;align-items:flex-start}
+  .task-body{order:1;flex:1}
+  .task-right{
+    order:2;flex-shrink:0;flex-direction:column;
+    align-items:flex-end;gap:3px;
+    margin:0;padding:0;border:0;
+    max-width:38%;
+  }
+  .task-amt{font-size:15px}
+  .task-tag{font-size:11.5px}
+  .ev{padding:var(--s3) var(--s3) var(--s3) var(--s4);gap:var(--s3)}
+  .ev-date{width:38px}
+  .ev-d{font-size:18px}
+  .ev-name{white-space:normal;line-height:1.35;
+    display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;
+    overflow:hidden;font-size:14.5px}
+  .ev-meta{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+    display:none}
+  .ev-right{max-width:34%}
+  .ev-rem{font-size:15px}
+  .ev .task-tag{font-size:11.5px;text-align:end}
+  .summary{grid-template-columns:1fr}
+  .sum{border-inline-end:0;border-bottom:1px solid var(--hairline-soft);
+    display:flex;justify-content:space-between;align-items:baseline;
+    padding:var(--s3) var(--s4)}
+  .sum:last-child{border-bottom:0}
+  .sum-k{margin-bottom:0}
+}
+
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{transition:none !important;animation:none !important}
+}
 </style>
 </head>
 <body>
 <div class="wrap">
-  <header>
-    <div class="bar">
-      <div class="brand">Golden Touch <span id="brand2"></span></div>
-      <a class="lang" href="en.html" aria-label="language">EN</a>
+
+  <div class="top">
+    <div class="brand">Golden Touch <em>· لوحة اليوم</em></div>
+    <button class="langbtn" id="langBtn" type="button">EN</button>
+  </div>
+
+  <div class="date" id="dateLine"></div>
+  <h1>شو لازم تعمله اليوم</h1>
+
+  <div class="prog">
+    <div class="prog-track"><div class="prog-fill" id="progFill"></div></div>
+    <div class="prog-label" id="progLabel"></div>
+  </div>
+
+  <section class="focus" id="focus" hidden>
+    <div class="eyebrow">ابدأ من هون</div>
+    <div class="focus-t" id="focusT"></div>
+    <div class="focus-s" id="focusS"></div>
+    <div class="focus-amt" id="focusAmt"></div>
+    <div class="focus-acts">
+      <a class="btn btn-primary" id="focusWa" href="#" target="_blank" rel="noopener">واتساب</a>
+      <button class="btn btn-ghost" id="focusDone" type="button">خلصت</button>
     </div>
-    <div class="date" id="date"></div>
-    <h1>شو لازم تعمله اليوم</h1>
-    <div class="prog" id="prog"><div class="prog-track"><div class="prog-fill" id="progFill"></div></div><div class="prog-txt" id="progTxt"></div></div>
-  </header>
-
-  <section class="sec" id="focusSec" style="margin-top:var(--s6)"></section>
-
-  <section class="sec">
-    <div class="sec-h"><div class="sec-t" id="tTasks"></div><div class="sec-c" id="taskCount"></div></div>
-    <div id="tasks"></div>
-    <div id="doneWrap"></div>
   </section>
 
-  <section class="sum" id="sum"></section>
+  <div class="sec-h">
+    <h2 class="sec-t">المهام</h2>
+    <span class="sec-c" id="taskCount"></span>
+  </div>
+  <div class="group" id="tasks"></div>
 
-  <section class="sec">
-    <div class="sec-h"><div class="sec-t" id="tEvents"></div><div class="sec-c" id="evCount"></div></div>
-    <div id="events"></div>
-  </section>
+  <div class="done-sec" id="doneSec" hidden>
+    <button class="done-tog" id="doneTog" type="button">
+      <span id="doneLabel"></span>
+    </button>
+    <div class="group" id="doneList" hidden></div>
+  </div>
 
-  <footer id="foot"></footer>
+  <div class="sec-h" style="margin-top:var(--s8)">
+    <h2 class="sec-t">المناسبات الجاية</h2>
+    <span class="sec-c" id="evCount"></span>
+  </div>
+  <div id="events"></div>
+
+  <div class="sec-h" style="margin-top:var(--s8)">
+    <h2 class="sec-t">الملخّص</h2>
+  </div>
+  <div class="summary" id="summary"></div>
+
+  <footer><div class="foot" id="foot"></div></footer>
 </div>
 
 <div class="scrim" id="scrim"></div>
-<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="shT"></div>
-<div class="toast" id="toast" role="status"><span id="toastTxt"></span><button id="toastUndo"></button></div>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetH">
+  <div class="sheet-grab"></div>
+  <button class="sheet-close" id="sheetClose" type="button" aria-label="تسكير">✕</button>
+  <div class="sheet-h" id="sheetH"></div>
+  <div class="sheet-sub" id="sheetSub"></div>
+  <div class="kv" id="sheetKv"></div>
+  <div class="sheet-acts" id="sheetActs"></div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite">
+  <span id="toastText"></span>
+  <button id="toastUndo" type="button">تراجع</button>
+</div>
 
 <script>
-const C = {"i18n": {"brand": "لوحة اليوم", "h1": "شو لازم تعمله اليوم", "now": "ابدأ من هون", "tasks": "المهام", "events": "المناسبات الجاية", "done": "خلصت", "doneSec": "خلصت اليوم", "allDone": "خلصت كل شي لليوم.", "allDoneSub": "ارجع بكرا الصبح.", "of": "من", "progress": "{d} من {n} خلصت", "left": "{n} ضايلين", "wa": "واتساب", "call": "اتصال", "copy": "نسخ الرقم", "copied": "انتسخ", "markDone": "علّم إنها خلصت", "undoDone": "رجّعها", "undo": "تراجع", "doneToast": "خلصت ✓", "close": "سكّر", "overdue": "متأخر", "week": "لازم يدخل هالأسبوع", "remainingAll": "الباقي كله", "aed": "درهم", "gWeek": "هالأسبوع", "gMonth": "الشهر الجاي", "gLater": "لاحقاً", "noVenue": "مكان غير مسجّل", "total": "قيمة العقد", "collected": "المدفوع", "remaining": "الباقي", "dueDate": "آخر موعد للدفع", "eventDate": "تاريخ العرس", "venue": "المكان", "contract": "العقد", "inDays": "بعد {n} يوم", "today": "اليوم", "paidFull": "مدفوع كامل", "src": "المصدر", "morning": "صباح الخير", "afternoon": "مساء الخير", "details": "التفاصيل", "event": "المناسبة"}, "mon": ["يناير", "فبراير", "مارس", "أبريل", "مايو", "يونيو", "يوليو", "أغسطس", "سبتمبر", "أكتوبر", "نوفمبر", "ديسمبر"], "dow": ["الأحد", "الإثنين", "الثلاثاء", "الأربعاء", "الخميس", "الجمعة", "السبت"], "suf": "Ar", "lang": "ar"};
-const I = C.i18n, AR = C.lang === 'ar';
-const $ = id => document.getElementById(id);
+const LANG_IS_AR = true;
+const L = {
+    months: ["يناير", "فبراير", "مارس", "أبريل", "مايو", "يونيو", "يوليو", "أغسطس", "سبتمبر", "أكتوبر", "نوفمبر", "ديسمبر"],
+    days: ["الأحد", "الاثنين", "الثلاثاء", "الأربعاء", "الخميس", "الجمعة", "السبت"],
+    other: "en.html",
+    currency: "درهم",
+    noVenue: "مكان غير مسجّل",
+    wa: "واتساب",
+    done: "خلصت",
+    call: "اتصال",
+    copy: "نسخ الرقم",
+    copied: "منسوخ",
+    close: "تسكير",
+    markDone: "علّم إنها خلصت",
+    allDone: "خلصت كل شي لليوم",
+    allDoneSub: "ما في شي متأخر",
+    overdue: "متأخر",
+    week: "هالأسبوع",
+    outstanding: "الباقي كله",
+    source: "المصدر:",
+    method: "الحساب:",
+    methodText: "الباقي = العقد − المحصّل · الموعد النهائي قبل العرس بـ7 أيام",
+    toastDone: "خلصت",
+    remaining: "الباقي",
+    collected: "المدفوع",
+    contract: "قيمة العقد",
+    dueDate: "آخر موعد",
+    contractNo: "العقد",
+    phone: "الرقم",
+    amount: "المبلغ",
+    status: "الحالة",
+    eventDate: "تاريخ المناسبة",
+    thisWeek: "هالأسبوع",
+    nextMonth: "الشهر الجاي",
+    later: "لاحقاً",
+    dateFmt: n => `${L.days[n.getDay()]} · ${n.getDate()} ${L.months[n.getMonth()]}`,
+    prog: (d, t) => `${d} من ${t} خلصت`,
+    left: n => `${n} صايلين`,
+    doneSec: n => `خلصت اليوم · ${n}`,
+    evCount: n => `${n} مناسبة`,
+  };
+const MON = L.months;
 const fmt = n => Math.round(n).toLocaleString('en-US');
-const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const tr = (s, o) => s.replace(/\{(\w)\}/g, (_, k) => o[k]);
-const N = v => `<span class="num">${v}</span>`;
-const money = (v, cls='') => AR ? `${N(fmt(v))} <small class="u">${I.aed}</small>` : `<small class="u">${I.aed}</small> ${N(fmt(v))}`;
-const dayTxt = d => d === 0 ? I.today : tr(I.inDays, {n: N(d)});
-const fdate = iso => { const [y,m,d] = iso.split('-').map(Number); return AR ? `${N(d)} ${C.mon[m-1]}` : `${C.mon[m-1]} ${N(d)}`; };
-const ICON = {
-  check:'<svg viewBox="0 0 16 16" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8.5l3 3 6-7"/></svg>',
-  chev:'<svg class="chev" viewBox="0 0 8 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M1 1l6 6-6 6"/></svg>',
-  x:'<svg viewBox="0 0 14 14" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2 2l10 10M12 2L2 12"/></svg>',
-  wa:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 00-8.6 15.1L2 22l5-1.3A10 10 0 1012 2zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.3.5-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.2z"/></svg>',
-  phone:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 01-2.2 2 19.8 19.8 0 01-8.6-3.1 19.5 19.5 0 01-6-6A19.8 19.8 0 012.1 4.2 2 2 0 014.1 2h3a2 2 0 012 1.7c.1 1 .4 1.9.7 2.8a2 2 0 01-.5 2.1L8 9.8a16 16 0 006 6l1.3-1.3a2 2 0 012.1-.4c.9.3 1.8.6 2.8.7a2 2 0 011.7 2z"/></svg>',
-  copy:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>',
-  tick:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',
-};
+const esc = s => (s||'').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const clip = (s,n) => { s=(s||'').trim(); if(s.length<=n) return esc(s);
+  const cut=s.slice(0,n), sp=cut.lastIndexOf(' ');
+  return esc((sp>n*.6?cut.slice(0,sp):cut).replace(/[-–,·]+$/,'').trim())+'…'; };
 
-let D, tasks = [], done, KEY;
-const tid = t => `${t.kind}|${t.client}|${t.eventDate}`;
-const save = () => localStorage.setItem(KEY, JSON.stringify([...done]));
-const evOf = t => D.events.find(e => e.client === t.client && e.date === t.eventDate);
-const waHref = p => `https://wa.me/${(p||'').replace(/[^\d]/g,'')}`;
+const STORE = 'gt-done-' + new Date().toISOString().slice(0,10);
+let done = new Set(JSON.parse(localStorage.getItem(STORE) || '[]'));
+let DATA = null, lastUndo = null;
 
-function taskSub(t){
-  const late = t.kind === 'payment_overdue', today = t.kind === 'payment_due_today';
-  const e = evOf(t);
-  const parts = [];
-  if (late && e) parts.push(`<span class="crit">${I.overdue} ${N(Math.abs(e.daysToDue))}${AR?' يوم':'d'}</span>`);
-  else if (today) parts.push(`<span class="att">${I.today}</span>`);
-  else if (t.kind === 'missing_venue') parts.push(`<span class="crit">${I.noVenue}</span>`);
-  parts.push(`${I.event} ${dayTxt(t.days)}`);
-  return parts.join(' · ');
+const save = () => localStorage.setItem(STORE, JSON.stringify([...done]));
+
+async function boot(){
+  const res = await fetch('src/data.json', {cache:'no-store'});
+  DATA = await res.json();
+
+  // التاريخ
+  const now = new Date();
+  document.getElementById('dateLine').textContent =
+    L.dateFmt(now);
+
+  render();
+  wire();
 }
-const title = t => esc(t['title'+C.suf]).replace(esc(t.client), `<bdi>${esc(t.client)}</bdi>`);
 
-function row(t){
-  const isDone = done.has(tid(t));
-  return `<div class="item${isDone?' done':''}" data-sev="${t.severity}" data-id="${esc(tid(t))}">
-    <button class="check" data-act="toggle" aria-pressed="${isDone}" aria-label="${isDone?I.undoDone:I.markDone}"><i>${ICON.check}</i></button>
-    <button class="body" data-act="open">
-      <div class="it">${title(t)}</div>
-      <div class="is">${taskSub(t)}</div>
-    </button>
-    ${t.amount ? `<div class="amt">${N(fmt(t.amount))}</div>` : ''}${ICON.chev}
+/* ═══ الرسم ═══ */
+function render(){
+  const T = DATA.totals;
+  const tasks = DATA.tasks.map(nt);
+  const openTasks = tasks.filter(t => !done.has(key(t)));
+  const doneTasks = tasks.filter(t => done.has(key(t)));
+
+  // التقدّم
+  const pct = tasks.length ? (doneTasks.length / tasks.length * 100) : 0;
+  document.getElementById('progFill').style.width = pct + '%';
+  document.getElementById('progLabel').textContent =
+    L.prog(doneTasks.length, tasks.length);
+
+  // كرت «ابدأ من هون»
+  const focus = document.getElementById('focus');
+  const top = openTasks[0];
+  if (top) {
+    focus.hidden = false;
+    document.getElementById('focusT').innerHTML =
+      `<bdi>${esc(top.title)}</bdi>`;
+    document.getElementById('focusS').innerHTML =
+      `<bdi>${esc(top.sub)}</bdi>`;
+    document.getElementById('focusAmt').innerHTML =
+      top.amount
+        ? `<span class="num">${fmt(top.amount)}</span><small>${L.currency}</small>`
+        : '';
+    const wa = document.getElementById('focusWa');
+    wa.href = top.phone ? `https://wa.me/${top.phone.replace(/[^\d]/g,'')}` : '#';
+    wa.style.display = top.phone ? '' : 'none';
+    wa.innerHTML = L.wa;
+    document.getElementById('focusDone').onclick = () => toggle(top);
+    document.getElementById('focusDone').textContent = L.done;
+  } else {
+    focus.hidden = true;
+  }
+
+  // المهام
+  document.getElementById('taskCount').textContent =
+    openTasks.length ? L.left(openTasks.length) : '';
+
+  const tEl = document.getElementById('tasks');
+  if (!openTasks.length) {
+    tEl.innerHTML = `<div class="empty">
+      <div class="empty-t">${L.allDone}</div>
+      <div class="empty-s">${L.allDoneSub}</div>
+    </div>`;
+  } else {
+    tEl.innerHTML = openTasks.map(t => taskRow(t)).join('');
+  }
+
+  // خلصت
+  const doneSec = document.getElementById('doneSec');
+  if (doneTasks.length) {
+    doneSec.hidden = false;
+    document.getElementById('doneLabel').textContent =
+      L.doneSec(doneTasks.length);
+    document.getElementById('doneList').innerHTML =
+      doneTasks.map(t => taskRow(t, true)).join('');
+  } else {
+    doneSec.hidden = true;
+  }
+
+  // المناسبات
+  const groups = [
+    {h:L.thisWeek, f:e => e.days <= 7},
+    {h:L.nextMonth, f:e => e.days > 7 && e.days <= 31},
+    {h:L.later, f:e => e.days > 31},
+  ];
+  document.getElementById('evCount').textContent = L.evCount(DATA.events.length);
+  let html = '';
+  for (const g of groups) {
+    const list = DATA.events.filter(g.f);
+    if (!list.length) continue;
+    html += `<div class="grp-label">${g.h} · ${list.length}</div><div class="group">`;
+    html += list.map(evRow).join('');
+    html += `</div>`;
+  }
+  document.getElementById('events').innerHTML = html;
+
+  // الملخّص
+  document.getElementById('summary').innerHTML = `
+    <div class="sum"><div class="sum-k">${L.overdue}</div>
+      <div class="sum-v"><span class="num">${fmt(T.overdueAmount)}</span><small>${L.currency}</small></div></div>
+    <div class="sum"><div class="sum-k">${L.week}</div>
+      <div class="sum-v"><span class="num">${fmt(T.thisWeekAmount)}</span><small>${L.currency}</small></div></div>
+    <div class="sum"><div class="sum-k">${L.outstanding}</div>
+      <div class="sum-v"><span class="num">${fmt(T.remaining)}</span><small>${L.currency}</small></div></div>`;
+
+  // التذييل
+  document.getElementById('foot').innerHTML =
+    `<b>${L.source}</b> ${esc(DATA.sourceAt || DATA.generatedAtLocal)}<br>` +
+    `<b>${L.method}</b> ${L.methodText}`;
+}
+
+const key = t => t.kind + '|' + t.client;
+
+/* تطبيع: data فيها titleAr/titleEn — نختار حسب اللغة */
+const isAr = LANG_IS_AR;
+function nt(t){
+  return {
+    ...t,
+    title:  isAr ? (t.titleAr || t.titleEn || '') : (t.titleEn || t.titleAr || ''),
+    sub:    isAr ? (t.subAr   || t.subEn   || '') : (t.subEn   || t.subAr   || ''),
+    tag:    isAr ? (t.tagAr   || '')               : (t.tagEn   || ''),
+  };
+}
+
+function taskRow(t, isDone){
+  const crit = t.state === 'overdue' || t.severity === 3;
+  const attn = !crit && (t.state === 'due_today' || t.severity === 2);
+  const tagCls = crit ? 'tag-crit' : attn ? 'tag-attn' : 'tag-mute';
+  return `<div class="task${crit?' crit':''}${isDone?' done':''}" data-k="${esc(key(t))}">
+    <button class="chk" type="button" aria-label="${L.markDone}"><i></i></button>
+    <div class="task-body">
+      <div class="task-t"><bdi>${esc(t.title)}</bdi></div>
+      <div class="task-s"><bdi>${esc(t.sub)}</bdi></div>
+    </div>
+    <div class="task-right">
+      ${t.amount ? `<span class="task-amt num">${fmt(t.amount)}</span>` : ''}
+      <span class="task-tag ${tagCls}">${esc(t.tag)}</span>
+    </div>
   </div>`;
 }
 
-function render(){
-  const open = tasks.filter(t => !done.has(tid(t)));
-  const closed = tasks.filter(t => done.has(tid(t)));
-  const n = tasks.length, d = closed.length;
-
-  $('progFill').style.width = n ? `${d/n*100}%` : '100%';
-  $('progTxt').innerHTML = tr(I.progress, {d:N(d), n:N(n)});
-
-  // focus = first open task
-  const f = open[0];
-  $('focusSec').innerHTML = f ? `<div class="focus" data-id="${esc(tid(f))}">
-      <div class="eyebrow">${I.now}</div>
-      <div class="ft">${title(f)}</div>
-      <div class="fs">${taskSub(f)}</div>
-      ${f.amount ? `<div class="famt">${money(f.amount)}</div>` : ''}
-      <div class="row">
-        ${f.phone ? `<a class="btn wa" href="${waHref(f.phone)}" target="_blank" rel="noopener">${ICON.wa}${I.wa}</a>` : ''}
-        <button class="btn ok" data-act="toggle">${ICON.tick}${I.done}</button>
-      </div>
-    </div>` : `<div class="empty"><div class="ic">${ICON.tick}</div><b>${I.allDone}</b><span>${I.allDoneSub}</span></div>`;
-
-  $('taskCount').innerHTML = open.length ? tr(I.left, {n:N(open.length)}) : '';
-  $('tasks').innerHTML = open.length > 1 ? `<div class="list">${open.slice(1).map(row).join('')}</div>` : '';
-  if (open.length <= 1) $('tTasks').parentElement.style.display = open.length ? 'none' : 'none';
-  else $('tTasks').parentElement.style.display = '';
-
-  const exp = $('doneWrap').dataset.open === '1';
-  $('doneWrap').innerHTML = closed.length ? `
-    <button class="done-h" data-act="donetoggle" aria-expanded="${exp}">${ICON.chev.replace('class="chev"','')} ${I.doneSec} · ${N(closed.length)}</button>
-    ${exp ? `<div class="list">${closed.map(row).join('')}</div>` : ''}` : '';
+function evRow(e){
+  const [y,m,d] = e.date.split('-').map(Number);
+  const cls = e.state === 'overdue' ? 'tag-crit'
+            : (e.state === 'due_today' || e.state === 'due_soon') ? 'tag-attn'
+            : e.remaining === 0 ? 'tag-ok' : 'tag-mute';
+  return `<div class="ev" data-ev="${esc(e.contractId||e.contractNo)}" tabindex="0">
+    <div class="ev-date"><div class="ev-d">${d}</div><div class="ev-m">${MON[m-1]}</div></div>
+    <div class="ev-main">
+      <span class="ev-name"><bdi>${clip(e.client,26)}</bdi></span>
+      <div class="ev-meta"><bdi>${e.location ? clip(e.location,32) : L.noVenue}</bdi></div>
+    </div>
+    <div class="ev-right">
+      <span class="ev-rem num${e.remaining===0?' zero':''}">${e.remaining===0?'—':fmt(e.remaining)}</span>
+      <span class="task-tag ${cls}">${esc(e.tag)}</span>
+    </div>
+  </div>`;
 }
 
-function sheetFor(id, kind){
-  let e, t;
-  if (kind === 'task'){ t = tasks.find(x => tid(x) === id); e = evOf(t); }
-  else e = D.events.find(x => x.contractId === id);
-  if (!e && !t) return;
-  const name = (t||e).client, phone = (t||e).phone;
-  const pct = e && e.total ? Math.min(100, e.collected / e.total * 100) : 0;
-  const isDone = t && done.has(tid(t));
-  $('sheet').innerHTML = `<div class="grab"></div>
-    <div class="sh-top"><div><div class="sh-t" id="shT"><bdi>${esc(name)}</bdi></div>
-      <div class="sh-s">${e ? `${fdate(e.date)} · ${dayTxt(e.days)}` : ''}</div></div>
-      <button class="x" data-act="close" aria-label="${I.close}">${ICON.x}</button></div>
-    ${t ? `<div class="sh-s" style="margin-top:var(--s3);color:var(--ink-2)">${title(t)}</div>` : ''}
-    ${e ? `<div class="pay"><div class="pay-bar"><i style="width:${pct}%"></i></div></div>
-    <dl class="kv">
-      <div><dt>${I.remaining}</dt><dd class="${e.remaining>0 && e.state==='overdue'?'crit':e.remaining===0?'ok':''}">${e.remaining===0?I.paidFull:money(e.remaining)}</dd></div>
-      <div><dt>${I.collected}</dt><dd>${money(e.collected)}</dd></div>
-      <div><dt>${I.total}</dt><dd>${money(e.total)}</dd></div>
-      <div><dt>${I.dueDate}</dt><dd>${fdate(e.dueDate)}${e.remaining>0?` · <span class="tag ${e.state}">${esc(e['tag'+C.suf])}</span>`:''}</dd></div>
-      <div><dt>${I.venue}</dt><dd><bdi>${e.location ? esc(e.location) : I.noVenue}</bdi></dd></div>
-      <div><dt>${I.contract}</dt><dd>${N(esc(e.contractNo))}</dd></div>
-    </dl>` : ''}
-    <div class="acts">
-      ${phone ? `<a class="btn wa full" href="${waHref(phone)}" target="_blank" rel="noopener">${ICON.wa}${I.wa}</a>
-      <a class="btn soft" href="tel:${esc(phone)}">${ICON.phone}${I.call}</a>
-      <button class="btn ghost" data-act="copy" data-phone="${esc(phone)}">${ICON.copy}<span>${I.copy}</span></button>` : ''}
-      ${t ? `<button class="btn ${isDone?'ghost':'ok'} full" data-act="toggle" data-id="${esc(tid(t))}">${ICON.tick}${isDone?I.undoDone:I.markDone}</button>` : ''}
-    </div>`;
-  openSheet();
-}
-let lastFocus;
-function openSheet(){ lastFocus = document.activeElement; $('scrim').classList.add('on'); $('sheet').classList.add('on'); setTimeout(()=>$('sheet').querySelector('.x')?.focus(), 50); }
-function closeSheet(){ $('scrim').classList.remove('on'); $('sheet').classList.remove('on'); lastFocus?.focus?.(); }
+/* ═══ التفاعل ═══ */
+function wire(){
+  document.addEventListener('click', e => {
+    const chk = e.target.closest('.chk');
+    if (chk) {
+      const row = chk.closest('.task');
+      const t = findTask(row.dataset.k);
+      if (t) { e.stopPropagation(); toggle(t); }
+      return;
+    }
+    const task = e.target.closest('.task');
+    if (task) { const t = findTask(task.dataset.k); if (t) openSheet(t); return; }
 
-let toastT, undoId;
-function toast(msg, id){
-  $('toastTxt').textContent = msg; undoId = id;
-  $('toastUndo').textContent = id ? I.undo : ''; $('toastUndo').style.display = id ? '' : 'none';
-  $('toast').classList.add('on'); clearTimeout(toastT); toastT = setTimeout(()=>$('toast').classList.remove('on'), 4000);
-}
-function toggle(id){
-  const was = done.has(id);
-  const el = document.querySelector(`.item[data-id="${CSS.escape(id)}"], .focus[data-id="${CSS.escape(id)}"]`);
-  was ? done.delete(id) : done.add(id); save();
-  if (navigator.vibrate && !was) navigator.vibrate(8);
-  if (el && !was){ el.classList.add('done'); setTimeout(()=>{ el.classList.add('leaving'); el.style.opacity='0'; setTimeout(render, 200); }, 280); }
-  else render();
-  if (!was) toast(I.doneToast, id);
+    const ev = e.target.closest('.ev');
+    if (ev) { const x = DATA.events.find(v => (v.contractId||v.contractNo) === ev.dataset.ev);
+              if (x) openSheet(x); return; }
+  });
+
+  document.getElementById('sheetClose').onclick = closeSheet;
+  document.getElementById('scrim').onclick = closeSheet;
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeSheet(); });
+
+  document.getElementById('doneTog').onclick = () => {
+    const list = document.getElementById('doneList');
+    list.hidden = !list.hidden;
+  };
+
+  document.getElementById('toastUndo').onclick = () => {
+    if (!lastUndo) return;
+    done.delete(lastUndo);
+    lastUndo = null; save(); render(); hideToast();
+  };
+
+  document.getElementById('langBtn').onclick = () => {
+    location.href = L.other;
+  };
 }
 
-document.addEventListener('click', ev => {
-  const b = ev.target.closest('[data-act]'); if (!b) return;
-  const act = b.dataset.act;
-  const host = b.closest('[data-id]');
-  const id = b.dataset.id || host?.dataset.id;
-  if (act === 'toggle'){ if (b.closest('.sheet')) closeSheet(); toggle(id); }
-  else if (act === 'open') sheetFor(id, 'task');
-  else if (act === 'ev') sheetFor(b.dataset.id, 'ev');
-  else if (act === 'close') closeSheet();
-  else if (act === 'donetoggle'){ $('doneWrap').dataset.open = $('doneWrap').dataset.open === '1' ? '0' : '1'; render(); }
-  else if (act === 'copy'){ navigator.clipboard?.writeText(b.dataset.phone); b.querySelector('span').textContent = I.copied; setTimeout(()=>{ if(b.isConnected) b.querySelector('span').textContent = I.copy; }, 1500); }
-});
-$('scrim').onclick = closeSheet;
-$('toastUndo').onclick = () => { if (undoId){ done.delete(undoId); save(); render(); } $('toast').classList.remove('on'); };
-document.addEventListener('keydown', e => { if (e.key === 'Escape') closeSheet(); });
-// swipe-down to close sheet
-(() => { let y0=null; const s=$('sheet');
-  s.addEventListener('touchstart', e => { if (s.scrollTop<=0) y0 = e.touches[0].clientY; }, {passive:true});
-  s.addEventListener('touchmove', e => { if (y0==null) return; const dy=e.touches[0].clientY-y0; if (dy>0) s.style.transform=`translateY(${dy}px)`; }, {passive:true});
-  s.addEventListener('touchend', e => { if (y0==null) return; const dy=e.changedTouches[0].clientY-y0; s.style.transform=''; y0=null; if (dy>90) closeSheet(); });
-})();
+function findTask(k){
+  return DATA.tasks.find(t => key(t) === k);
+}
 
-async function go(){
-  D = await (await fetch('src/data.json', {cache:'no-store'})).json();
-  tasks = D.tasks; KEY = `gt-today-done-${D.today}`;
-  done = new Set(JSON.parse(localStorage.getItem(KEY) || '[]'));
-  const T = D.totals;
-  $('brand2').textContent = '· ' + I.brand;
-  $('tTasks').textContent = I.tasks; $('tEvents').textContent = I.events;
-  const [y,m,d] = D.today.split('-').map(Number);
-  const dow = C.dow[new Date(y, m-1, d).getDay()];
-  $('date').innerHTML = `${dow} · ${fdate(D.today)}`;
-
-  $('sum').innerHTML = `
-    <div class="crit"><div class="k">${I.overdue}</div><div class="v">${N(fmt(T.overdueAmount))}</div><div class="u">${I.aed}</div></div>
-    <div><div class="k">${I.week}</div><div class="v">${N(fmt(T.thisWeekAmount))}</div><div class="u">${I.aed}</div></div>
-    <div><div class="k">${I.remainingAll}</div><div class="v">${N(fmt(T.remaining))}</div><div class="u">${I.aed}</div></div>`;
-
-  const groups = [[I.gWeek, e => e.days <= 7], [I.gMonth, e => e.days > 7 && e.days <= 31], [I.gLater, e => e.days > 31]];
-  $('evCount').innerHTML = N(D.events.length);
-  $('events').innerHTML = groups.map(([h, f]) => {
-    const list = D.events.filter(f); if (!list.length) return '';
-    return `<div class="grp">${h} · ${N(list.length)}</div><div class="list">${list.map(e => {
-      const [, mm, dd] = e.date.split('-').map(Number);
-      return `<button class="item ev" data-act="ev" data-id="${esc(e.contractId)}" style="width:100%">
-        <div class="cal${e.days<=7?' soon':''}"><b class="num">${dd}</b><span>${C.mon[mm-1]}</span></div>
-        <div class="body"><div class="it"><bdi>${esc(e.client)}</bdi></div>
-          <div class="is"><bdi>${e.location ? esc(e.location) : I.noVenue}</bdi></div></div>
-        <div class="ev-r">${e.remaining > 0 ? `<div class="amt">${N(fmt(e.remaining))}</div>` : ''}<span class="tag ${e.state}">${esc(e['tag'+C.suf])}</span></div>
-        ${ICON.chev}</button>`;
-    }).join('')}</div>`;
-  }).join('');
-
-  $('foot').innerHTML = `${I.src}: ${esc(AR ? D.source : (D.sourceEn || D.source))} · ${N(esc(D.sourceAt))}`;
+function toggle(t){
+  const k = key(t);
+  const wasDone = done.has(k);
+  if (wasDone) done.delete(k); else done.add(k);
+  save();
   render();
+  if (!wasDone) {
+    lastUndo = k;
+    showToast(L.toastDone);
+  }
 }
-go();
+
+/* ═══ Sheet ═══ */
+let lastFocus = null;
+
+function openSheet(item){
+  lastFocus = document.activeElement;
+  const scrim = document.getElementById('scrim');
+  const sheet = document.getElementById('sheet');
+
+  const isTask = 'kind' in item;
+  if (isTask) item = nt(item);
+  document.getElementById('sheetH').innerHTML =
+    `<bdi>${esc(item.client)}</bdi>`;
+  document.getElementById('sheetSub').innerHTML = isTask
+    ? `<bdi>${esc(item.title)}</bdi>`
+    : `<bdi>${esc(item.location || L.noVenue)}</bdi>`;
+
+  const rows = [];
+  if (!isTask) {
+    rows.push([L.remaining, fmt(item.remaining), item.remaining > 0]);
+    rows.push([L.collected, fmt(item.collected), false]);
+    rows.push([L.contract, fmt(item.total), false]);
+    rows.push([L.dueDate, item.dueDateAr || item.dueDate, item.state === 'overdue']);
+    rows.push([L.contractNo, item.contractNo, false]);
+    if (item.phone) rows.push([L.phone, item.phone, false]);
+  } else {
+    if (item.amount) rows.push([L.amount, fmt(item.amount), true]);
+    rows.push([L.status, item.tag, item.state === 'overdue']);
+    if (item.eventDate) rows.push([L.eventDate, item.eventDate, false]);
+  }
+  document.getElementById('sheetKv').innerHTML = rows.map(([k,v,hi]) =>
+    `<div class="kv-row"><span class="kv-k">${esc(k)}</span>
+     <span class="kv-v num"${hi?' style="color:var(--critical)"':''}>${esc(v)}</span></div>`
+  ).join('');
+
+  const phone = item.phone ? item.phone.replace(/[^\d]/g,'') : '';
+  const acts = [];
+  if (phone) acts.push(`<a class="btn btn-primary" href="https://wa.me/${phone}" target="_blank" rel="noopener">${L.wa}</a>`);
+  if (phone) acts.push(`<a class="btn btn-ghost" href="tel:+${phone}">${L.call}</a>`);
+  if (item.phone) acts.push(`<button class="btn btn-ghost" type="button" onclick="navigator.clipboard.writeText('${item.phone.replace(/'/g,'')}');this.textContent='${L.copied}'">${L.copy}</button>`);
+  if (isTask) acts.push(`<button class="btn btn-ghost" type="button" onclick="closeSheet();">${L.close}</button>`);
+  document.getElementById('sheetActs').innerHTML = acts.join('');
+
+  scrim.classList.add('open');
+  sheet.classList.add('open');
+  document.body.style.overflow = 'hidden';
+  document.getElementById('sheetClose').focus();
+}
+
+function closeSheet(){
+  const scrim = document.getElementById('scrim');
+  const sheet = document.getElementById('sheet');
+  if (!sheet.classList.contains('open')) return;
+  scrim.classList.remove('open');
+  sheet.classList.remove('open');
+  document.body.style.overflow = '';
+  if (lastFocus) { lastFocus.focus(); lastFocus = null; }
+}
+
+/* ═══ Toast ═══ */
+let toastTimer = null;
+function showToast(msg){
+  const el = document.getElementById('toast');
+  document.getElementById('toastText').textContent = msg;
+  el.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(hideToast, 4000);
+}
+function hideToast(){
+  document.getElementById('toast').classList.remove('show');
+  clearTimeout(toastTimer);
+}
+
+boot();
 </script>
 </body>
 </html>
