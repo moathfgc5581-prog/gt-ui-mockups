@@ -1,0 +1,736 @@
+{
+  "generatedAt": "2026-12-22T00:20:35.548918+00:00",
+  "generatedAtLocal": "22/12/2026، 04:20",
+  "source": "Golden Touch CRM — استعلام حي",
+  "sourceTools": [
+    "crm_get_business_summary",
+    "crm_get_event_financial_summary ×10",
+    "crm_list_expenses (50 من 1876)"
+  ],
+  "note": "أرقام حقيقية من الـCRM · أسماء العملاء مستبدلة بأسماء وهمية",
+  "summary": {
+    "events": {
+      "total": 178
+    },
+    "leads": {
+      "total": 1497
+    },
+    "quotations": {
+      "total": 163,
+      "totalAmount": 4031953.18,
+      "acceptedAmount": 2021129.73,
+      "expiredCount": 73
+    },
+    "contracts": {
+      "total": 118,
+      "totalAmount": 2789388.38,
+      "downPayment": 1104609.37,
+      "remaining": 1684779.01
+    },
+    "invoices": {
+      "total": 114,
+      "totalAmount": 2229159.75,
+      "paid": 2006917.03,
+      "pending": 165168.5,
+      "paidCount": 84,
+      "partialCount": 12
+    },
+    "credits": {
+      "total": 2071402.81,
+      "count": 207,
+      "bankTransfer": 1779199.58,
+      "paymentLink": 144197.98,
+      "cheque": 93504,
+      "cash": 54501.25
+    },
+    "expenses": {
+      "totalRows": 1876
+    }
+  },
+  "totals": {
+    "liveEvents": 10,
+    "revenue": 275112.5,
+    "collected": 116145.0,
+    "outstanding": 158967.5,
+    "collectionPct": 42.2
+  },
+  "today": [
+    {
+      "kind": "outstanding",
+      "eventId": "af93f8d4-3ee1-428e-8d6e-86442cde865e",
+      "text": "حميد المري · بعد 3 يوم · ناقصك 18,000",
+      "amount": 18000.0
+    },
+    {
+      "kind": "outstanding",
+      "eventId": "031e69d6-545e-4654-b780-085a90ee0266",
+      "text": "يزن أبو عيد · بعد 3 يوم · ناقصك 20,318",
+      "amount": 20317.5
+    },
+    {
+      "kind": "outstanding",
+      "eventId": "25f4ea4b-5021-4cf0-a9de-dd5ccce3388f",
+      "text": "زكريا بسماجي · بعد 3 يوم · ناقصك 5,600",
+      "amount": 5600.0
+    },
+    {
+      "kind": "costs_unlinked",
+      "text": "7 عرس بدون مصاريف مربوطة — الهامش غير محسوب",
+      "count": 7
+    }
+  ],
+  "events": [
+    {
+      "id": "af93f8d4-3ee1-428e-8d6e-86442cde865e",
+      "name": "حميد المري",
+      "date": "2026-12-26",
+      "city": "دبي",
+      "location": "مزرعة في دبي",
+      "attendees": 150,
+      "revenue": 30000.0,
+      "collected": 12000.0,
+      "outstanding": 18000.0,
+      "collectionPct": 40.0,
+      "totalCosts": 0.0,
+      "eventLinkedCosts": 0.0,
+      "costsLinked": false,
+      "margin": null,
+      "status": "قيد التجهيز"
+    },
+    {
+      "id": "031e69d6-545e-4654-b780-085a90ee0266",
+      "name": "يزن أبو عيد",
+      "date": "2026-12-26",
+      "city": "دبي",
+      "location": "H Hotel",
+      "attendees": 250,
+      "revenue": 33862.5,
+      "collected": 13545.0,
+      "outstanding": 20317.5,
+      "collectionPct": 40.0,
+      "totalCosts": 1365.0,
+      "eventLinkedCosts": 1365.0,
+      "costsLinked": true,
+      "margin": 32497.5,
+      "status": "قيد التجهيز"
+    },
+    {
+      "id": "25f4ea4b-5021-4cf0-a9de-dd5ccce3388f",
+      "name": "زكريا بسماجي",
+      "date": "2026-12-26",
+      "city": "أبوظبي",
+      "location": "روزانا الريم",
+      "attendees": 100,
+      "revenue": 8000.0,
+      "collected": 2400.0,
+      "outstanding": 5600.0,
+      "collectionPct": 30.0,
+      "totalCosts": 1000.0,
+      "eventLinkedCosts": 1000.0,
+      "costsLinked": true,
+      "margin": 7000.0,
+      "status": "قيد التجهيز"
+    },
+    {
+      "id": "137ef6f2-b5c5-41dd-a2d4-504794651654",
+      "name": "محمد عبد الكريم أهلي",
+      "date": "2026-12-29",
+      "city": "دبي",
+      "location": "Hideaway Oasis",
+      "attendees": 70,
+      "revenue": 27000.0,
+      "collected": 13500.0,
+      "outstanding": 13500.0,
+      "collectionPct": 50.0,
+      "totalCosts": 0.0,
+      "eventLinkedCosts": 0.0,
+      "costsLinked": false,
+      "margin": null,
+      "status": "قريباً"
+    },
+    {
+      "id": "2107b9e0-2cc2-4720-8b03-c69234aa2aa3",
+      "name": "أحمد رامي العمري",
+      "date": "2027-01-01",
+      "city": "أبوظبي",
+      "location": "دانة العين",
+      "attendees": 250,
+      "revenue": 50000.0,
+      "collected": 20000.0,
+      "outstanding": 30000.0,
+      "collectionPct": 40.0,
+      "totalCosts": 0.0,
+      "eventLinkedCosts": 0.0,
+      "costsLinked": false,
+      "margin": null,
+      "status": "قيد التجهيز"
+    },
+    {
+      "id": "3e1a3c0a-59cd-4c31-9ac6-050a8022c6fc",
+      "name": "خليفة الشحي",
+      "date": "2027-01-08",
+      "city": "أبوظبي",
+      "location": "استراحة الربدان",
+      "attendees": 80,
+      "revenue": 24000.0,
+      "collected": 9600.0,
+      "outstanding": 14400.0,
+      "collectionPct": 40.0,
+      "totalCosts": 0.0,
+      "eventLinkedCosts": 0.0,
+      "costsLinked": false,
+      "margin": null,
+      "status": "قيد التجهيز"
+    },
+    {
+      "id": "49b05fd4-1119-4962-9da6-d883d6898fce",
+      "name": "أكبر خان",
+      "date": "2027-01-08",
+      "city": "أبوظبي",
+      "location": "فيرمونت باب البحر",
+      "attendees": 200,
+      "revenue": 27000.0,
+      "collected": 10800.0,
+      "outstanding": 16200.0,
+      "collectionPct": 40.0,
+      "totalCosts": 0.0,
+      "eventLinkedCosts": 0.0,
+      "costsLinked": false,
+      "margin": null,
+      "status": "قيد التجهيز"
+    },
+    {
+      "id": "5697907a-00e6-4ee5-bea0-5793bea4d881",
+      "name": "منصور الغافري",
+      "date": "2027-01-09",
+      "city": "أبوظبي",
+      "location": "ماريوت الفرسان",
+      "attendees": 100,
+      "revenue": 25000.0,
+      "collected": 10000.0,
+      "outstanding": 15000.0,
+      "collectionPct": 40.0,
+      "totalCosts": 0.0,
+      "eventLinkedCosts": 0.0,
+      "costsLinked": false,
+      "margin": null,
+      "status": "قيد التجهيز"
+    },
+    {
+      "id": "6f3b3d12-3d94-4f11-86cc-a17029635a7e",
+      "name": "عادل الحمادي",
+      "date": "2027-03-11",
+      "city": "الشارقة",
+      "location": "نادي سيدات الشارقة",
+      "attendees": 150,
+      "revenue": 30000.0,
+      "collected": 5000.0,
+      "outstanding": 25000.0,
+      "collectionPct": 16.7,
+      "totalCosts": 0.0,
+      "eventLinkedCosts": 0.0,
+      "costsLinked": false,
+      "margin": null,
+      "status": "قيد التجهيز"
+    },
+    {
+      "id": "c73ebd8f-fca5-42dd-a221-b2487f9e6d54",
+      "name": "أحمد البدواوي",
+      "date": "2026-12-12",
+      "city": "دبي",
+      "location": "بيت في دبي",
+      "attendees": 100,
+      "revenue": 20250.0,
+      "collected": 19300.0,
+      "outstanding": 950.0,
+      "collectionPct": 95.3,
+      "totalCosts": 6837.47,
+      "eventLinkedCosts": 6965.39,
+      "costsLinked": true,
+      "margin": 13412.53,
+      "status": "مكتمل التحصيل"
+    }
+  ],
+  "expenses": [
+    {
+      "id": "04cdb1de",
+      "date": "2026-12-21",
+      "amount": 520.98,
+      "category": "lighting_equipment",
+      "categoryAr": "إضاءة",
+      "type": "capital",
+      "event": null,
+      "description": "AliExpress — أغطية إضاءة"
+    },
+    {
+      "id": "44481bd8",
+      "date": "2026-12-20",
+      "amount": 199.0,
+      "category": "electric_candles",
+      "categoryAr": "شمع كهربائي",
+      "type": "capital",
+      "event": null,
+      "description": "نون — شمع LED"
+    },
+    {
+      "id": "d866e113",
+      "date": "2026-12-20",
+      "amount": 199.0,
+      "category": "electric_candles",
+      "categoryAr": "شمع كهربائي",
+      "type": "capital",
+      "event": null,
+      "description": "نون — شمع LED"
+    },
+    {
+      "id": "7e70f71d",
+      "date": "2026-12-20",
+      "amount": 199.0,
+      "category": "electric_candles",
+      "categoryAr": "شمع كهربائي",
+      "type": "capital",
+      "event": null,
+      "description": "نون — شمع LED"
+    },
+    {
+      "id": "30a5b90b",
+      "date": "2026-12-20",
+      "amount": 199.0,
+      "category": "electric_candles",
+      "categoryAr": "شمع كهربائي",
+      "type": "capital",
+      "event": null,
+      "description": "نون — شمع LED"
+    },
+    {
+      "id": "5ee11fe1",
+      "date": "2026-12-19",
+      "amount": 1611.75,
+      "category": "fresh_flowers",
+      "categoryAr": "ورد طبيعي",
+      "type": "event_linked",
+      "event": "شيرين ومصطفى",
+      "description": "ورد طبيعي"
+    },
+    {
+      "id": "4165c667",
+      "date": "2026-12-19",
+      "amount": 445.0,
+      "category": "fresh_flowers",
+      "categoryAr": "ورد طبيعي",
+      "type": "event_linked",
+      "event": "سيف السويدي",
+      "description": "ورد بدون فاتورة"
+    },
+    {
+      "id": "db2a97b2",
+      "date": "2026-12-19",
+      "amount": 60.0,
+      "category": "staff_food",
+      "categoryAr": "أكل الطاقم",
+      "type": "event_linked",
+      "event": "سيف السويدي",
+      "description": "فطور الطاقم"
+    },
+    {
+      "id": "7c26a46e",
+      "date": "2026-12-19",
+      "amount": 125.0,
+      "category": "staff_food",
+      "categoryAr": "أكل الطاقم",
+      "type": "event_linked",
+      "event": "سيف السويدي",
+      "description": "غداء الطاقم"
+    },
+    {
+      "id": "1d5bb8db",
+      "date": "2026-12-19",
+      "amount": 148.2,
+      "category": "staff_food",
+      "categoryAr": "أكل الطاقم",
+      "type": "event_linked",
+      "event": "شيرين ومصطفى",
+      "description": "غداء الطاقم"
+    },
+    {
+      "id": "5350b050",
+      "date": "2026-12-19",
+      "amount": 600.0,
+      "category": "kosha",
+      "categoryAr": "كوشة",
+      "type": "capital",
+      "event": null,
+      "description": "تصنيع كوشة CNC"
+    },
+    {
+      "id": "2da87ed7",
+      "date": "2026-12-19",
+      "amount": 300.0,
+      "category": "vehicle_fuel_diesel",
+      "categoryAr": "ديزل",
+      "type": "overhead",
+      "event": null,
+      "description": "ديزل ADNOC"
+    },
+    {
+      "id": "d525f884",
+      "date": "2026-12-18",
+      "amount": 800.0,
+      "category": "coordinator",
+      "categoryAr": "منسّق",
+      "type": "event_linked",
+      "event": "أنس بحنيني",
+      "description": "منسّق"
+    },
+    {
+      "id": "1fa4f299",
+      "date": "2026-12-18",
+      "amount": 225.0,
+      "category": "staff_food",
+      "categoryAr": "أكل الطاقم",
+      "type": "event_linked",
+      "event": "أنس بحنيني",
+      "description": "أكل الطاقم"
+    },
+    {
+      "id": "37ae754b",
+      "date": "2026-12-18",
+      "amount": 300.0,
+      "category": "vehicle_fuel_diesel",
+      "categoryAr": "ديزل",
+      "type": "overhead",
+      "event": null,
+      "description": "ديزل ENOC"
+    },
+    {
+      "id": "332ace01",
+      "date": "2026-12-18",
+      "amount": 300.0,
+      "category": "vehicle_fuel_diesel",
+      "categoryAr": "ديزل",
+      "type": "overhead",
+      "event": null,
+      "description": "ديزل إمارات"
+    },
+    {
+      "id": "938a1446",
+      "date": "2026-12-17",
+      "amount": 129.15,
+      "category": "workshop_consumables_small_tools",
+      "categoryAr": "مستهلكات ورشة",
+      "type": "overhead",
+      "event": null,
+      "description": "حكيمي — مستهلكات"
+    },
+    {
+      "id": "e0407a03",
+      "date": "2026-12-17",
+      "amount": 6.3,
+      "category": "workshop_consumables_small_tools",
+      "categoryAr": "مستهلكات ورشة",
+      "type": "overhead",
+      "event": null,
+      "description": "حكيمي — مستهلكات"
+    },
+    {
+      "id": "696b0c02",
+      "date": "2026-12-17",
+      "amount": 21.0,
+      "category": "workshop_consumables_small_tools",
+      "categoryAr": "مستهلكات ورشة",
+      "type": "overhead",
+      "event": null,
+      "description": "حكيمي — مستهلكات"
+    },
+    {
+      "id": "c106a2b2",
+      "date": "2026-12-17",
+      "amount": 2500.0,
+      "category": "hospitality_guest_services",
+      "categoryAr": "ضيافة",
+      "type": "event_linked",
+      "event": "أنس بحنيني",
+      "description": "ضيافة بدون فاتورة"
+    },
+    {
+      "id": "0b021243",
+      "date": "2026-12-17",
+      "amount": 60.9,
+      "category": "workshop_consumables_small_tools",
+      "categoryAr": "مستهلكات ورشة",
+      "type": "overhead",
+      "event": null,
+      "description": "قطعة غيار"
+    },
+    {
+      "id": "f0e3c460",
+      "date": "2026-12-17",
+      "amount": 1737.75,
+      "category": "inventory_artificial_flowers",
+      "categoryAr": "ورد صناعي",
+      "type": "capital",
+      "event": null,
+      "description": "ورد صناعي — مخزون"
+    },
+    {
+      "id": "953df00d",
+      "date": "2026-12-17",
+      "amount": 525.0,
+      "category": "event_materials_consumables",
+      "categoryAr": "مواد فعالية",
+      "type": "event_linked",
+      "event": "أنس بحنيني",
+      "description": "سجاد Bravol 1/3"
+    },
+    {
+      "id": "8beed08b",
+      "date": "2026-12-17",
+      "amount": 525.0,
+      "category": "event_materials_consumables",
+      "categoryAr": "مواد فعالية",
+      "type": "event_linked",
+      "event": "سيف السويدي",
+      "description": "سجاد Bravol 2/3"
+    },
+    {
+      "id": "a81ee325",
+      "date": "2026-12-17",
+      "amount": 525.0,
+      "category": "event_consumables_other",
+      "categoryAr": "مواد فعالية",
+      "type": "other",
+      "event": null,
+      "description": "سجاد Bravol 3/3"
+    },
+    {
+      "id": "e39e2924",
+      "date": "2026-12-17",
+      "amount": 1200.0,
+      "category": "workshop_consumables_small_tools",
+      "categoryAr": "مستهلكات ورشة",
+      "type": "overhead",
+      "event": null,
+      "description": "مشتريات حسن"
+    },
+    {
+      "id": "08eb04fe",
+      "date": "2026-12-17",
+      "amount": 120.0,
+      "category": "mirror_plates",
+      "categoryAr": "مرايا",
+      "type": "capital",
+      "event": null,
+      "description": "مرآة ذهبية H263324"
+    },
+    {
+      "id": "30a3bc40",
+      "date": "2026-12-17",
+      "amount": 220.0,
+      "category": "mirror_plates",
+      "categoryAr": "مرايا",
+      "type": "capital",
+      "event": null,
+      "description": "مرآة فضية H263327"
+    },
+    {
+      "id": "8c884738",
+      "date": "2026-12-16",
+      "amount": 1317.75,
+      "category": "reusable_decor",
+      "categoryAr": "ديكور قابل للإعادة",
+      "type": "capital",
+      "event": null,
+      "description": "ستاندات وصناديق"
+    },
+    {
+      "id": "5f060833",
+      "date": "2026-12-16",
+      "amount": 37.91,
+      "category": "workshop_consumables_small_tools",
+      "categoryAr": "مستهلكات ورشة",
+      "type": "overhead",
+      "event": null,
+      "description": "مسامير"
+    },
+    {
+      "id": "d9f07ce1",
+      "date": "2026-12-16",
+      "amount": 41.02,
+      "category": "software_subscriptions",
+      "categoryAr": "اشتراكات",
+      "type": "overhead",
+      "event": null,
+      "description": "اشتراك برنامج"
+    },
+    {
+      "id": "48027b47",
+      "date": "2026-12-15",
+      "amount": 4500.0,
+      "category": "outsource_kosha",
+      "categoryAr": "كوشة خارجية",
+      "type": "event_linked",
+      "event": "كلبا 2025",
+      "description": "كوشة خارجية"
+    },
+    {
+      "id": "ba7dd505",
+      "date": "2026-12-15",
+      "amount": 2310.0,
+      "category": "mdf",
+      "categoryAr": "MDF",
+      "type": "other",
+      "event": null,
+      "description": "42 لوح MDF"
+    },
+    {
+      "id": "8640418e",
+      "date": "2026-12-15",
+      "amount": 1500.0,
+      "category": "plywood",
+      "categoryAr": "خشب معاكس",
+      "type": "other",
+      "event": null,
+      "description": "10 ألواح خشب"
+    },
+    {
+      "id": "3fd58af5",
+      "date": "2026-12-15",
+      "amount": 1400.0,
+      "category": "wood",
+      "categoryAr": "خشب",
+      "type": "other",
+      "event": null,
+      "description": "70 عارضة خشب"
+    },
+    {
+      "id": "48397801",
+      "date": "2026-12-15",
+      "amount": 2.0,
+      "category": "bank_transaction_fees",
+      "categoryAr": "عمولات بنك",
+      "type": "overhead",
+      "event": null,
+      "description": "عمولة سحب"
+    },
+    {
+      "id": "1a17af3b",
+      "date": "2026-12-15",
+      "amount": 126.92,
+      "category": "software_subscriptions",
+      "categoryAr": "اشتراكات",
+      "type": "overhead",
+      "event": null,
+      "description": "OpenRouter"
+    },
+    {
+      "id": "e918a8af",
+      "date": "2026-12-15",
+      "amount": 86.0,
+      "category": "staff_food_welfare",
+      "categoryAr": "أكل الطاقم",
+      "type": "overhead",
+      "event": null,
+      "description": "أكل الطاقم"
+    },
+    {
+      "id": "218b6810",
+      "date": "2026-12-15",
+      "amount": 73.45,
+      "category": "software_subscriptions",
+      "categoryAr": "اشتراكات",
+      "type": "overhead",
+      "event": null,
+      "description": "اشتراك"
+    },
+    {
+      "id": "ead98449",
+      "date": "2026-12-15",
+      "amount": 5000.0,
+      "category": "external_pickup",
+      "categoryAr": "بيك أب خارجي",
+      "type": "event_linked",
+      "event": null,
+      "description": "إسماعيل بيك أب"
+    },
+    {
+      "id": "e5440731",
+      "date": "2026-12-14",
+      "amount": 126.92,
+      "category": "software_subscriptions",
+      "categoryAr": "اشتراكات",
+      "type": "overhead",
+      "event": null,
+      "description": "OpenRouter"
+    },
+    {
+      "id": "71219a45",
+      "date": "2026-12-14",
+      "amount": 110.0,
+      "category": "reusable_decor",
+      "categoryAr": "ديكور قابل للإعادة",
+      "type": "capital",
+      "event": null,
+      "description": "ستاندات x2"
+    },
+    {
+      "id": "46dd003c",
+      "date": "2026-12-13",
+      "amount": 1700.0,
+      "category": "dj",
+      "categoryAr": "DJ",
+      "type": "event_linked",
+      "event": "ماريوت 11/12",
+      "description": "DJ أنور"
+    },
+    {
+      "id": "37f625e9",
+      "date": "2026-12-13",
+      "amount": 27.67,
+      "category": "staff_food",
+      "categoryAr": "أكل الطاقم",
+      "type": "event_linked",
+      "event": "أحمد البدواوي",
+      "description": "أكل طاقم 1/3"
+    },
+    {
+      "id": "6a7f7c48",
+      "date": "2026-12-13",
+      "amount": 27.67,
+      "category": "staff_food",
+      "categoryAr": "أكل الطاقم",
+      "type": "event_linked",
+      "event": null,
+      "description": "أكل طاقم 1/3"
+    },
+    {
+      "id": "93b444de",
+      "date": "2026-12-13",
+      "amount": 27.66,
+      "category": "staff_food",
+      "categoryAr": "أكل الطاقم",
+      "type": "event_linked",
+      "event": null,
+      "description": "أكل طاقم 1/3"
+    },
+    {
+      "id": "f10bbec5",
+      "date": "2026-12-13",
+      "amount": 500.0,
+      "category": "overhead_salary_advances",
+      "categoryAr": "سلف رواتب",
+      "type": "other",
+      "event": null,
+      "description": "سلفة مرتضى"
+    },
+    {
+      "id": "4ac06757",
+      "date": "2026-12-13",
+      "amount": 410.33,
+      "category": "software_subscriptions",
+      "categoryAr": "اشتراكات",
+      "type": "overhead",
+      "event": null,
+      "description": "Claude Ultra"
+    }
+  ]
+}

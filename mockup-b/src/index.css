@@ -1,0 +1,18 @@
+@import "tailwindcss";
+@import "./fonts.css";
+@theme {
+  --color-lid:#0F4D43; --color-satin:#F6E7DC; --color-hollow:#EDD6C6; --color-lining:#F3E1D4; --color-copper:#B87856;
+  --color-ink:#2E1F1A; --color-muted:#6F5A4F; --color-pearl:#3FA7A0; --color-pearl-ink:#1F6F69; --color-ruby:#A3243B;
+  --color-emerald:#1E7A4F; --color-stone:#7A6E66;
+  --font-head:"El Messiri",serif; --font-body:"Tajawal",sans-serif; --font-num:"Markazi Text",serif;
+}
+:root{ --engrave: inset 0 2px 4px rgba(46,31,26,.18), inset 0 -1px 0 rgba(255,255,255,.5); }
+html,body{background:var(--color-satin);color:var(--color-ink);font-family:var(--font-body);margin:0;font-size:16px}
+.engrave{box-shadow:var(--engrave)}
+.tab{font-variant-numeric:tabular-nums}
+:focus-visible{outline:2px solid var(--color-copper);outline-offset:2px}
+@keyframes lid{from{transform:perspective(800px) rotateX(-14deg);opacity:.6}to{transform:none;opacity:1}}
+.lid-open{animation:lid 200ms ease-out;transform-origin:top}
+@keyframes ring{0%{transform:scale(1)}50%{transform:scale(1.02)}100%{transform:scale(1)}}
+.ring-in{animation:ring 150ms ease-out 200ms}
+@media (prefers-reduced-motion:reduce){.lid-open,.ring-in{animation:none}}

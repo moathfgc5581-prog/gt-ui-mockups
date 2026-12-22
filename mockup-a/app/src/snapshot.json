@@ -1,0 +1,437 @@
+{
+ "generatedAt": "2026-12-21T22:27:19.401Z",
+ "generatedAtLocal": "22‏/12‏/2026، 2:27:19 ص",
+ "source": "Golden Touch CRM — قراءة حية (crm_get_business_summary + crm_list_expenses + crm_list_records)",
+ "note": "أرقام حقيقية · أسماء العملاء مستبدلة بأسماء وهمية",
+ "summary": {
+  "events": {
+   "total": 178
+  },
+  "leads": {
+   "total": 1497
+  },
+  "quotations": {
+   "total": 163,
+   "totalAmount": 4031953.18,
+   "acceptedAmount": 2021129.73,
+   "expiredCount": 73
+  },
+  "contracts": {
+   "total": 118,
+   "totalAmount": 2789388.38,
+   "downPayment": 1104609.37,
+   "remaining": 1684779.01
+  },
+  "invoices": {
+   "total": 114,
+   "totalAmount": 2229159.75,
+   "paid": 2006917.03,
+   "pending": 165168.5,
+   "paidCount": 84,
+   "partialCount": 12
+  },
+  "credits": {
+   "total": 2071402.81,
+   "count": 207,
+   "bankTransfer": 1779199.58,
+   "paymentLink": 144197.98,
+   "cheque": 93504,
+   "cash": 54501.25
+  },
+  "expenses": {
+   "totalRows": 1876
+  }
+ },
+ "events": [
+  {
+   "id": "ev-1",
+   "name": "زفاف نور وعمر",
+   "clientName": "نور وعمر",
+   "date": "2026-12-29",
+   "city": "دبي",
+   "location": "قاعة الأفراح",
+   "attendees": 70,
+   "revenue": 27000,
+   "collected": 10800,
+   "status": "قيد التجهيز"
+  },
+  {
+   "id": "ev-2",
+   "name": "زفاف ليلى وخالد",
+   "clientName": "ليلى وخالد",
+   "date": "2027-01-01",
+   "city": "أبوظبي",
+   "location": "قاعة الأفراح",
+   "attendees": 250,
+   "revenue": 50000,
+   "collected": 26000,
+   "status": "هذا الشهر"
+  },
+  {
+   "id": "ev-3",
+   "name": "زفاف ريم وفيصل",
+   "clientName": "ريم وفيصل",
+   "date": "2027-01-08",
+   "city": "أبوظبي",
+   "location": "قاعة الأفراح",
+   "attendees": 200,
+   "revenue": 27000,
+   "collected": 17300,
+   "status": "هذا الشهر"
+  },
+  {
+   "id": "ev-4",
+   "name": "زفاف سارة وأحمد",
+   "clientName": "سارة وأحمد",
+   "date": "2027-01-08",
+   "city": "أبوظبي",
+   "location": "قاعة الأفراح",
+   "attendees": 80,
+   "revenue": 24000,
+   "collected": 18200,
+   "status": "قريباً"
+  },
+  {
+   "id": "ev-5",
+   "name": "زفاف دانة وحمد",
+   "clientName": "دانة وحمد",
+   "date": "2027-01-09",
+   "city": "أبوظبي",
+   "location": "قاعة الأفراح",
+   "attendees": 100,
+   "revenue": 25000,
+   "collected": 22000,
+   "status": "قريباً"
+  },
+  {
+   "id": "ev-6",
+   "name": "زفاف مريم وسلطان",
+   "clientName": "مريم وسلطان",
+   "date": "2027-03-11",
+   "city": "الشارقة",
+   "location": "قاعة الأفراح",
+   "attendees": 150,
+   "revenue": 30000,
+   "collected": 12000,
+   "status": "قريباً"
+  }
+ ],
+ "expenses": [
+  {
+   "id": "exp-1",
+   "date": "2026-12-21",
+   "amount": 520.98,
+   "category": "إضاءة",
+   "type": "رأسمالي",
+   "event": null,
+   "vendor": "مورد الإضاءة",
+   "status": "آجل"
+  },
+  {
+   "id": "exp-2",
+   "date": "2026-12-20",
+   "amount": 199,
+   "category": "شمع كهربائي",
+   "type": "رأسمالي",
+   "event": null,
+   "vendor": "مورد الورد",
+   "status": "مدفوع"
+  },
+  {
+   "id": "exp-3",
+   "date": "2026-12-20",
+   "amount": 199,
+   "category": "شمع كهربائي",
+   "type": "رأسمالي",
+   "event": null,
+   "vendor": "مطعم الطاقم",
+   "status": "مدفوع"
+  },
+  {
+   "id": "exp-4",
+   "date": "2026-12-20",
+   "amount": 199,
+   "category": "شمع كهربائي",
+   "type": "رأسمالي",
+   "event": null,
+   "vendor": "محطة الوقود",
+   "status": "مدفوع"
+  },
+  {
+   "id": "exp-5",
+   "date": "2026-12-20",
+   "amount": 199,
+   "category": "شمع كهربائي",
+   "type": "رأسمالي",
+   "event": null,
+   "vendor": "مورد الكوشة",
+   "status": "آجل"
+  },
+  {
+   "id": "exp-6",
+   "date": "2026-12-19",
+   "amount": 1611.75,
+   "category": "ورد طبيعي",
+   "type": "على فعالية",
+   "event": "زفاف ريم وفيصل",
+   "vendor": "ورشة النجارة",
+   "status": "مدفوع"
+  },
+  {
+   "id": "exp-7",
+   "date": "2026-12-19",
+   "amount": 445,
+   "category": "ورد طبيعي",
+   "type": "على فعالية",
+   "event": "زفاف دانة وحمد",
+   "vendor": "مورد الديكور",
+   "status": "مدفوع"
+  },
+  {
+   "id": "exp-8",
+   "date": "2026-12-19",
+   "amount": 60,
+   "category": "أكل الطاقم",
+   "type": "على فعالية",
+   "event": "زفاف دانة وحمد",
+   "vendor": "مورد الإضاءة",
+   "status": "نقدي"
+  },
+  {
+   "id": "exp-9",
+   "date": "2026-12-19",
+   "amount": 125,
+   "category": "أكل الطاقم",
+   "type": "على فعالية",
+   "event": "زفاف دانة وحمد",
+   "vendor": "مورد الورد",
+   "status": "آجل"
+  },
+  {
+   "id": "exp-10",
+   "date": "2026-12-19",
+   "amount": 148.2,
+   "category": "أكل الطاقم",
+   "type": "على فعالية",
+   "event": "زفاف ريم وفيصل",
+   "vendor": "مطعم الطاقم",
+   "status": "مدفوع"
+  },
+  {
+   "id": "exp-11",
+   "date": "2026-12-19",
+   "amount": 600,
+   "category": "كوشة",
+   "type": "رأسمالي",
+   "event": null,
+   "vendor": "محطة الوقود",
+   "status": "مدفوع"
+  },
+  {
+   "id": "exp-12",
+   "date": "2026-12-19",
+   "amount": 300,
+   "category": "ديزل",
+   "type": "تشغيلي",
+   "event": null,
+   "vendor": "مورد الكوشة",
+   "status": "مدفوع"
+  },
+  {
+   "id": "exp-13",
+   "date": "2026-12-18",
+   "amount": 800,
+   "category": "منسّق",
+   "type": "على فعالية",
+   "event": "زفاف مريم وسلطان",
+   "vendor": "ورشة النجارة",
+   "status": "آجل"
+  },
+  {
+   "id": "exp-14",
+   "date": "2026-12-18",
+   "amount": 225,
+   "category": "أكل الطاقم",
+   "type": "على فعالية",
+   "event": "زفاف مريم وسلطان",
+   "vendor": "مورد الديكور",
+   "status": "مدفوع"
+  },
+  {
+   "id": "exp-15",
+   "date": "2026-12-18",
+   "amount": 300,
+   "category": "ديزل",
+   "type": "تشغيلي",
+   "event": null,
+   "vendor": "مورد الإضاءة",
+   "status": "نقدي"
+  },
+  {
+   "id": "exp-16",
+   "date": "2026-12-18",
+   "amount": 300,
+   "category": "ديزل",
+   "type": "تشغيلي",
+   "event": null,
+   "vendor": "مورد الورد",
+   "status": "مدفوع"
+  },
+  {
+   "id": "exp-17",
+   "date": "2026-12-17",
+   "amount": 1737.75,
+   "category": "ورد صناعي",
+   "type": "رأسمالي",
+   "event": null,
+   "vendor": "مطعم الطاقم",
+   "status": "آجل"
+  },
+  {
+   "id": "exp-18",
+   "date": "2026-12-17",
+   "amount": 2500,
+   "category": "ضيافة",
+   "type": "على فعالية",
+   "event": "زفاف مريم وسلطان",
+   "vendor": "محطة الوقود",
+   "status": "مدفوع"
+  },
+  {
+   "id": "exp-19",
+   "date": "2026-12-17",
+   "amount": 525,
+   "category": "مواد فعالية",
+   "type": "على فعالية",
+   "event": "زفاف مريم وسلطان",
+   "vendor": "مورد الكوشة",
+   "status": "مدفوع"
+  },
+  {
+   "id": "exp-20",
+   "date": "2026-12-17",
+   "amount": 525,
+   "category": "مواد فعالية",
+   "type": "على فعالية",
+   "event": "زفاف دانة وحمد",
+   "vendor": "ورشة النجارة",
+   "status": "مدفوع"
+  },
+  {
+   "id": "exp-21",
+   "date": "2026-12-17",
+   "amount": 1200,
+   "category": "أدوات ورشة",
+   "type": "تشغيلي",
+   "event": null,
+   "vendor": "مورد الديكور",
+   "status": "آجل"
+  },
+  {
+   "id": "exp-22",
+   "date": "2026-12-17",
+   "amount": 120,
+   "category": "مرايا",
+   "type": "رأسمالي",
+   "event": null,
+   "vendor": "مورد الإضاءة",
+   "status": "نقدي"
+  },
+  {
+   "id": "exp-23",
+   "date": "2026-12-17",
+   "amount": 220,
+   "category": "مرايا",
+   "type": "رأسمالي",
+   "event": null,
+   "vendor": "مورد الورد",
+   "status": "مدفوع"
+  },
+  {
+   "id": "exp-24",
+   "date": "2026-12-16",
+   "amount": 1317.75,
+   "category": "ديكور قابل للإعادة",
+   "type": "رأسمالي",
+   "event": null,
+   "vendor": "مطعم الطاقم",
+   "status": "مدفوع"
+  },
+  {
+   "id": "exp-25",
+   "date": "2026-12-16",
+   "amount": 37.91,
+   "category": "أدوات ورشة",
+   "type": "تشغيلي",
+   "event": null,
+   "vendor": "محطة الوقود",
+   "status": "آجل"
+  }
+ ],
+ "eventDetail": {
+  "id": "ev-1",
+  "name": "زفاف نور وعمر",
+  "clientName": "نور وعمر",
+  "date": "2026-12-29",
+  "city": "دبي",
+  "location": "قاعة الأفراح",
+  "attendees": 70,
+  "revenue": 27000,
+  "collected": 18360,
+  "status": "قيد التجهيز",
+  "expensesTotal": 11070,
+  "readiness": {
+   "contract": true,
+   "collection": 68,
+   "vendors": {
+    "confirmed": 3,
+    "total": 5
+   },
+   "warehouse": true
+  },
+  "timeline": [
+   {
+    "when": "قبل 21 يوم",
+    "what": "توقيع العقد",
+    "done": true
+   },
+   {
+    "when": "قبل 14 يوم",
+    "what": "دفعة أولى مستلمة",
+    "done": true
+   },
+   {
+    "when": "قبل 7 أيام",
+    "what": "تأكيد الموردين",
+    "done": false
+   },
+   {
+    "when": "اليوم",
+    "what": "تجهيز المخزن",
+    "done": true
+   },
+   {
+    "when": "غداً",
+    "what": "تركيب القاعة",
+    "done": false
+   }
+  ],
+  "documents": [
+   {
+    "name": "العقد",
+    "ref": "CT-2026-0078",
+    "status": "موقّع"
+   },
+   {
+    "name": "الفاتورة",
+    "ref": "INV-2026-0112",
+    "status": "مدفوعة جزئياً"
+   },
+   {
+    "name": "عرض السعر",
+    "ref": "QT-2026-0244",
+    "status": "مقبول"
+   }
+  ]
+ }
+}

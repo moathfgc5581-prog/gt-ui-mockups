@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Golden Touch — تصميمين للوحة</title>
+<style>
+  @font-face{font-family:'Tajawal';src:url('site/b/fonts/tajawal-arabic-400-normal.woff2') format('woff2');font-weight:400;font-display:swap}
+  @font-face{font-family:'Tajawal';src:url('site/b/fonts/tajawal-arabic-700-normal.woff2') format('woff2');font-weight:700;font-display:swap}
+  :root{
+    --ink:#1F1B18; --paper:#FAF7F2; --line:#E4DCD0;
+    --copper:#B87856; --ruby:#9E3B3B;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{
+    background:var(--paper); color:var(--ink);
+    font-family:'Tajawal',system-ui,-apple-system,sans-serif;
+    min-height:100vh; display:flex; flex-direction:column;
+    align-items:center; justify-content:center; padding:32px 20px; gap:28px;
+  }
+  h1{font-size:22px;font-weight:700;letter-spacing:-.01em}
+  .sub{font-size:14px;color:#6B6259;margin-top:6px;text-align:center}
+  .cards{display:flex;gap:20px;flex-wrap:wrap;justify-content:center;width:100%;max-width:760px}
+  a.card{
+    flex:1 1 300px; max-width:360px; min-height:200px;
+    background:#fff; border:1px solid var(--line); border-radius:14px;
+    padding:26px 24px; text-decoration:none; color:inherit;
+    display:flex; flex-direction:column; justify-content:space-between;
+    transition:border-color .18s, transform .18s;
+  }
+  a.card:hover{border-color:var(--copper);transform:translateY(-2px)}
+  .tag{font-size:12px;letter-spacing:.14em;color:var(--copper);font-weight:700}
+  .name{font-size:26px;font-weight:700;margin:10px 0 8px}
+  .desc{font-size:14px;color:#6B6259;line-height:1.7}
+  .go{margin-top:18px;font-size:14px;color:var(--ruby);font-weight:700}
+  footer{font-size:12px;color:#8C8378;text-align:center;line-height:1.9}
+  @media(max-width:600px){ h1{font-size:19px} .name{font-size:22px} }
+</style>
+</head>
+<body>
+  <div style="text-align:center">
+    <h1>Golden Touch — تصميمين للوحة</h1>
+    <p class="sub">اضغط على أي واحد يفتح على التلفون أو اللابتوب</p>
+  </div>
+
+  <div class="cards">
+    <a class="card" href="site/a/">
+      <div>
+        <div class="tag">التصميم الأول</div>
+        <div class="name">ستارة الأسبوع</div>
+        <div class="desc">الوقت يمرّ كستارة تنفتح.<br>ثلاث شاشات: الأسبوع، اليوم، تفاصيل العرس.</div>
+      </div>
+      <div class="go">افتح ←</div>
+    </a>
+
+    <a class="card" href="site/b/">
+      <div>
+        <div class="tag">التصميم الثاني</div>
+        <div class="name">الخاتم</div>
+        <div class="desc">المحصّل جوّا تجويف، والناقص حوله.<br>الرقم هو البطل، والخاتم زينة معنى.</div>
+      </div>
+      <div class="go">افتح ←</div>
+    </a>
+  </div>
+
+  <footer>
+    من Golden Touch · أعراس ومناسبات · الإمارات<br>
+    <span style="opacity:.7">البيانات: عيّنة للعرض — الأرقام النهائية من الـCRM</span>
+  </footer>
+</body>
+</html>

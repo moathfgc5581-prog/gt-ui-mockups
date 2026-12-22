@@ -1,0 +1,9 @@
+@import "tailwindcss";
+@theme {
+  --color-bg:#EEF0EC; --color-surface:#FAFBF8; --color-rose:#B5727A; --color-ink:#232822;
+  --color-wine:#5E2A35; --color-euc:#7E9A86; --color-clay:#B4664A; --color-stone:#B8B2A6; --color-gold:#B39A5E;
+  --font-display:"Reem Kufi",serif; --font-body:"Noto Naskh Arabic",serif; --font-num:"Readex Pro",sans-serif;
+}
+html,body{overflow-x:hidden;background:var(--color-bg);color:var(--color-ink);font-family:var(--font-body);margin:0}
+.num{font-family:var(--font-num);font-variant-numeric:tabular-nums;font-feature-settings:"tnum"}
+.weave{background-image:repeating-linear-gradient(90deg,rgba(255,255,255,.07) 0 1px,transparent 1px 5px)}

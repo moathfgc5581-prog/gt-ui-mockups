@@ -1,0 +1,15 @@
+@font-face{font-family:"El Messiri";font-weight:600;font-display:swap;src:url(/fonts/el-messiri-arabic-600-normal.woff2) format("woff2");unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFF;}
+@font-face{font-family:"El Messiri";font-weight:600;font-display:swap;src:url(/fonts/el-messiri-latin-600-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F;}
+@font-face{font-family:"Tajawal";font-weight:400;font-display:swap;src:url(/fonts/tajawal-arabic-400-normal.woff2) format("woff2");unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFF;}
+@font-face{font-family:"Tajawal";font-weight:400;font-display:swap;src:url(/fonts/tajawal-latin-400-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F;}
+@font-face{font-family:"Tajawal";font-weight:500;font-display:swap;src:url(/fonts/tajawal-arabic-500-normal.woff2) format("woff2");unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFF;}
+@font-face{font-family:"Tajawal";font-weight:500;font-display:swap;src:url(/fonts/tajawal-latin-500-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F;}
+@font-face{font-family:"Tajawal";font-weight:700;font-display:swap;src:url(/fonts/tajawal-arabic-700-normal.woff2) format("woff2");unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFF;}
+@font-face{font-family:"Tajawal";font-weight:700;font-display:swap;src:url(/fonts/tajawal-latin-700-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F;}
+@font-face{font-family:"Markazi Text";font-weight:500;font-display:swap;src:url(/fonts/markazi-text-arabic-500-normal.woff2) format("woff2");unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFF;}
+@font-face{font-family:"Markazi Text";font-weight:500;font-display:swap;src:url(/fonts/markazi-text-latin-500-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F;}
+@font-face{font-family:"Markazi Text";font-weight:600;font-display:swap;src:url(/fonts/markazi-text-arabic-600-normal.woff2) format("woff2");unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFF;}
+@font-face{font-family:"Markazi Text";font-weight:600;font-display:swap;src:url(/fonts/markazi-text-latin-600-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F;}
+@font-face{font-family:"Markazi Text";font-weight:700;font-display:swap;src:url(/fonts/markazi-text-arabic-700-normal.woff2) format("woff2");unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFF;}
+@font-face{font-family:"Markazi Text";font-weight:700;font-display:swap;src:url(/fonts/markazi-text-latin-700-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F;}
+
