@@ -1,0 +1,935 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0e0d0c">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<title>Golden Touch</title>
+<style>
+@font-face{font-family:'NotoAr';src:url('fonts/NotoSansArabic-400.woff2') format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:'NotoAr';src:url('fonts/NotoSansArabic-500.woff2') format('woff2');font-weight:500;font-display:swap}
+@font-face{font-family:'NotoAr';src:url('fonts/NotoSansArabic-600.woff2') format('woff2');font-weight:600;font-display:swap}
+
+/* ═══════════════════════════════════════════════════════════════
+   Golden Touch — دارك (v3)
+   
+   مرجع: apple-design (materials, depth, typography) +
+         build-design-system/taste (bans, tokens)
+   
+   الحظر المطبّق: بلا gradients · بلا emoji · بلا exclamation
+   العمق: surface steps + hairline (مو shadows)
+   الكثافة: الماك أولاً — 1400px، عمودين
+   ═══════════════════════════════════════════════════════════════ */
+
+:root{
+  /* ═══ أسطح دارك: تدرّج حجري دافي (ضوء قاعة، مو أزرق تقني) ═══ */
+  --s0:  #0e0d0c;   /* أعمق — خلفية الصفحة */
+  --s1:  #161514;   /* سطح البطاقة */
+  --s2:  #1e1c1a;   /* مرتفع */
+  --s3:  #282523;   /* hover / نشط */
+  --s4:  #332f2c;   /* حد / حافة */
+
+  /* ═══ النص: 3 أدوار بس ═══ */
+  --t1:  #f4f0ea;   /* أساسي */
+  --t2:  #b3aaa0;   /* ثانوي */
+  --t3:  #857d74;   /* خفيف */
+
+  /* ═══ فواصل: hairline بالموجب (Apple §12) ═══ */
+  --hair:    rgba(244,240,234,.10);
+  --hair-2:  rgba(244,240,234,.06);
+
+  /* ═══ دلالي: مطفأ، يفوت باللوحة ═══ */
+  --red:     #e06a5f;
+  --amber:   #d99b52;
+  --green:   #6dbf87;
+
+  /* ═══ الأكسنت الوحيد: نحاس دافي ═══ */
+  --copper:  #c98b5c;
+  --copper-2:#a96f45;
+
+  /* ═══ ضوء الكوشة: الذهبي ═══ */
+  --halo:    #d4a961;
+
+  /* ═══ الحواف ═══ */
+  --r-xs: 4px; --r-sm: 6px; --r-md: 10px; --r-lg: 14px; --r-xl: 18px;
+
+  /* ═══ المسافات: شبكة 4px ═══ */
+  --s1: 4px;  --s2: 8px;  --s3: 12px; --s4: 16px;
+  --s5: 20px; --s6: 24px; --s7: 28px; --s8: 32px;
+  --s10: 40px; --s12: 48px; --s16: 64px;
+
+  /* ═══ الخط: أدوار واضحة ═══ */
+  --f-mega:  72px;
+  --f-huge:  52px;
+  --f-big:   34px;
+  --f-title: 26px;
+  --f-head:  20px;
+  --f-lead:  17px;
+  --f-body:  15px;
+  --f-sub:   13px;
+  --f-cap:   12px;
+  --f-micro: 11px;
+
+  /* ═══ الحركة: منحنى واحد، بلا bounce ═══ */
+  --ease: cubic-bezier(.32,.72,0,1);
+  --fast: 120ms; --mid: 200ms; --slow: 320ms;
+
+  --hit: 44px;
+}
+
+/* ═══ العربي: بلا tracking، سطور أوسع ═══ */
+html[lang=ar] *{ letter-spacing: 0 !important; }
+html[lang=ar]{
+  --f-huge:  46px;
+  --f-big:   30px;
+  --f-title: 24px;
+  --f-lead:  17px;
+  --f-body:  16px;
+  --f-sub:   14px;
+  --f-cap:   13px;
+}
+html[lang=ar] body{ line-height: 1.65; }
+
+
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html{-webkit-text-size-adjust:100%}
+body{
+  background:var(--s0);color:var(--t1);
+  font-family:'NotoAr',-apple-system,BlinkMacSystemFont,system-ui,sans-serif;
+  font-size:var(--f-body);line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+  padding-bottom:env(safe-area-inset-bottom);
+  min-height:100vh;
+}
+bdi{unicode-bidi:isolate}
+.num{font-variant-numeric:tabular-nums;direction:ltr;unicode-bidi:isolate;display:inline}
+
+/* ═══ الشريط العلوي: زجاجي (Apple §12) ═══ */
+.bar{
+  position:sticky;top:0;z-index:40;
+  background:rgba(14,13,12,.72);
+  -webkit-backdrop-filter:blur(24px) saturate(160%);
+  backdrop-filter:blur(24px) saturate(160%);
+  border-bottom:1px solid var(--hair-2);
+  padding-top:env(safe-area-inset-top);
+}
+.bar-in{
+  max-width:1440px;margin:0 auto;
+  padding:var(--s3) var(--s6);
+  display:flex;align-items:center;justify-content:space-between;gap:var(--s5);
+}
+.brand{
+  font-size:var(--f-sub);font-weight:600;
+  letter-spacing:.06em;color:var(--t1);
+  display:flex;align-items:center;gap:var(--s2);
+}
+html[lang=ar] .brand{letter-spacing:0 !important;font-size:var(--f-body)}
+.brand-mark{
+  width:7px;height:7px;border-radius:50%;
+  background:var(--halo);flex-shrink:0;
+  box-shadow:0 0 0 3px rgba(212,169,97,.12);
+}
+.bar-right{display:flex;align-items:center;gap:var(--s3)}
+.stamp{font-size:var(--f-cap);color:var(--t3)}
+.langbtn{
+  font-family:inherit;font-size:var(--f-cap);font-weight:500;
+  color:var(--t2);background:var(--s2);
+  border:1px solid var(--hair);border-radius:var(--r-sm);
+  padding:var(--s2) var(--s3);cursor:pointer;min-height:32px;
+  transition:background var(--fast) var(--ease),color var(--fast) var(--ease);
+}
+.langbtn:hover{background:var(--s3);color:var(--t1)}
+.langbtn:focus-visible{outline:2px solid var(--copper);outline-offset:2px}
+
+/* ═══ الحاوية ═══ */
+.shell{max-width:1440px;margin:0 auto;padding:var(--s8) var(--s6) var(--s16)}
+
+/* ═══════════════════════════════════════════════════
+   المنطقة العليا: العرس القادم + السياق (عمودين)
+   ═══════════════════════════════════════════════════ */
+.top{
+  display:grid;
+  grid-template-columns:1.55fr 1fr;
+  gap:var(--s5);
+  margin-bottom:var(--s8);
+  align-items:stretch;
+}
+@media(max-width:1000px){ .top{grid-template-columns:1fr} }
+
+/* ── البطل: العدّ ── */
+.hero{
+  background:var(--s1);
+  border:1px solid var(--hair-2);
+  border-radius:var(--r-xl);
+  padding:var(--s7) var(--s7) var(--s7);
+  position:relative;
+  overflow:hidden;
+  display:flex;flex-direction:column;
+  justify-content:center;
+}
+.hero[hidden]{display:none}
+/* التوقيع: خيط ضوء ذهبي على الحافة العليا — ضوء الكوشة */
+.hero::before{
+  content:'';position:absolute;inset-block-start:0;
+  inset-inline:var(--s7);
+  height:1px;
+  background:linear-gradient(90deg,
+    transparent, rgba(212,169,97,.45), transparent);
+}
+.hero-eyebrow{
+  font-size:var(--f-cap);font-weight:600;
+  color:var(--copper);
+  margin-bottom:var(--s5);
+  display:flex;align-items:center;gap:var(--s2);
+}
+.hero-count{
+  display:flex;align-items:baseline;gap:var(--s3);
+  margin-bottom:var(--s4);
+  flex-wrap:nowrap;
+}
+.count-n{
+  font-size:var(--f-mega);font-weight:600;
+  line-height:.9;color:var(--t1);
+  font-variant-numeric:tabular-nums;
+  letter-spacing:-.045em;
+}
+html[lang=ar] .count-n{letter-spacing:0 !important}
+.count-u{
+  font-size:var(--f-title);font-weight:500;
+  color:var(--t3);
+}
+.hero-name{
+  font-size:var(--f-big);font-weight:600;
+  line-height:1.15;margin-bottom:var(--s2);
+  letter-spacing:-.02em;
+}
+html[lang=ar] .hero-name{letter-spacing:0 !important;font-size:var(--f-title)}
+.hero-venue{
+  font-size:var(--f-sub);color:var(--t2);
+  margin-bottom:var(--s5);
+  display:flex;align-items:center;gap:var(--s2);flex-wrap:wrap;
+}
+.hero-venue i{
+  width:3px;height:3px;border-radius:50%;
+  background:var(--t3);flex-shrink:0;font-style:normal;
+}
+.hero-facts{
+  display:flex;gap:var(--s6);flex-wrap:wrap;
+  padding-top:var(--s4);
+  border-top:1px solid var(--hair-2);
+  margin-bottom:var(--s5);
+}
+.fact{display:flex;flex-direction:column;gap:3px}
+.fact-k{font-size:var(--f-micro);color:var(--t3);text-transform:none}
+.fact-v{
+  font-size:var(--f-lead);font-weight:600;
+  font-variant-numeric:tabular-nums;
+  color:var(--t1);
+}
+.fact-v.is-red{color:var(--red)}
+.fact-v.is-amber{color:var(--amber)}
+.fact-v.is-green{color:var(--green)}
+.hero-acts{display:flex;gap:var(--s2);flex-wrap:wrap}
+
+/* ── أزرار ── */
+.btn{
+  font-family:inherit;font-size:var(--f-sub);font-weight:500;
+  border-radius:var(--r-md);cursor:pointer;
+  padding:0 var(--s5);min-height:40px;
+  display:inline-flex;align-items:center;justify-content:center;gap:var(--s2);
+  border:1px solid transparent;
+  transition:background var(--fast) var(--ease),border-color var(--fast) var(--ease);
+  text-decoration:none;
+}
+.btn:focus-visible{outline:2px solid var(--copper);outline-offset:2px}
+.btn-primary{background:var(--copper);color:#17110c;font-weight:600}
+.btn-primary:hover{background:var(--copper-2);color:#f4f0ea}
+.btn-ghost{background:var(--s2);color:var(--t1);border-color:var(--hair)}
+.btn-ghost:hover{background:var(--s3)}
+
+/* ── العمود التاني: مهام اليوم ── */
+.side{
+  background:var(--s1);
+  border:1px solid var(--hair-2);
+  border-radius:var(--r-xl);
+  padding:var(--s5);
+  display:flex;flex-direction:column;
+}
+.side-h{
+  display:flex;align-items:baseline;justify-content:space-between;
+  gap:var(--s3);margin-bottom:var(--s4);
+  padding-bottom:var(--s3);
+  border-bottom:1px solid var(--hair-2);
+}
+.side-t{font-size:var(--f-head);font-weight:600}
+.side-c{font-size:var(--f-cap);color:var(--t3)}
+
+.tasks{display:flex;flex-direction:column;gap:1px;flex:1}
+.task{
+  display:flex;align-items:flex-start;gap:var(--s3);
+  padding:var(--s3) var(--s2);
+  cursor:pointer;border-radius:var(--r-sm);
+  transition:background var(--fast) var(--ease);
+}
+.task:hover{background:var(--s2)}
+.task:focus-visible{outline:2px solid var(--copper);outline-offset:-1px;background:var(--s2)}
+.task.done{opacity:.38}
+.task.done .task-name{text-decoration:line-through}
+
+.chk{
+  flex-shrink:0;width:28px;height:28px;
+  display:flex;align-items:center;justify-content:center;
+  margin-top:-2px;
+  background:none;border:0;cursor:pointer;padding:0;
+}
+.chk i{
+  width:18px;height:18px;border-radius:50%;
+  border:1.5px solid var(--s4);
+  display:flex;align-items:center;justify-content:center;
+  transition:background var(--fast) var(--ease),border-color var(--fast) var(--ease);
+}
+.chk i::after{
+  content:'';width:7px;height:4px;
+  border-left:1.5px solid var(--s0);border-bottom:1.5px solid var(--s0);
+  transform:rotate(-45deg) translateY(-1px) scale(0);
+  opacity:0;transition:opacity var(--fast) var(--ease);
+}
+.task.done .chk i{background:var(--green);border-color:var(--green)}
+.task.done .chk i::after{opacity:1;transform:rotate(-45deg) translateY(-1px) scale(1)}
+.chk:focus-visible i{outline:2px solid var(--copper);outline-offset:3px}
+
+.task-body{flex:1;min-width:0}
+.task-name{
+  font-size:var(--f-sub);font-weight:600;
+  line-height:1.35;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.task-act{
+  font-size:var(--f-cap);color:var(--t3);
+  line-height:1.4;margin-top:2px;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.task-amt{
+  font-size:var(--f-sub);font-weight:600;
+  font-variant-numeric:tabular-nums;white-space:nowrap;
+  flex-shrink:0;text-align:end;
+}
+
+/* ═══════════════════════════════════════════════════
+   كروت الأعراس — كبيرة، عمودين على الديسكتوب
+   ═══════════════════════════════════════════════════ */
+.sec-h{
+  display:flex;align-items:baseline;justify-content:space-between;
+  gap:var(--s4);margin-bottom:var(--s4);
+}
+.sec-t{
+  font-size:var(--f-head);font-weight:600;
+}
+.sec-c{font-size:var(--f-cap);color:var(--t3)}
+
+.grid{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:var(--s4);
+}
+@media(min-width:1500px){ .grid{grid-template-columns:repeat(3,1fr)} }
+
+.card{
+  background:var(--s1);
+  border:1px solid var(--hair-2);
+  border-radius:var(--r-lg);
+  padding:var(--s5) var(--s5) var(--s4);
+  cursor:pointer;
+  display:flex;flex-direction:column;
+  gap:var(--s3);
+  min-height:210px;
+  transition:background var(--fast) var(--ease),
+             border-color var(--fast) var(--ease);
+  position:relative;
+  overflow:hidden;
+}
+.card:hover{background:var(--s2);border-color:var(--hair)}
+.card:focus-visible{outline:2px solid var(--copper);outline-offset:2px}
+.card.paid{opacity:.5}
+
+/* الحافة الدلالية: خيط 2px علوي بلون الحالة */
+.card::after{
+  content:'';position:absolute;inset-block-start:0;
+  inset-inline:0;height:3px;
+}
+.card.crit::after{background:var(--red)}
+.card.soon::after{background:var(--amber)}
+.card.ok::after{background:transparent}
+
+.card-top{
+  display:flex;align-items:flex-start;justify-content:space-between;
+  gap:var(--s4);
+  margin-bottom:var(--s1);
+}
+.card-count{display:flex;align-items:baseline;gap:var(--s2);min-width:0}
+.card-n{
+  font-size:var(--f-huge);font-weight:600;
+  line-height:.9;
+  font-variant-numeric:tabular-nums;
+  letter-spacing:-.05em;
+  color:var(--t1);
+}
+html[lang=ar] .card-n{letter-spacing:0 !important}
+.card-u{
+  font-size:var(--f-sub);font-weight:500;color:var(--t3);
+  white-space:nowrap;
+}
+.card.crit .card-n{color:var(--red)}
+.card.date{display:flex;align-items:center;gap:var(--s2);flex-shrink:0}
+.card-d{
+  font-size:var(--f-sub);font-weight:600;
+  font-variant-numeric:tabular-nums;
+  color:var(--t2);
+}
+
+.card-name{
+  font-size:var(--f-lead);font-weight:600;
+  line-height:1.35;
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;
+  overflow:hidden;
+  min-height:calc(1.35em * 2);
+}
+.card-venue{
+  font-size:var(--f-cap);color:var(--t3);
+  line-height:1.5;
+  display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;
+  overflow:hidden;
+}
+
+.card-foot{
+  display:flex;align-items:baseline;justify-content:space-between;
+  gap:var(--s3);
+  padding-top:var(--s3);
+  border-top:1px solid var(--hair-2);
+  margin-top:auto;
+}
+.card-amt{
+  font-size:var(--f-head);font-weight:600;
+  font-variant-numeric:tabular-nums;
+  letter-spacing:-.02em;
+}
+html[lang=ar] .card-amt{letter-spacing:0 !important}
+.card-amt small{
+  font-size:var(--f-cap);font-weight:400;
+  color:var(--t3);margin-inline-start:3px;
+  letter-spacing:0;
+}
+.card-flag{
+  font-size:var(--f-cap);font-weight:600;
+  white-space:nowrap;
+}
+.flag-crit{color:var(--red)}
+.flag-attn{color:var(--amber)}
+.flag-ok{color:var(--green)}
+.flag-mute{color:var(--t3);font-weight:500}
+
+/* ═══ الملخّص ═══ */
+.sumline{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  gap:var(--s4);
+  margin-top:var(--s8);
+  padding-top:var(--s6);
+  border-top:1px solid var(--hair-2);
+}
+.sum{display:flex;flex-direction:column;gap:var(--s2)}
+.sum-k{
+  font-size:var(--f-cap);color:var(--t3);
+}
+.sum-v{
+  font-size:var(--f-big);font-weight:600;
+  font-variant-numeric:tabular-nums;
+  letter-spacing:-.03em;line-height:1;
+}
+html[lang=ar] .sum-v{letter-spacing:0 !important;font-size:var(--f-title)}
+.sum-v small{
+  font-size:var(--f-sub);font-weight:400;
+  color:var(--t3);margin-inline-start:4px;letter-spacing:0;
+}
+.sum.is-red .sum-v{color:var(--red)}
+
+/* ═══ حالات ═══ */
+.empty{
+  padding:var(--s10) var(--s4);text-align:center;
+  grid-column:1/-1;
+}
+.empty-t{font-size:var(--f-lead);font-weight:500;color:var(--t2)}
+.empty-s{font-size:var(--f-sub);color:var(--t3);margin-top:var(--s1)}
+
+footer{
+  padding:var(--s6) 0;
+  margin-top:var(--s8);
+  border-top:1px solid var(--hair-2);
+}
+.foot{
+  font-size:var(--f-micro);color:var(--t3);
+  line-height:1.8;
+}
+.foot b{color:var(--t2);font-weight:500}
+.stale{color:var(--amber)}
+
+/* ═══ Sheet ═══ */
+.scrim{
+  position:fixed;inset:0;background:rgba(8,7,6,.62);
+  -webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px);
+  opacity:0;pointer-events:none;visibility:hidden;
+  transition:opacity var(--mid) var(--ease),visibility 0s linear var(--mid);
+  z-index:50;
+}
+.scrim.open{opacity:1;pointer-events:auto;visibility:visible;transition:opacity var(--mid) var(--ease),visibility 0s}
+.sheet{
+  position:fixed;inset-inline:0;bottom:0;
+  background:var(--s2);
+  border-top:1px solid var(--hair);
+  border-radius:var(--r-xl) var(--r-xl) 0 0;
+  transform:translateY(100%);visibility:hidden;
+  transition:transform var(--slow) var(--ease),visibility 0s linear var(--slow);
+  z-index:51;max-height:88dvh;overflow-y:auto;
+  padding:var(--s2) var(--s6) calc(var(--s6) + env(safe-area-inset-bottom));
+  box-shadow:0 -12px 48px rgba(0,0,0,.5);
+  max-width:720px;margin-inline:auto;
+}
+.sheet.open{transform:translateY(0);visibility:visible;transition:transform var(--slow) var(--ease),visibility 0s}
+.sheet-grab{
+  width:36px;height:4px;background:var(--s4);
+  border-radius:var(--r-xs);margin:var(--s2) auto var(--s5);
+}
+.sheet-close{
+  position:absolute;inset-inline-end:var(--s3);top:var(--s3);
+  width:44px;height:44px;border-radius:50%;
+  background:var(--s3);border:0;cursor:pointer;
+  font-size:16px;color:var(--t2);
+  display:flex;align-items:center;justify-content:center;
+}
+.sheet-h{
+  font-size:var(--f-head);font-weight:600;
+  margin-bottom:var(--s1);
+  padding-inline-end:var(--s12);
+}
+.sheet-sub{font-size:var(--f-sub);color:var(--t3);margin-bottom:var(--s5)}
+
+.kv{
+  background:rgba(14,13,12,.4);
+  border:1px solid var(--hair-2);
+  border-radius:var(--r-md);
+  overflow:hidden;margin-bottom:var(--s4);
+}
+.kv-row{
+  display:flex;justify-content:space-between;align-items:center;
+  gap:var(--s4);padding:var(--s3) var(--s4);
+  border-bottom:1px solid var(--hair-2);
+}
+.kv-row:last-child{border-bottom:0}
+.kv-k{font-size:var(--f-sub);color:var(--t3)}
+.kv-v{
+  font-size:var(--f-sub);font-weight:500;color:var(--t1);
+  text-align:end;
+}
+.kv-v.num{font-variant-numeric:tabular-nums}
+.sheet-acts{
+  display:flex;flex-direction:column;gap:var(--s2);
+  margin-top:var(--s4);
+}
+
+/* ═══ Toast ═══ */
+.toast{
+  position:fixed;
+  bottom:calc(var(--s5) + env(safe-area-inset-bottom));
+  left:50%;right:auto;transform:translate(-50%,16px);
+  background:var(--s3);
+  border:1px solid var(--hair);
+  color:var(--t1);
+  border-radius:var(--r-md);
+  padding:var(--s3) var(--s4);
+  font-size:var(--f-sub);
+  display:flex;align-items:center;gap:var(--s3);
+  opacity:0;pointer-events:none;
+  transition:opacity var(--mid) var(--ease),transform var(--mid) var(--ease);
+  z-index:60;
+  box-shadow:0 12px 32px rgba(0,0,0,.5);
+  white-space:nowrap;
+}
+.toast.show{opacity:1;pointer-events:auto;transform:translate(-50%,0)}
+.toast button{
+  font-family:inherit;font-size:var(--f-sub);font-weight:600;
+  color:var(--copper);background:none;border:0;cursor:pointer;
+  padding:0;
+}
+
+/* ═══ الموبايل: تتفكك الأعمدة ═══ */
+@media(max-width:760px){
+  .bar-in{padding:var(--s3) var(--s4)}
+  .shell{padding:var(--s5) var(--s4) var(--s10)}
+  .hero{padding:var(--s5) var(--s5) var(--s4)}
+  .hero::before{inset-inline:var(--s5)}
+  .count-n{font-size:64px}
+  .hero-name{font-size:var(--f-title)}
+  .grid{grid-template-columns:1fr;gap:var(--s3)}
+  .sumline{grid-template-columns:1fr;gap:var(--s3)}
+  .sum-v{font-size:var(--f-title)}
+  .card{padding:var(--s4)}
+  .card-n{font-size:var(--f-big)}
+  .btn{min-height:var(--hit)}
+}
+
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{transition:none!important;animation:none!important}
+}
+@media(prefers-reduced-transparency:reduce){
+  .bar{background:var(--s0);backdrop-filter:none;-webkit-backdrop-filter:none}
+}
+</style>
+</head>
+<body>
+
+<div class="bar">
+  <div class="bar-in">
+    <div class="brand"><span class="brand-mark"></span>Golden Touch · إدارة الأعراس</div>
+    <div class="bar-right">
+      <span class="stamp" id="stamp"></span>
+      <button class="langbtn" id="langBtn" type="button">EN</button>
+    </div>
+  </div>
+</div>
+
+<div class="shell">
+
+  <div class="top">
+    <section class="hero" id="hero" hidden>
+      <div class="hero-eyebrow" id="heroEyebrow"></div>
+      <div class="hero-count" id="heroCount"></div>
+      <div class="hero-name" id="heroName"></div>
+      <div class="hero-venue" id="heroVenue"></div>
+      <div class="hero-facts" id="heroFacts"></div>
+      <div class="hero-acts" id="heroActs"></div>
+    </section>
+
+    <section class="side">
+      <div class="side-h">
+        <div class="side-t">مهام اليوم</div>
+        <div class="side-c" id="taskCount"></div>
+      </div>
+      <div class="tasks" id="tasks"></div>
+    </section>
+  </div>
+
+  <div class="sec-h">
+    <div class="sec-t">الأعراس الجاية</div>
+    <div class="sec-c" id="evCount"></div>
+  </div>
+  <div class="grid" id="grid"></div>
+
+  <div class="sumline" id="summary"></div>
+
+  <footer><div class="foot" id="foot"></div></footer>
+</div>
+
+<div class="scrim" id="scrim"></div>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetH">
+  <div class="sheet-grab"></div>
+  <button class="sheet-close" id="sheetClose" type="button" aria-label="تسكير">✕</button>
+  <div class="sheet-h" id="sheetH"></div>
+  <div class="sheet-sub" id="sheetSub"></div>
+  <div class="kv" id="sheetKv"></div>
+  <div class="sheet-acts" id="sheetActs"></div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite">
+  <span id="toastText"></span>
+  <button id="toastUndo" type="button">تراجع</button>
+</div>
+
+<script>
+const LANG_IS_AR = true;
+const L = {
+    other: "en.html",
+    currency: "درهم",
+    noVenue: "مكان غير مسجّل",
+    wa: "واتساب",
+    call: "اتصال",
+    copy: "نسخ الرقم",
+    copied: "منسوخ",
+    copyFail: "ما نسخ",
+    details: "التفاصيل",
+    markDone: "علّم إنك تواصلت",
+    today: "اليوم",
+    daysUnit: "يوم",
+    daysShort: "يوم",
+    dayOne: "يوم",
+    nextEvent: "أقرب عرس",
+    nextEventLate: "أقرب عرس — دفعة متأخرة",
+    allDone: "خلصت كل شي لليوم",
+    allDoneSub: "ما في شي متأخر",
+    overdue: "متأخر",
+    week: "مستحق هالأسبوع",
+    outstanding: "الباقي كله",
+    source: "المصدر:",
+    method: "الحساب:",
+    methodText: "الباقي = العقد − المحصّل · الموعد النهائي قبل العرس بـ7 أيام",
+    toastContacted: "علّمت إنك تواصلت · تراجع",
+    loadError: "ما قدرت أجيب البيانات",
+    loadErrorSub: "تحقّق من الاتصال بالـCRM وجرّب تحدّث الصفحة",
+    remaining: "الباقي",
+    collected: "المدفوع",
+    contract: "قيمة العقد",
+    dueDate: "آخر موعد للدفع",
+    contractNo: "رقم العقد",
+    phone: "الرقم",
+    amount: "المبلغ",
+    status: "الحالة",
+    daysLeft: "باقي للعرس",
+    weekdays: ["أحد", "اثنين", "ثلاثاء", "أربعاء", "خميس", "جمعة", "سبت"],
+    daysWord: n => n === 0 ? "اليوم" : n === 1 ? "يوم" : n === 2 ? "يومين" : n <= 10 ? `${n} أيام` : `${n} يوم`,
+    stale: h => `البيانات عمرها ${Math.round(h)} ساعة`,
+    weekCount: n => `${n} أعراس`,
+    evCount: n => `${n} عرس`,
+    left: n => `${n} متبقي`
+  };
+const fmt = n => Math.round(n).toLocaleString('en-US');
+const esc = s => (s||'').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+const STORE = 'gt-done-dark-' + new Date().toISOString().slice(0,10);
+let done = new Set(JSON.parse(localStorage.getItem(STORE) || '[]'));
+let DATA = null, lastUndo = null, lastFocus = null, toastTimer = null;
+
+const save = () => localStorage.setItem(STORE, JSON.stringify([...done]));
+const key = t => t.contractId || (t.kind + '|' + t.client);
+
+const ne = e => ({...e, tag: LANG_IS_AR ? (e.tagAr||e.tagEn||'') : (e.tagEn||e.tagAr||'')});
+const nt = t => ({...t,
+  action: LANG_IS_AR ? (t.actionAr||t.subAr||'') : (t.actionEn||t.subEn||''),
+  tag: LANG_IS_AR ? (t.tagAr||'') : (t.tagEn||'')});
+
+async function boot(){
+  try {
+    const res = await fetch('src/data.json', {cache:'no-store'});
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    DATA = await res.json();
+  } catch (err) {
+    document.getElementById('hero').hidden = true;
+    document.getElementById('tasks').innerHTML =
+      `<div class="empty"><div class="empty-t">${L.loadError}</div>
+       <div class="empty-s">${L.loadErrorSub}</div></div>`;
+    console.error('load failed', err);
+    return;
+  }
+  render();
+  wire();
+}
+
+function render(){
+  const evs = DATA.events.map(ne).filter(e => e.days >= 0).sort((a,b) => a.days - b.days);
+  const tasks = DATA.tasks.map(nt);
+  const T = DATA.totals;
+
+  document.getElementById('stamp').textContent = DATA.generatedAtLocal;
+
+  /* ── البطل ── */
+  const hero = document.getElementById('hero');
+  if (evs.length) {
+    const e = evs[0];
+    hero.hidden = false;
+    document.getElementById('heroEyebrow').textContent =
+      e.state === 'overdue' ? L.nextEventLate : L.nextEvent;
+    document.getElementById('heroCount').innerHTML =
+      `<span class="count-n">${e.days}</span><span class="count-u">${e.days === 0 ? L.today : L.daysWord(e.days)}</span>`;
+    document.getElementById('heroName').innerHTML = `<bdi>${esc(e.client)}</bdi>`;
+    document.getElementById('heroVenue').innerHTML =
+      `<bdi>${esc(e.location || L.noVenue)}</bdi>` +
+      (e.city ? `<i></i><bdi>${esc(e.city)}</bdi>` : '');
+
+    const flagCls = e.state === 'overdue' ? 'is-red'
+      : (e.state === 'due_today' || e.state === 'due_soon') ? 'is-amber'
+      : e.remaining === 0 ? 'is-green' : '';
+    document.getElementById('heroFacts').innerHTML =
+      `<div class="fact"><span class="fact-k">${L.remaining}</span>
+        <span class="fact-v ${flagCls}">${fmt(e.remaining)}</span></div>
+       <div class="fact"><span class="fact-k">${L.collected}</span>
+        <span class="fact-v">${fmt(e.collected)}</span></div>
+       <div class="fact"><span class="fact-k">${L.contract}</span>
+        <span class="fact-v">${fmt(e.total)}</span></div>`;
+
+    const acts = [];
+    if (e.phone) acts.push(`<a class="btn btn-primary" href="https://wa.me/${e.phone.replace(/[^\d]/g,'')}" target="_blank" rel="noopener">${L.wa}</a>`);
+    acts.push(`<button class="btn btn-ghost" type="button" id="heroDetails">${L.details}</button>`);
+    document.getElementById('heroActs').innerHTML = acts.join('');
+    document.getElementById('heroDetails').onclick = () => openSheet(e);
+  } else hero.hidden = true;
+
+  /* ── المهام ── */
+  const open = tasks.filter(t => !done.has(key(t)));
+  document.getElementById('taskCount').textContent = open.length ? L.left(open.length) : '';
+  document.getElementById('tasks').innerHTML = open.length
+    ? open.map(t => `<div class="task" data-k="${esc(key(t))}" tabindex="0" role="button">
+        <button class="chk" type="button" aria-label="${L.markDone}"><i></i></button>
+        <div class="task-body">
+          <div class="task-name"><bdi>${esc(t.client)}</bdi></div>
+          <div class="task-act"><bdi>${esc(t.action)}</bdi></div>
+        </div>
+        ${t.amount ? `<span class="task-amt num">${fmt(t.amount)}</span>` : ''}
+      </div>`).join('')
+    : `<div class="empty" style="padding:var(--s6) 0"><div class="empty-t">${L.allDone}</div><div class="empty-s">${L.allDoneSub}</div></div>`;
+
+  /* ── كروت الأعراس ── */
+  document.getElementById('evCount').textContent = L.evCount(evs.length);
+  document.getElementById('grid').innerHTML = evs.length
+    ? evs.map(e => {
+        const cls = ['card'];
+        if (e.state === 'overdue') cls.push('crit');
+        else if (e.state === 'due_today' || e.state === 'due_soon') cls.push('soon');
+        else cls.push('ok');
+        if (e.remaining === 0) cls.push('paid');
+        const flagCls = e.state === 'overdue' ? 'flag-crit'
+          : (e.state === 'due_today' || e.state === 'due_soon') ? 'flag-attn'
+          : e.remaining === 0 ? 'flag-ok' : 'flag-mute';
+        const [, mm, dd] = e.date.split('-');
+        return `<div class="${cls.join(' ')}" data-k="${esc(e.contractId||e.contractNo)}" tabindex="0" role="button">
+          <div class="card-top">
+            <div class="card-count">
+              <span class="card-n">${e.days}</span>
+              <span class="card-u">${e.days === 0 ? L.today : L.daysWord(e.days)}</span>
+            </div>
+            <div class="card-date"><span class="card-d">${dd}/${mm}</span></div>
+          </div>
+          <div class="card-name"><bdi>${esc(e.client)}</bdi></div>
+          <div class="card-venue"><bdi>${esc(e.location || L.noVenue)}</bdi></div>
+          <div class="card-foot">
+            <span class="card-amt num">${e.remaining === 0 ? '—' : fmt(e.remaining)}<small>${L.currency}</small></span>
+            <span class="card-flag ${flagCls}">${esc(e.tag)}</span>
+          </div>
+        </div>`;
+      }).join('')
+    : `<div class="empty"><div class="empty-t">${L.allDone}</div></div>`;
+
+  /* ── الملخّص ── */
+  document.getElementById('summary').innerHTML = `
+    <div class="sum is-red"><div class="sum-k">${L.overdue}</div>
+      <div class="sum-v num">${fmt(T.overdueAmount)}<small>${L.currency}</small></div></div>
+    <div class="sum"><div class="sum-k">${L.week}</div>
+      <div class="sum-v num">${fmt(T.thisWeekAmount)}<small>${L.currency}</small></div></div>
+    <div class="sum"><div class="sum-k">${L.outstanding}</div>
+      <div class="sum-v num">${fmt(T.remaining)}<small>${L.currency}</small></div></div>`;
+
+  /* ── التذييل ── */
+  const ageH = (Date.now() - new Date(DATA.generatedAt).getTime()) / 36e5;
+  document.getElementById('foot').innerHTML =
+    `<b>${L.source}</b> <span class="num">${esc(DATA.sourceAt || DATA.generatedAtLocal)}</span>` +
+    (ageH > 2 ? ` <span class="stale">${L.stale(ageH)}</span>` : '') +
+    `<br><b>${L.method}</b> ${L.methodText}`;
+}
+
+function wire(){
+  document.addEventListener('click', e => {
+    const chk = e.target.closest('.chk');
+    if (chk) {
+      e.stopPropagation();
+      const k = chk.closest('.task').dataset.k;
+      const t = DATA.tasks.map(nt).find(x => key(x) === k);
+      if (t) toggle(t);
+      return;
+    }
+    const task = e.target.closest('.task');
+    if (task) {
+      const t = DATA.tasks.map(nt).find(x => key(x) === task.dataset.k);
+      if (t) openSheet(t);
+      return;
+    }
+    const card = e.target.closest('.card');
+    if (card) {
+      const x = DATA.events.map(ne).find(v => (v.contractId||v.contractNo) === card.dataset.k);
+      if (x) openSheet(x);
+    }
+  });
+
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') { closeSheet(); return; }
+    if (e.key !== 'Enter' && e.key !== ' ') return;
+    const el = e.target.closest('.task, .card');
+    if (!el) return;
+    e.preventDefault(); el.click();
+  });
+
+  document.getElementById('sheetClose').onclick = closeSheet;
+  document.getElementById('scrim').onclick = closeSheet;
+  document.getElementById('toastUndo').onclick = () => {
+    if (!lastUndo) return;
+    done.delete(lastUndo); lastUndo = null; save(); render(); hideToast();
+  };
+  document.getElementById('langBtn').onclick = () => location.href = L.other;
+}
+
+function toggle(t){
+  const k = key(t), was = done.has(k);
+  if (was) done.delete(k); else done.add(k);
+  save(); render();
+  if (!was) { lastUndo = k; showToast(L.toastContacted); }
+}
+
+function openSheet(item){
+  lastFocus = document.activeElement;
+  const isTask = 'kind' in item;
+  item = isTask ? nt(item) : ne(item);
+
+  document.getElementById('sheetH').innerHTML = `<bdi>${esc(item.client)}</bdi>`;
+  document.getElementById('sheetSub').innerHTML = isTask
+    ? `<bdi>${esc(item.action)}</bdi>`
+    : `<bdi>${esc(item.location || L.noVenue)}</bdi>` + (item.city ? ` · ${esc(item.city)}` : '');
+
+  const rows = [];
+  if (!isTask) {
+    rows.push([L.daysLeft, `${item.days} ${L.daysWord(item.days)}`, false]);
+    rows.push([L.remaining, fmt(item.remaining), item.remaining > 0]);
+    rows.push([L.collected, fmt(item.collected), false]);
+    rows.push([L.contract, fmt(item.total), false]);
+    rows.push([L.dueDate, item.dueDateAr || item.dueDate, item.state === 'overdue']);
+    rows.push([L.contractNo, item.contractNo, false]);
+    if (item.phone) rows.push([L.phone, item.phone, false]);
+  } else {
+    if (item.amount) rows.push([L.amount, fmt(item.amount), true]);
+    rows.push([L.status, item.tag, false]);
+  }
+  document.getElementById('sheetKv').innerHTML = rows.map(([k,v,hi]) =>
+    `<div class="kv-row"><span class="kv-k">${esc(k)}</span>
+     <span class="kv-v num"${hi?' style="color:var(--red)"':''}>${esc(v)}</span></div>`).join('');
+
+  const phone = item.phone ? item.phone.replace(/[^\d]/g,'') : '';
+  const acts = [];
+  if (phone) acts.push(`<a class="btn btn-primary" href="https://wa.me/${phone}" target="_blank" rel="noopener">${L.wa}</a>`);
+  if (phone) acts.push(`<a class="btn btn-ghost" href="tel:+${phone}">${L.call}</a>`);
+  if (item.phone) acts.push(`<button class="btn btn-ghost" type="button" onclick="navigator.clipboard.writeText('${item.phone.replace(/'/g,'')}').then(()=>{this.textContent='${L.copied}'}).catch(()=>{this.textContent='${L.copyFail}'})">${L.copy}</button>`);
+  document.getElementById('sheetActs').innerHTML = acts.join('');
+
+  document.getElementById('scrim').classList.add('open');
+  document.getElementById('sheet').classList.add('open');
+  document.body.style.overflow = 'hidden';
+  document.getElementById('sheetClose').focus();
+}
+
+function closeSheet(){
+  if (!document.getElementById('sheet').classList.contains('open')) return;
+  document.getElementById('scrim').classList.remove('open');
+  document.getElementById('sheet').classList.remove('open');
+  document.body.style.overflow = '';
+  if (lastFocus) { lastFocus.focus(); lastFocus = null; }
+}
+
+function showToast(msg){
+  document.getElementById('toastText').textContent = msg;
+  document.getElementById('toast').classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(hideToast, 4500);
+}
+function hideToast(){
+  document.getElementById('toast').classList.remove('show');
+  clearTimeout(toastTimer);
+}
+
+boot();
+</script>
+</body>
+</html>
