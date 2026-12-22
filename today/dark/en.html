@@ -115,8 +115,8 @@ bdi{unicode-bidi:isolate}
   padding-top:env(safe-area-inset-top);
 }
 .bar-in{
-  max-width:1440px;margin:0 auto;
-  padding:var(--s3) var(--s6);
+  max-width:1900px;margin:0 auto;
+  padding:var(--s3) var(--s8);
   display:flex;align-items:center;justify-content:space-between;gap:var(--s5);
 }
 .brand{
@@ -143,17 +143,18 @@ html[lang=ar] .brand{letter-spacing:0 !important;font-size:var(--f-body)}
 .langbtn:focus-visible{outline:2px solid var(--copper);outline-offset:2px}
 
 /* ═══ الحاوية ═══ */
-.shell{max-width:1440px;margin:0 auto;padding:var(--s8) var(--s6) var(--s16)}
+.shell{max-width:1900px;margin:0 auto;padding:var(--s8) var(--s8) var(--s16)}
 
 /* ═══════════════════════════════════════════════════
    المنطقة العليا: العرس القادم + السياق (عمودين)
    ═══════════════════════════════════════════════════ */
 .top{
   display:grid;
-  grid-template-columns:1.55fr 1fr;
-  gap:var(--s5);
-  margin-bottom:var(--s8);
+  grid-template-columns:1.25fr 1fr;
+  gap:var(--s6);
+  margin-bottom:var(--s10);
   align-items:stretch;
+  min-height:340px;
 }
 @media(max-width:1000px){ .top{grid-template-columns:1fr} }
 
@@ -333,7 +334,8 @@ html[lang=ar] .hero-name{letter-spacing:0 !important;font-size:var(--f-title)}
   grid-template-columns:repeat(2,1fr);
   gap:var(--s4);
 }
-@media(min-width:1500px){ .grid{grid-template-columns:repeat(3,1fr)} }
+/* الكروت تبقى 3 أعمدة كحد أقصى — 4 بتصير مزحومة */
+@media(min-width:1500px){ .grid{grid-template-columns:repeat(3,1fr);gap:var(--s5)} }
 
 .card{
   background:var(--s1);
@@ -575,6 +577,32 @@ footer{
   .card{padding:var(--s4)}
   .card-n{font-size:var(--f-big)}
   .btn{min-height:var(--hit)}
+}
+
+/* ═══ الشاشات الكبيرة: الماك 5K ═══ */
+@media(min-width:1600px){
+  :root{
+    --f-mega: 84px;
+    --f-huge: 58px;
+    --f-big:  38px;
+    --f-title:29px;
+    --f-head: 22px;
+    --f-lead: 18px;
+    --f-body: 16px;
+    --f-sub:  14px;
+    --f-cap:  13px;
+  }
+  html[lang=ar]{--f-mega:78px;--f-big:34px;--f-title:27px;--f-head:21px;--f-lead:18px;--f-body:17px}
+  .hero{padding:var(--s8) var(--s8) var(--s8)}
+  .card{padding:var(--s6) var(--s6) var(--s5);min-height:240px;gap:var(--s4)}
+  .side{padding:var(--s6)}
+  .task{padding:var(--s4) var(--s3)}
+}
+@media(min-width:2100px){
+  :root{--f-mega:96px;--f-huge:64px;--f-big:42px}
+  html[lang=ar]{--f-mega:88px}
+  .shell{padding:var(--s10) var(--s10) var(--s16)}
+  .card{min-height:270px}
 }
 
 @media(prefers-reduced-motion:reduce){
