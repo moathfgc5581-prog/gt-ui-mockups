@@ -1,0 +1,829 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#ecebe8">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<title>جولدن تتش — أسبوع الأعراس</title>
+<style>
+@font-face{font-family:'NotoAr';src:url('../fonts/NotoSansArabic-400.woff2') format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:'NotoAr';src:url('../fonts/NotoSansArabic-500.woff2') format('woff2');font-weight:500;font-display:swap}
+@font-face{font-family:'NotoAr';src:url('../fonts/NotoSansArabic-600.woff2') format('woff2');font-weight:600;font-display:swap}
+
+/* ═══════════════════════════════════════════════════════════════
+   Golden Touch — نسخة B: «أسبوع الأعراس»
+   
+   الفرضية القديمة (A): شاشة تحصيل ديون — المبلغ بطلها.
+   الفرضية الجديدة (B): صاحب شركة أعراس بيسأل «شو أقرب عرس؟»
+   العدّ التنازلي هو البطل. المبلغ سياق، مش عنوان.
+   
+   اللوح: رمادي حجري وحل الليل مع ضوء قاعة — مش بيج ولا أبيض.
+   ═══════════════════════════════════════════════════════════════ */
+
+:root{
+  /* ── الأرضية: حجر رمادي بارد-دافي (مش بيج) ── */
+  --bg:            #ecebe8;   /* حجر */
+  --surface:       #fbfaf8;
+  --raised:        #e2e0db;
+  --ink-1:         #191817;
+  --ink-2:         #4d4740;
+  --ink-3:         #6b635a;   /* 5.1:1 */
+
+  --hairline:      rgba(25,24,23,.11);
+  --hairline-soft: rgba(25,24,23,.06);
+
+  /* ── دلالي ── */
+  --critical:      #a8342a;
+  --attention:     #8a4a14;
+  --success:       #2f6340;
+
+  /* ── نحاس ── */
+  --copper:        #94583a;
+  --copper-ink:    #77432a;
+
+  /* ── ذهبي القاعة: لون الضوء بالكوشة ── */
+  --halo:          #b58a4f;
+
+  --r-xs: 3px; --r-sm: 6px; --r-md: 10px; --r-lg: 16px; --r-xl: 22px;
+
+  --s1: 4px;  --s2: 8px;  --s3: 12px; --s4: 16px;
+  --s5: 20px; --s6: 24px; --s8: 32px; --s10: 40px;
+  --s12: 48px; --s16: 64px; --s20: 80px;
+
+  --t-cap:     12px;
+  --t-sub:     13px;
+  --t-body:    15px;
+  --t-lead:    17px;
+  --t-head:    20px;
+  --t-title:   26px;
+  --t-big:     40px;
+  --t-huge:    64px;
+
+  --ease: cubic-bezier(.22,1,.36,1);
+  --fast: 140ms; --mid: 200ms; --slow: 340ms;
+
+  --hit: 48px;
+  --col: 1000px;
+}
+
+html[lang=ar]{
+  --t-cap: 13px; --t-sub: 14px; --t-body: 16px;
+  --t-lead: 17px; --t-head: 20px; --t-title: 25px;
+  --t-big: 38px; --t-huge: 60px;
+}
+html[lang=ar] *{ letter-spacing: 0 !important; }
+html[lang=ar] body{ line-height: 1.7; }
+
+
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html{-webkit-text-size-adjust:100%}
+body{
+  background:var(--bg);color:var(--ink-1);
+  font-family:'NotoAr',-apple-system,BlinkMacSystemFont,system-ui,sans-serif;
+  font-size:var(--t-body);line-height:1.55;-webkit-font-smoothing:antialiased;
+  padding-bottom:env(safe-area-inset-bottom);
+}
+bdi{unicode-bidi:isolate}
+.num{font-variant-numeric:tabular-nums;direction:ltr;unicode-bidi:isolate;display:inline-block}
+
+.wrap{
+  max-width:var(--col);margin:0 auto;
+  padding-inline:var(--s5);
+  padding-top:calc(var(--s6) + env(safe-area-inset-top));
+}
+
+/* ═══ الرأس ═══ */
+.top{
+  display:flex;align-items:center;justify-content:space-between;
+  gap:var(--s4);padding-bottom:var(--s4);
+  border-bottom:1px solid var(--hairline);
+}
+.brand{font-size:var(--t-sub);font-weight:600}
+.brand em{font-style:normal;color:var(--ink-3);font-weight:400}
+.langbtn{
+  font-family:inherit;font-size:var(--t-cap);font-weight:500;
+  color:var(--ink-2);background:transparent;
+  border:1px solid var(--hairline);border-radius:var(--r-sm);
+  padding:var(--s2) var(--s3);cursor:pointer;min-height:36px;
+  transition:background var(--fast) var(--ease);
+}
+.langbtn:hover{background:var(--raised)}
+.langbtn:focus-visible{outline:2px solid var(--copper);outline-offset:2px}
+
+/* ════════════════════════════════════════════════
+   البطل: العرس القادم — العدّ التنازلي
+   ما في صندوق. الأرقام هي التصميم.
+   ════════════════════════════════════════════════ */
+.hero{
+  padding:var(--s8) 0 var(--s6);
+  display:grid;
+  grid-template-columns:auto 1fr;
+  gap:var(--s8);
+  align-items:center;
+  border-bottom:1px solid var(--hairline);
+}
+.hero[hidden]{display:none}
+
+.count{
+  display:flex;align-items:baseline;gap:var(--s2);
+  line-height:1;
+}
+.count-n{
+  font-size:var(--t-huge);font-weight:600;
+  color:var(--ink-1);font-variant-numeric:tabular-nums;
+  letter-spacing:-.04em;
+}
+.count-u{font-size:var(--t-head);font-weight:500;color:var(--ink-3)}
+
+.hero-body{min-width:0}
+.hero-eyebrow{
+  font-size:var(--t-cap);font-weight:600;
+  color:var(--copper-ink);
+  margin-bottom:var(--s2);
+  display:flex;align-items:center;gap:var(--s2);
+}
+/* التوقيع: نقطة ذهبية زي ضوء الكوشة */
+.hero-eyebrow::before{
+  content:'';width:6px;height:6px;border-radius:50%;
+  background:var(--halo);flex-shrink:0;
+}
+.hero-name{
+  font-size:var(--t-title);font-weight:600;
+  line-height:1.25;margin-bottom:var(--s1);
+}
+.hero-venue{
+  font-size:var(--t-sub);color:var(--ink-2);
+  margin-bottom:var(--s4);
+}
+.hero-money{
+  display:flex;align-items:baseline;gap:var(--s3);
+  margin-bottom:var(--s4);flex-wrap:wrap;
+}
+.hero-amt{
+  font-size:var(--t-lead);font-weight:600;
+  font-variant-numeric:tabular-nums;
+}
+.hero-amt small{font-size:var(--t-cap);font-weight:400;color:var(--ink-3);margin-inline-start:3px}
+.hero-flag{
+  font-size:var(--t-cap);font-weight:600;
+  padding:2px var(--s2);border-radius:var(--r-xs);
+  background:rgba(168,52,42,.08);color:var(--critical);
+}
+.hero-flag.ok{background:rgba(47,99,64,.08);color:var(--success)}
+
+.hero-acts{display:flex;gap:var(--s2);flex-wrap:wrap}
+
+.btn{
+  font-family:inherit;font-size:var(--t-sub);font-weight:500;
+  border-radius:var(--r-md);cursor:pointer;
+  padding:0 var(--s4);min-height:44px;
+  display:inline-flex;align-items:center;justify-content:center;
+  gap:var(--s2);border:1px solid transparent;
+  transition:background var(--fast) var(--ease),border-color var(--fast) var(--ease);
+  text-decoration:none;
+}
+.btn:focus-visible{outline:2px solid var(--copper);outline-offset:2px}
+.btn-primary{background:var(--copper);color:#fff;min-width:132px}
+.btn-primary:hover{background:var(--copper-ink)}
+.btn-ghost{background:transparent;color:var(--ink-1);border-color:var(--hairline);min-width:104px}
+.btn-ghost:hover{background:var(--raised)}
+
+/* ════════════════════════════════════════════════
+   شريط الأسبوع: 7 أيام — كل يوم فيه عرس أو لا
+   هذا الجزء ما في مثيله بشاشة تحصيل ديون
+   ════════════════════════════════════════════════ */
+.week{padding:var(--s6) 0;border-bottom:1px solid var(--hairline)}
+.week-h{
+  display:flex;align-items:baseline;justify-content:space-between;
+  gap:var(--s3);margin-bottom:var(--s4);
+}
+.week-t{font-size:var(--t-head);font-weight:600}
+.week-c{font-size:var(--t-cap);color:var(--ink-3)}
+.days{display:grid;grid-template-columns:repeat(7,1fr);gap:var(--s2);direction:ltr}
+html[dir=rtl] .days{direction:rtl}
+.day{
+  border-radius:var(--r-md);
+  padding:var(--s3) var(--s2);
+  text-align:center;
+  background:var(--surface);
+  border:1px solid var(--hairline-soft);
+  min-height:96px;
+  display:flex;flex-direction:column;
+  align-items:center;
+  transition:border-color var(--fast) var(--ease),background var(--fast) var(--ease);
+}
+.day.has{cursor:pointer;border-color:var(--hairline)}
+.day.has:hover{background:var(--raised)}
+.day.today{background:var(--ink-1);border-color:var(--ink-1)}
+.day-n{font-size:var(--t-cap);color:var(--ink-3);margin-bottom:var(--s2);line-height:1}
+.day.today .day-n{color:rgba(255,255,255,.6)}
+.day-d{
+  font-size:var(--t-head);font-weight:600;
+  line-height:1;font-variant-numeric:tabular-nums;
+}
+.day.today .day-d{color:#fff}
+.day-dot{
+  width:8px;height:8px;border-radius:50%;
+  background:var(--critical);margin-top:auto;
+}
+.day-dot.safe{background:var(--success)}
+.day-count{
+  font-size:11px;color:var(--ink-3);margin-top:var(--s1);
+  line-height:1;
+}
+.day.today .day-count{color:rgba(255,255,255,.5)}
+.day.empty{opacity:.42}
+
+/* ════════════════════════════════════════════════
+   كل عرس: بطاقة بسطر — العدّ أول، الاسم بعد
+   ════════════════════════════════════════════════ */
+.sec-h{
+  display:flex;align-items:baseline;justify-content:space-between;
+  gap:var(--s3);margin:var(--s8) 0 var(--s3);
+}
+.sec-t{font-size:var(--t-head);font-weight:600}
+.sec-c{font-size:var(--t-cap);color:var(--ink-3)}
+
+.list{display:flex;flex-direction:column;gap:var(--s2)}
+.row{
+  display:grid;
+  grid-template-columns:64px 1fr auto;
+  gap:var(--s4);
+  align-items:center;
+  padding:var(--s4);
+  background:var(--surface);
+  border:1px solid var(--hairline-soft);
+  border-radius:var(--r-md);
+  cursor:pointer;
+  transition:border-color var(--fast) var(--ease),background var(--fast) var(--ease);
+}
+.row:hover{background:var(--raised);border-color:var(--hairline)}
+.row:focus-visible{outline:2px solid var(--copper);outline-offset:2px}
+.row.crit{border-inline-start:3px solid var(--critical)}
+.row.soon{border-inline-start:3px solid var(--attention)}
+.row.paid{opacity:.55}
+
+.row-count{
+  text-align:center;
+  line-height:1;
+  border-inline-end:1px solid var(--hairline-soft);
+  padding-inline-end:var(--s3);
+}
+.row-n{
+  font-size:var(--t-title);font-weight:600;
+  font-variant-numeric:tabular-nums;
+  letter-spacing:-.03em;
+}
+.row-u{font-size:11px;color:var(--ink-3);margin-top:2px}
+.row.past .row-n{color:var(--ink-3)}
+.row.crit .row-n{color:var(--critical)}
+
+.row-main{min-width:0}
+.row-name{
+  font-size:var(--t-body);font-weight:600;
+  line-height:1.35;
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;
+  overflow:hidden;
+}
+.row-venue{
+  font-size:var(--t-cap);color:var(--ink-2);
+  margin-top:3px;line-height:1.4;
+  display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;
+  overflow:hidden;
+}
+.row-right{
+  text-align:end;display:flex;flex-direction:column;
+  align-items:flex-end;gap:3px;flex-shrink:0;
+}
+.row-amt{
+  font-size:var(--t-body);font-weight:600;
+  font-variant-numeric:tabular-nums;white-space:nowrap;
+}
+.row-amt.zero{color:var(--ink-3);font-weight:400}
+.row-flag{font-size:var(--t-cap);font-weight:600;white-space:nowrap}
+.flag-crit{color:var(--critical)}
+.flag-attn{color:var(--attention)}
+.flag-ok{color:var(--success)}
+.flag-mute{color:var(--ink-3);font-weight:500}
+
+/* ═══ مهام اليوم — كتلة ثانية، أصغر ═══ */
+.tasks{display:flex;flex-direction:column;gap:1px;background:var(--hairline-soft);border-radius:var(--r-md);overflow:hidden}
+.task{
+  display:flex;align-items:center;gap:var(--s3);
+  padding:var(--s3) var(--s4);
+  background:var(--surface);
+  cursor:pointer;
+  transition:background var(--fast) var(--ease);
+}
+.task:hover{background:var(--raised)}
+.task:focus-visible{outline:2px solid var(--copper);outline-offset:-2px}
+.task.done{opacity:.4}
+.chk{
+  flex-shrink:0;width:var(--hit);height:var(--hit);
+  display:flex;align-items:center;justify-content:center;
+  margin:calc(-1 * var(--s3)) calc(-1 * var(--s3)) calc(-1 * var(--s3)) calc(-1 * var(--s4));
+  background:none;border:0;cursor:pointer;padding:0;
+}
+html[dir=ltr] .chk{margin:calc(-1 * var(--s3)) calc(-1 * var(--s4)) calc(-1 * var(--s3)) calc(-1 * var(--s3))}
+.chk i{
+  width:20px;height:20px;border-radius:50%;
+  border:1.5px solid var(--hairline);background:var(--surface);
+  display:flex;align-items:center;justify-content:center;
+  transition:background var(--fast) var(--ease),border-color var(--fast) var(--ease);
+}
+.chk i::after{
+  content:'';width:8px;height:4px;
+  border-left:2px solid #fff;border-bottom:2px solid #fff;
+  transform:rotate(-45deg) translateY(-1px) scale(0);
+  opacity:0;transition:opacity var(--fast) var(--ease);
+}
+.task.done .chk i{background:var(--success);border-color:var(--success)}
+.task.done .chk i::after{opacity:1;transform:rotate(-45deg) translateY(-1px) scale(1)}
+.chk:focus-visible i{outline:2px solid var(--copper);outline-offset:3px}
+
+.task-body{flex:1;min-width:0;order:1}
+.task-t{font-size:var(--t-sub);font-weight:600;line-height:1.4}
+.task-s{font-size:var(--t-cap);color:var(--ink-2);line-height:1.4;margin-top:1px}
+.task-amt{font-size:var(--t-sub);font-weight:600;font-variant-numeric:tabular-nums;
+  white-space:nowrap;flex-shrink:0;order:2;text-align:end}
+
+/* ═══ الملخّص: سطر واحد، ما في صناديق ═══ */
+.sumline{
+  display:flex;gap:var(--s6);flex-wrap:wrap;
+  padding:var(--s5) 0;
+  border-top:1px solid var(--hairline);
+  border-bottom:1px solid var(--hairline);
+  margin-top:var(--s8);
+}
+.sum-i{display:flex;flex-direction:column;gap:2px}
+.sum-k{font-size:var(--t-cap);color:var(--ink-3)}
+.sum-v{font-size:var(--t-lead);font-weight:600;font-variant-numeric:tabular-nums}
+.sum-v small{font-size:var(--t-cap);font-weight:400;color:var(--ink-3);margin-inline-start:2px}
+
+/* ═══ حالات ═══ */
+.empty{padding:var(--s8) var(--s4);text-align:center}
+.empty-t{font-size:var(--t-lead);font-weight:500;color:var(--ink-2)}
+.empty-s{font-size:var(--t-sub);color:var(--ink-3);margin-top:var(--s1)}
+
+footer{padding:var(--s6) 0 var(--s10)}
+.foot{font-size:var(--t-cap);color:var(--ink-3);line-height:1.7}
+.foot b{color:var(--ink-2);font-weight:500}
+
+/* ═══ Sheet ═══ */
+.scrim{
+  position:fixed;inset:0;background:rgba(25,24,23,.34);
+  opacity:0;pointer-events:none;visibility:hidden;
+  transition:opacity var(--mid) var(--ease),visibility 0s linear var(--mid);
+  z-index:50;
+}
+.scrim.open{opacity:1;pointer-events:auto;visibility:visible;transition:opacity var(--mid) var(--ease),visibility 0s}
+.sheet{
+  position:fixed;inset-inline:0;bottom:0;
+  background:var(--surface);
+  border-radius:var(--r-xl) var(--r-xl) 0 0;
+  transform:translateY(100%);visibility:hidden;
+  transition:transform var(--slow) var(--ease),visibility 0s linear var(--slow);
+  z-index:51;max-height:88dvh;overflow-y:auto;
+  padding:var(--s2) var(--s5) calc(var(--s6) + env(safe-area-inset-bottom));
+  box-shadow:0 -4px 24px rgba(25,24,23,.12);
+}
+.sheet.open{transform:translateY(0);visibility:visible;transition:transform var(--slow) var(--ease),visibility 0s}
+.sheet-grab{width:36px;height:4px;background:var(--hairline);border-radius:var(--r-xs);margin:var(--s2) auto var(--s5)}
+.sheet-close{
+  position:absolute;inset-inline-end:var(--s3);top:var(--s3);
+  width:44px;height:44px;border-radius:50%;
+  background:var(--raised);border:0;cursor:pointer;
+  font-size:16px;color:var(--ink-2);
+  display:flex;align-items:center;justify-content:center;
+}
+.sheet-h{font-size:var(--t-head);font-weight:600;margin-bottom:var(--s1);padding-inline-end:var(--s12)}
+.sheet-sub{font-size:var(--t-sub);color:var(--ink-3);margin-bottom:var(--s5)}
+.kv{background:var(--raised);border-radius:var(--r-md);overflow:hidden;margin-bottom:var(--s4)}
+.kv-row{display:flex;justify-content:space-between;align-items:center;gap:var(--s4);
+  padding:var(--s3) var(--s4);border-bottom:1px solid var(--hairline-soft)}
+.kv-row:last-child{border-bottom:0}
+.kv-k{font-size:var(--t-sub);color:var(--ink-3)}
+.kv-v{font-size:var(--t-sub);font-weight:500;text-align:end}
+.kv-v.num{font-variant-numeric:tabular-nums}
+.sheet-acts{display:flex;flex-direction:column;gap:var(--s2);margin-top:var(--s4)}
+
+.toast{
+  position:fixed;bottom:calc(var(--s5) + env(safe-area-inset-bottom));
+  left:50%;right:auto;transform:translate(-50%,16px);
+  background:var(--ink-1);color:#fff;border-radius:var(--r-md);
+  padding:var(--s3) var(--s4);font-size:var(--t-sub);
+  display:flex;align-items:center;gap:var(--s3);
+  opacity:0;pointer-events:none;
+  transition:opacity var(--mid) var(--ease),transform var(--mid) var(--ease);
+  z-index:60;box-shadow:0 8px 24px rgba(25,24,23,.2);white-space:nowrap;
+}
+.toast.show{opacity:1;pointer-events:auto;transform:translate(-50%,0)}
+.toast button{font-family:inherit;font-size:var(--t-sub);font-weight:500;color:#fff;
+  background:none;border:0;cursor:pointer;text-decoration:underline;text-underline-offset:2px;padding:0}
+
+/* ═══ الموبايل ═══ */
+@media(max-width:700px){
+  .wrap{padding-inline:var(--s4)}
+  .hero{grid-template-columns:1fr;gap:var(--s4);padding:var(--s6) 0}
+  .count-n{font-size:56px}
+  .days{grid-template-columns:repeat(7,1fr);gap:var(--s1)}
+  .day{padding:var(--s2) 2px;min-height:78px}
+  .day-d{font-size:15px}
+  .day-n{font-size:10px}
+  .row{grid-template-columns:48px 1fr auto;gap:var(--s3);padding:var(--s3)}
+  .row-name{font-size:14.5px}
+  .row-n{font-size:21px}
+  .sumline{gap:var(--s5)}
+}
+
+@media(min-width:1100px){
+  .list{display:grid;grid-template-columns:1fr 1fr;gap:var(--s2)}
+}
+
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{transition:none!important;animation:none!important}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="top">
+    <div class="brand">Golden Touch <em>· أسبوع الأعراس</em></div>
+    <button class="langbtn" id="langBtn" type="button">EN</button>
+  </div>
+
+  <section class="hero" id="hero" hidden>
+    <div class="count" id="heroCount"></div>
+    <div class="hero-body">
+      <div class="hero-eyebrow" id="heroEyebrow"></div>
+      <div class="hero-name" id="heroName"></div>
+      <div class="hero-venue" id="heroVenue"></div>
+      <div class="hero-money" id="heroMoney"></div>
+      <div class="hero-acts" id="heroActs"></div>
+    </div>
+  </section>
+
+  <section class="week">
+    <div class="week-h">
+      <div class="week-t">هالأسبوع</div>
+      <div class="week-c" id="weekCount"></div>
+    </div>
+    <div class="days" id="days"></div>
+  </section>
+
+  <div class="sec-h">
+    <div class="sec-t">الأعراس الجاية</div>
+    <div class="sec-c" id="evCount"></div>
+  </div>
+  <div class="list" id="events"></div>
+
+  <div class="sec-h">
+    <div class="sec-t">مهام اليوم</div>
+    <div class="sec-c" id="taskCount"></div>
+  </div>
+  <div class="tasks" id="tasks"></div>
+
+  <div class="sumline" id="summary"></div>
+
+  <footer><div class="foot" id="foot"></div></footer>
+</div>
+
+<div class="scrim" id="scrim"></div>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetH">
+  <div class="sheet-grab"></div>
+  <button class="sheet-close" id="sheetClose" type="button" aria-label="تسكير">✕</button>
+  <div class="sheet-h" id="sheetH"></div>
+  <div class="sheet-sub" id="sheetSub"></div>
+  <div class="kv" id="sheetKv"></div>
+  <div class="sheet-acts" id="sheetActs"></div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite">
+  <span id="toastText"></span>
+  <button id="toastUndo" type="button">تراجع</button>
+</div>
+
+<script>
+const LANG_IS_AR = true;
+const L = {
+    other: "en.html",
+    currency: "درهم",
+    noVenue: "مكان غير مسجّل",
+    wa: "واتساب",
+    call: "اتصال",
+    copy: "نسخ الرقم",
+    copied: "منسوخ",
+    copyFail: "ما نسخ",
+    details: "التفاصيل",
+    markDone: "علّم إنك تواصلت",
+    today: "اليوم",
+    daysUnit: "يوم",
+    daysShort: "يوم",
+    dayOne: "يوم",
+    nextEvent: "أقرب عرس",
+    nextEventLate: "أقرب عرس — دفعة متأخرة",
+    allDone: "خلصت كل شي لليوم",
+    allDoneSub: "ما في شي متأخر",
+    overdue: "متأخر",
+    week: "مستحق هالأسبوع",
+    outstanding: "الباقي كله",
+    source: "المصدر:",
+    method: "الحساب:",
+    methodText: "الباقي = العقد − المحصّل · الموعد النهائي قبل العرس بـ7 أيام",
+    toastContacted: "علّمت إنك تواصلت · تراجع",
+    loadError: "ما قدرت أجيب البيانات",
+    loadErrorSub: "تحقّق من الاتصال بالـCRM وجرّب تحدّث الصفحة",
+    remaining: "الباقي",
+    collected: "المدفوع",
+    contract: "قيمة العقد",
+    dueDate: "آخر موعد للدفع",
+    contractNo: "رقم العقد",
+    phone: "الرقم",
+    amount: "المبلغ",
+    status: "الحالة",
+    daysLeft: "باقي للعرس",
+    weekdays: ["أحد", "اثنين", "ثلاثاء", "أربعاء", "خميس", "جمعة", "سبت"],
+    daysWord: n => n === 0 ? "اليوم" : n === 1 ? "يوم" : n === 2 ? "يومين" : n <= 10 ? `${n} أيام` : `${n} يوم`,
+    stale: h => `البيانات عمرها ${Math.round(h)} ساعة`,
+    weekCount: n => `${n} أعراس`,
+    evCount: n => `${n} عرس`,
+    left: n => `${n} متبقي`
+  };
+const fmt = n => Math.round(n).toLocaleString('en-US');
+const esc = s => (s||'').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+const STORE = 'gt-done-b-' + new Date().toISOString().slice(0,10);
+let done = new Set(JSON.parse(localStorage.getItem(STORE) || '[]'));
+let DATA = null, lastUndo = null, lastFocus = null, toastTimer = null;
+
+const save = () => localStorage.setItem(STORE, JSON.stringify([...done]));
+const key = t => t.contractId || (t.kind + '|' + t.client);
+
+function ne(e){
+  return { ...e, tag: LANG_IS_AR ? (e.tagAr || e.tagEn || '') : (e.tagEn || e.tagAr || '') };
+}
+function nt(t){
+  return {
+    ...t,
+    action: LANG_IS_AR ? (t.actionAr || t.subAr || '') : (t.actionEn || t.subEn || ''),
+    tag:    LANG_IS_AR ? (t.tagAr || '') : (t.tagEn || ''),
+  };
+}
+
+async function boot(){
+  try {
+    const res = await fetch('src/data.json', {cache:'no-store'});
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    DATA = await res.json();
+  } catch (err) {
+    document.getElementById('hero').hidden = true;
+    document.getElementById('days').innerHTML = '';
+    document.getElementById('events').innerHTML =
+      `<div class="empty"><div class="empty-t">${L.loadError}</div>
+       <div class="empty-s">${L.loadErrorSub}</div></div>`;
+    console.error('load failed', err);
+    return;
+  }
+  render();
+  wire();
+}
+
+/* ═══ الرسم ═══ */
+function render(){
+  const evs = DATA.events.map(ne).filter(e => e.days >= 0).sort((a,b) => a.days - b.days);
+  const tasks = DATA.tasks.map(nt);
+  const T = DATA.totals;
+
+  /* ── البطل: أقرب عرس ── */
+  const hero = document.getElementById('hero');
+  if (evs.length) {
+    const e = evs[0];
+    hero.hidden = false;
+    document.getElementById('heroCount').innerHTML =
+      `<span class="count-n">${e.days}</span><span class="count-u">${e.days === 0 ? L.today : L.daysWord(e.days)}</span>`;
+    document.getElementById('heroEyebrow').textContent =
+      e.state === 'overdue' ? L.nextEventLate : L.nextEvent;
+    document.getElementById('heroName').innerHTML = `<bdi>${esc(e.client)}</bdi>`;
+    document.getElementById('heroVenue').innerHTML =
+      `<bdi>${esc(e.location || L.noVenue)}</bdi>${e.city ? ' · <bdi>' + esc(e.city) + '</bdi>' : ''}`;
+    document.getElementById('heroMoney').innerHTML =
+      `<span class="hero-amt num">${fmt(e.remaining)}<small>${L.currency}</small></span>` +
+      `<span class="hero-flag ${e.state === 'overdue' ? '' : 'ok'}">${esc(e.tag)}</span>`;
+
+    const acts = [];
+    if (e.phone) acts.push(`<a class="btn btn-primary" href="https://wa.me/${e.phone.replace(/[^\d]/g,'')}" target="_blank" rel="noopener">${L.wa}</a>`);
+    acts.push(`<button class="btn btn-ghost" type="button" id="heroDetails">${L.details}</button>`);
+    document.getElementById('heroActs').innerHTML = acts.join('');
+    document.getElementById('heroDetails').onclick = () => openSheet(e);
+  } else {
+    hero.hidden = true;
+  }
+
+  /* ── شريط الأسبوع ── */
+  const byDate = {};
+  for (const e of evs) {
+    const d = new Date(e.date + 'T00:00:00');
+    const k = d.toDateString();
+    (byDate[k] = byDate[k] || []).push(e);
+  }
+  const today = new Date(); today.setHours(0,0,0,0);
+  let daysHtml = '';
+  for (let i = 0; i < 7; i++) {
+    const d = new Date(today); d.setDate(d.getDate() + i);
+    const k = d.toDateString();
+    const list = byDate[k] || [];
+    const isToday = i === 0;
+    const cls = ['day'];
+    if (list.length) cls.push('has'); else cls.push('empty');
+    if (isToday) cls.push('today');
+    const anyLate = list.some(x => x.state === 'overdue');
+    const dd = d.getDate();
+    const dn = L.weekdays[d.getDay()];
+    daysHtml += `<div class="${cls.join(' ')}"${list.length ? ` data-d="${k}"` : ''}>
+      <div class="day-n">${dn}</div>
+      <div class="day-d">${dd}</div>
+      ${list.length ? `<div class="day-dot ${anyLate ? '' : 'safe'}"></div><div class="day-count">${list.length}</div>` : ''}
+    </div>`;
+  }
+  document.getElementById('days').innerHTML = daysHtml;
+  const weekN = evs.filter(e => e.days <= 6).length;
+  document.getElementById('weekCount').textContent = L.weekCount(weekN);
+
+  /* ── كل الأعراس ── */
+  document.getElementById('evCount').textContent = L.evCount(evs.length);
+  document.getElementById('events').innerHTML = evs.map(e => {
+    const cls = ['row'];
+    if (e.state === 'overdue') cls.push('crit');
+    else if (e.state === 'due_today' || e.state === 'due_soon') cls.push('soon');
+    if (e.remaining === 0) cls.push('paid');
+    const flagCls = e.state === 'overdue' ? 'flag-crit'
+      : (e.state === 'due_today' || e.state === 'due_soon') ? 'flag-attn'
+      : e.remaining === 0 ? 'flag-ok' : 'flag-mute';
+    return `<div class="${cls.join(' ')}" data-k="${esc(e.contractId||e.contractNo)}" tabindex="0" role="button">
+      <div class="row-count">
+        <div class="row-n">${e.days}</div>
+        <div class="row-u">${L.daysWord(e.days)}</div>
+      </div>
+      <div class="row-main">
+        <span class="row-name"><bdi>${esc(e.client)}</bdi></span>
+        <div class="row-venue"><bdi>${esc(e.location || L.noVenue)}</bdi></div>
+      </div>
+      <div class="row-right">
+        <span class="row-amt num${e.remaining===0?' zero':''}">${e.remaining===0?'—':fmt(e.remaining)}</span>
+        <span class="row-flag ${flagCls}">${esc(e.tag)}</span>
+      </div>
+    </div>`;
+  }).join('');
+
+  /* ── المهام ── */
+  const open = tasks.filter(t => !done.has(key(t)));
+  document.getElementById('taskCount').textContent = open.length ? L.left(open.length) : '';
+  document.getElementById('tasks').innerHTML = open.length
+    ? open.map(t => `<div class="task" data-k="${esc(key(t))}" tabindex="0" role="button">
+        <button class="chk" type="button" aria-label="${L.markDone}"><i></i></button>
+        <div class="task-body">
+          <div class="task-t"><bdi>${esc(t.client)}</bdi></div>
+          <div class="task-s"><bdi>${esc(t.action)}</bdi></div>
+        </div>
+        ${t.amount ? `<span class="task-amt num">${fmt(t.amount)}</span>` : ''}
+      </div>`).join('')
+    : `<div class="empty"><div class="empty-t">${L.allDone}</div><div class="empty-s">${L.allDoneSub}</div></div>`;
+
+  /* ── الملخّص ── */
+  document.getElementById('summary').innerHTML = `
+    <div class="sum-i"><div class="sum-k">${L.overdue}</div>
+      <div class="sum-v num">${fmt(T.overdueAmount)}<small>${L.currency}</small></div></div>
+    <div class="sum-i"><div class="sum-k">${L.week}</div>
+      <div class="sum-v num">${fmt(T.thisWeekAmount)}<small>${L.currency}</small></div></div>
+    <div class="sum-i"><div class="sum-k">${L.outstanding}</div>
+      <div class="sum-v num">${fmt(T.remaining)}<small>${L.currency}</small></div></div>`;
+
+  /* ── التذييل ── */
+  const ageH = (Date.now() - new Date(DATA.generatedAt).getTime()) / 36e5;
+  document.getElementById('foot').innerHTML =
+    `<b>${L.source}</b> <span class="num">${esc(DATA.sourceAt || DATA.generatedAtLocal)}</span>` +
+    (ageH > 2 ? ` <span style="color:var(--attention)">${L.stale(ageH)}</span>` : '') +
+    `<br><b>${L.method}</b> ${L.methodText}`;
+}
+
+/* ═══ التفاعل ═══ */
+function wire(){
+  document.addEventListener('click', e => {
+    const chk = e.target.closest('.chk');
+    if (chk) {
+      e.stopPropagation();
+      const t = DATA.tasks.map(nt).find(x => key(x) === chk.closest('.task').dataset.k);
+      if (t) toggle(t);
+      return;
+    }
+    const task = e.target.closest('.task');
+    if (task) {
+      const t = DATA.tasks.map(nt).find(x => key(x) === task.dataset.k);
+      if (t) openSheet(t);
+      return;
+    }
+    const row = e.target.closest('.row');
+    if (row) {
+      const x = DATA.events.map(ne).find(v => (v.contractId||v.contractNo) === row.dataset.k);
+      if (x) openSheet(x);
+      return;
+    }
+    const day = e.target.closest('.day[data-d]');
+    if (day) {
+      const x = DATA.events.map(ne).find(v => new Date(v.date+'T00:00:00').toDateString() === day.dataset.d);
+      if (x) openSheet(x);
+    }
+  });
+
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') { closeSheet(); return; }
+    if (e.key !== 'Enter' && e.key !== ' ') return;
+    const el = e.target.closest('.task, .row, .day[data-d]');
+    if (!el) return;
+    e.preventDefault();
+    el.click();
+  });
+
+  document.getElementById('sheetClose').onclick = closeSheet;
+  document.getElementById('scrim').onclick = closeSheet;
+  document.getElementById('toastUndo').onclick = () => {
+    if (!lastUndo) return;
+    done.delete(lastUndo); lastUndo = null; save(); render(); hideToast();
+  };
+  document.getElementById('langBtn').onclick = () => location.href = L.other;
+}
+
+function toggle(t){
+  const k = key(t);
+  const was = done.has(k);
+  if (was) done.delete(k); else done.add(k);
+  save(); render();
+  if (!was) { lastUndo = k; showToast(L.toastContacted); }
+}
+
+/* ═══ Sheet ═══ */
+function openSheet(item){
+  lastFocus = document.activeElement;
+  const isTask = 'kind' in item;
+  if (isTask) item = nt(item); else item = ne(item);
+
+  document.getElementById('sheetH').innerHTML = `<bdi>${esc(item.client)}</bdi>`;
+  document.getElementById('sheetSub').innerHTML = isTask
+    ? `<bdi>${esc(item.action)}</bdi>`
+    : `<bdi>${esc(item.location || L.noVenue)}</bdi>${item.city ? ' · ' + esc(item.city) : ''}`;
+
+  const rows = [];
+  if (!isTask) {
+    rows.push([L.daysLeft, `${item.days} ${L.daysWord(item.days)}`, false]);
+    rows.push([L.remaining, fmt(item.remaining), item.remaining > 0]);
+    rows.push([L.collected, fmt(item.collected), false]);
+    rows.push([L.contract, fmt(item.total), false]);
+    rows.push([L.dueDate, item.dueDateAr || item.dueDate, item.state === 'overdue']);
+    rows.push([L.contractNo, item.contractNo, false]);
+    if (item.phone) rows.push([L.phone, item.phone, false]);
+  } else {
+    if (item.amount) rows.push([L.amount, fmt(item.amount), true]);
+    rows.push([L.status, item.tag, false]);
+  }
+  document.getElementById('sheetKv').innerHTML = rows.map(([k,v,hi]) =>
+    `<div class="kv-row"><span class="kv-k">${esc(k)}</span>
+     <span class="kv-v num"${hi?' style="color:var(--critical)"':''}>${esc(v)}</span></div>`).join('');
+
+  const phone = item.phone ? item.phone.replace(/[^\d]/g,'') : '';
+  const acts = [];
+  if (phone) acts.push(`<a class="btn btn-primary" href="https://wa.me/${phone}" target="_blank" rel="noopener">${L.wa}</a>`);
+  if (phone) acts.push(`<a class="btn btn-ghost" href="tel:+${phone}">${L.call}</a>`);
+  if (item.phone) acts.push(`<button class="btn btn-ghost" type="button" onclick="navigator.clipboard.writeText('${item.phone.replace(/'/g,'')}').then(()=>{this.textContent='${L.copied}'}).catch(()=>{this.textContent='${L.copyFail}'})">${L.copy}</button>`);
+  document.getElementById('sheetActs').innerHTML = acts.join('');
+
+  document.getElementById('scrim').classList.add('open');
+  document.getElementById('sheet').classList.add('open');
+  document.body.style.overflow = 'hidden';
+  document.getElementById('sheetClose').focus();
+}
+
+function closeSheet(){
+  if (!document.getElementById('sheet').classList.contains('open')) return;
+  document.getElementById('scrim').classList.remove('open');
+  document.getElementById('sheet').classList.remove('open');
+  document.body.style.overflow = '';
+  if (lastFocus) { lastFocus.focus(); lastFocus = null; }
+}
+
+function showToast(msg){
+  document.getElementById('toastText').textContent = msg;
+  document.getElementById('toast').classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(hideToast, 4500);
+}
+function hideToast(){
+  document.getElementById('toast').classList.remove('show');
+  clearTimeout(toastTimer);
+}
+
+boot();
+</script>
+</body>
+</html>

@@ -32,7 +32,11 @@
       "subAr": "30,000 درهم · العرس بعد 4 أيام · متأخرة 3 أيام",
       "titleEn": "Contact Amal Al Hammadi — payment overdue",
       "subEn": "AED 30,000 · event in 4 days · 3 days late",
-      "urgency": 7500.0
+      "urgency": 7500.0,
+      "actionAr": "الدفعة متأخرة — تواصل",
+      "actionEn": "Payment overdue — get in touch",
+      "venue": "Bin Ham Hall – Al Ain",
+      "city": ""
     },
     {
       "kind": "payment_overdue",
@@ -46,7 +50,11 @@
       "subAr": "18,000 درهم · العرس بعد 4 أيام · متأخرة 3 أيام",
       "titleEn": "Contact Hamid Al Marri — payment overdue",
       "subEn": "AED 18,000 · event in 4 days · 3 days late",
-      "urgency": 4500.0
+      "urgency": 4500.0,
+      "actionAr": "الدفعة متأخرة — تواصل",
+      "actionEn": "Payment overdue — get in touch",
+      "venue": "Farm in Dubai",
+      "city": ""
     },
     {
       "kind": "payment_overdue",
@@ -60,7 +68,11 @@
       "subAr": "5,600 درهم · العرس بعد 4 أيام · متأخرة 3 أيام",
       "titleEn": "Contact Zakaria Basmaji — payment overdue",
       "subEn": "AED 5,600 · event in 4 days · 3 days late",
-      "urgency": 1400.0
+      "urgency": 1400.0,
+      "actionAr": "الدفعة متأخرة — تواصل",
+      "actionEn": "Payment overdue — get in touch",
+      "venue": "Rozana Al Reem Restaurant & Cafe-AbuDhabi",
+      "city": ""
     },
     {
       "kind": "payment_due_today",
@@ -74,7 +86,11 @@
       "subAr": "13,500 درهم · العرس بعد 7 أيام",
       "titleEn": "Mohammed Abdulkarim Ahli — payment due today",
       "subEn": "AED 13,500 · event in 7 days",
-      "urgency": 1928.6
+      "urgency": 1928.6,
+      "actionAr": "الدفعة مستحقة اليوم",
+      "actionEn": "Payment due today",
+      "venue": "Hideaway Oasis",
+      "city": ""
     },
     {
       "kind": "payment_due_soon",
@@ -88,7 +104,11 @@
       "subAr": "30,000 درهم · العرس 10 أيام",
       "titleEn": "Remind Ahmed Rami Ahmed Al Omari — payment due in 3 days",
       "subEn": "AED 30,000 · event in 10 days",
-      "urgency": 3000.0
+      "urgency": 3000.0,
+      "actionAr": "الدفعة قريبة",
+      "actionEn": "Payment due soon",
+      "venue": "Danat Al Ain Resort",
+      "city": ""
     },
     {
       "kind": "payment_due_soon",
@@ -102,7 +122,11 @@
       "subAr": "24,120 درهم · العرس 11 أيام",
       "titleEn": "Remind Essa Al Rumaithi — payment due in 4 days",
       "subEn": "AED 24,120 · event in 11 days",
-      "urgency": 2192.7
+      "urgency": 2192.7,
+      "actionAr": "الدفعة قريبة",
+      "actionEn": "Payment due soon",
+      "venue": "The Abu Dhabi EDITION",
+      "city": ""
     },
     {
       "kind": "payment_due_soon",
@@ -116,7 +140,11 @@
       "subAr": "13,200 درهم · العرس 11 أيام",
       "titleEn": "Remind Mohannad Al Abed — payment due in 4 days",
       "subEn": "AED 13,200 · event in 11 days",
-      "urgency": 1200.0
+      "urgency": 1200.0,
+      "actionAr": "الدفعة قريبة",
+      "actionEn": "Payment due soon",
+      "venue": "VOGO Abu Dhabi Golf Resort & Spa ",
+      "city": ""
     }
   ],
   "events": [
