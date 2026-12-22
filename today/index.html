@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Golden Touch — Today</title>
+<style>
+@font-face{font-family:'NotoAr';src:url('fonts/NotoSansArabic-400.woff2') format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:'NotoAr';src:url('fonts/NotoSansArabic-600.woff2') format('woff2');font-weight:600;font-display:swap}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#FBFBFD;color:#1D1D1F;font-family:'NotoAr',-apple-system,system-ui,sans-serif;
+min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:32px 20px;gap:32px}
+h1{font-size:26px;font-weight:600;letter-spacing:-.02em;text-align:center}
+.sub{font-size:15px;color:#86868B;text-align:center;margin-top:8px}
+.cards{display:flex;gap:16px;flex-wrap:wrap;justify-content:center;width:100%;max-width:560px}
+a.card{flex:1 1 220px;min-height:150px;background:#fff;border:1px solid #EDEDF0;border-radius:18px;
+padding:24px;text-decoration:none;color:inherit;display:flex;flex-direction:column;justify-content:center;
+align-items:center;gap:8px;transition:border-color .18s,transform .18s}
+a.card:hover{border-color:#0071E3;transform:translateY(-2px)}
+.lang{font-size:28px;font-weight:600}
+.d{font-size:13px;color:#86868B}
+</style>
+</head>
+<body>
+<h1>Golden Touch</h1>
+<p class="sub">اختر اللغة · Choose your language</p>
+<div class="cards">
+  <a class="card" href="ar.html"><div class="lang">العربية</div><div class="d">لوحة اليوم</div></a>
+  <a class="card" href="en.html"><div class="lang">English</div><div class="d">Today's board</div></a>
+</div>
+</body>
+</html>

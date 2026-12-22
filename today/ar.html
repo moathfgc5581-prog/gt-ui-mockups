@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FBFBFD">
+<title>جولدن تتش — اليوم</title>
+<style>
+  @font-face{font-family:'NotoAr';src:url('fonts/NotoSansArabic-400.woff2') format('woff2');font-weight:400;font-display:swap}
+  @font-face{font-family:'NotoAr';src:url('fonts/NotoSansArabic-500.woff2') format('woff2');font-weight:500;font-display:swap}
+  @font-face{font-family:'NotoAr';src:url('fonts/NotoSansArabic-600.woff2') format('woff2');font-weight:600;font-display:swap}
+  @font-face{font-family:'NotoAr';src:url('fonts/NotoSansArabic-700.woff2') format('woff2');font-weight:700;font-display:swap}
+
+  :root{
+    --bg:#FBFBFD;
+    --card:#FFFFFF;
+    --ink:#1D1D1F;
+    --ink2:#6E6E73;
+    --ink3:#86868B;
+    --line:#EDEDF0;
+    --line2:#E5E5EA;
+    --red:#D70015;
+    --redBg:#FFF5F5;
+    --amber:#C93400;
+    --amberBg:#FFF9F2;
+    --green:#1D7A3E;
+    --greenBg:#F2FAF5;
+    --blue:#0071E3;
+    --radius:18px;
+    --radius-sm:12px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    background:var(--bg);
+    color:var(--ink);
+    font-family:'NotoAr',-apple-system,BlinkMacSystemFont,'SF Pro Text',system-ui,sans-serif;
+    font-size:17px;
+    line-height:1.5;
+    -webkit-font-smoothing:antialiased;
+    padding-bottom:env(safe-area-inset-bottom);
+  }
+  .wrap{max-width:1100px;margin:0 auto;padding:0 20px}
+
+  /* ═══ الرأس ═══ */
+  header{padding:28px 0 8px}
+  .brandrow{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+  .brand{font-size:15px;font-weight:600;letter-spacing:-.01em;color:var(--ink)}
+  .brand span{color:var(--ink3);font-weight:400}
+  .stamp{font-size:12px;color:var(--ink3);letter-spacing:.01em}
+  h1{font-size:40px;font-weight:700;letter-spacing:-.025em;line-height:1.1;margin:22px 0 6px}
+  .lede{font-size:17px;color:var(--ink2);letter-spacing:-.01em}
+
+  /* ═══ الأرقام ═══ */
+  .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:26px 0 10px}
+  .stat{background:var(--card);border-radius:var(--radius);padding:18px 18px 16px;border:1px solid var(--line)}
+  .stat .k{font-size:13.5px;color:var(--ink3);letter-spacing:-.005em;margin-bottom:6px}
+  .stat .v{font-size:28px;font-weight:600;letter-spacing:-.03em;line-height:1.1}
+  .stat .v small{font-size:14px;font-weight:500;color:var(--ink3);letter-spacing:0;margin-inline-start:2px}
+  .stat.alert{background:var(--redBg);border-color:#FFE0E0}
+  .stat.alert .v{color:var(--red)}
+  .stat.alert .k{color:#B33A3A}
+
+  /* ═══ القسم ═══ */
+  .sec{margin-top:34px}
+  .sec-h{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:12px;padding:0 2px}
+  .sec-t{font-size:21px;font-weight:600;letter-spacing:-.02em}
+  .sec-c{font-size:13px;color:var(--ink3)}
+
+  /* ═══ المهام ═══ */
+  .tasks{background:var(--card);border-radius:var(--radius);border:1px solid var(--line);overflow:hidden}
+  .task{display:flex;align-items:flex-start;gap:14px;padding:16px 18px;border-bottom:1px solid var(--line);transition:background .15s}
+  .task:last-child{border-bottom:0}
+  .task:active{background:#F5F5F7}
+  .dot{width:9px;height:9px;border-radius:50%;margin-top:8px;flex-shrink:0}
+  .dot.red{background:var(--red)}
+  .dot.amber{background:var(--amber)}
+  .dot.green{background:var(--green)}
+  .task-body{flex:1;min-width:0}
+  .task-t{font-size:16px;font-weight:500;letter-spacing:-.01em;line-height:1.35}
+  .task-s{font-size:14px;color:var(--ink3);margin-top:3px;line-height:1.4}
+  .task-amt{font-size:16px;font-weight:600;letter-spacing:-.02em;white-space:nowrap;padding-top:1px}
+  .task-amt.red{color:var(--red)}
+  .task-amt.amber{color:var(--amber)}
+  .task.summary{background:#FAFAFC}
+  .task.summary .task-t{font-weight:600}
+
+  /* ═══ المناسبات ═══ */
+  .events{background:var(--card);border-radius:var(--radius);border:1px solid var(--line);overflow:hidden}
+  .ev{display:grid;grid-template-columns:64px 1fr auto;gap:16px;align-items:center;padding:16px 18px;border-bottom:1px solid var(--line);transition:background .15s}
+  .ev:last-child{border-bottom:0}
+  .ev:active{background:#F5F5F7}
+  .ev-date{text-align:center;border-inline-end:1px solid var(--line2);padding-inline-end:12px}
+  .ev-d{font-size:22px;font-weight:600;letter-spacing:-.03em;line-height:1}
+  .ev-m{font-size:12px;color:var(--ink3);margin-top:3px;letter-spacing:.02em}
+  .ev-main{min-width:0}
+  .ev-name{font-size:16px;font-weight:500;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .ev-meta{font-size:13px;color:var(--ink3);margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .ev-right{text-align:start;min-width:96px}
+  .ev-rem{font-size:16px;font-weight:600;letter-spacing:-.02em}
+  .ev-rem.zero{color:var(--green)}
+  .ev-tag{font-size:12px;font-weight:500;margin-top:4px;letter-spacing:.01em}
+  .ev-tag.overdue{color:var(--red)}
+  .ev-tag.urgent{color:var(--amber)}
+  .ev-tag.ok{color:var(--ink3)}
+  .ev-tag.paid{color:var(--green)}
+
+  /* ═══ الفوتر ═══ */
+  footer{margin-top:36px;padding:22px 0 40px;border-top:1px solid var(--line)}
+  .foot{font-size:12.5px;color:var(--ink3);line-height:1.8}
+  .foot b{color:var(--ink2);font-weight:500}
+
+  /* ═══ موبايل ═══ */
+  @media(max-width:640px){
+    .wrap{padding:0 16px}
+    h1{font-size:32px;margin-top:18px}
+    .lede{font-size:15.5px}
+    .stats{grid-template-columns:1fr;gap:10px;margin-top:20px}
+    .stat{display:flex;align-items:center;justify-content:space-between;padding:15px 16px}
+    .stat .k{margin-bottom:0;font-size:14px}
+    .stat .v{font-size:22px}
+    .sec-t{font-size:19px}
+    .ev{grid-template-columns:54px 1fr;gap:14px;position:relative;padding:15px 16px}
+    .ev-date{padding-inline-end:10px}
+    .ev-d{font-size:19px}
+    .ev-right{grid-column:2;text-align:start;display:flex;align-items:baseline;gap:10px;min-width:0;margin-top:2px}
+    .ev-tag{margin-top:0}
+    .task{padding:15px 16px}
+    .task-amt{font-size:15px}
+    .foot{font-size:12px}
+  }
+  @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="brandrow">
+      <div class="brand">Golden Touch <span>· لوحة اليوم</span></div>
+      <div class="stamp" id="stamp"></div>
+    </div>
+    <h1>شو لازم تعمله اليوم</h1>
+    <p class="lede" id="lede"></p>
+  </header>
+
+  <section class="stats" id="stats"></section>
+
+  <section class="sec">
+    <div class="sec-h">
+      <div class="sec-t">لازم تتحرّك عليه</div>
+      <div class="sec-c" id="taskCount"></div>
+    </div>
+    <div class="tasks" id="tasks"></div>
+  </section>
+
+  <section class="sec">
+    <div class="sec-h">
+      <div class="sec-t">المناسبات الجاية</div>
+      <div class="sec-c" id="evCount"></div>
+    </div>
+    <div class="events" id="events"></div>
+  </section>
+
+  <footer>
+    <div class="foot" id="foot"></div>
+  </footer>
+</div>
+
+<script>
+const MONTHS_AR = ['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
+const fmt = n => n.toLocaleString('en-US', {maximumFractionDigits:0});
+
+function arabicDate(iso){
+  const [y,m,d] = iso.split('-').map(Number);
+  return {d:d, m:MONTHS_AR[m-1], y:y};
+}
+
+async function go(){
+  const res = await fetch('src/data.json');
+  const D = await res.json();
+  const T = D.totals;
+
+  document.getElementById('stamp').textContent = D.generatedAtLocal;
+
+  // الليد
+  const overdueN = T.overdueCount;
+  const lede = document.getElementById('lede');
+  if(overdueN > 0){
+    lede.innerHTML = `${overdueN} دفعة نهائية متأخرة — مجموعها <b style="color:var(--red);font-weight:600">${fmt(T.overdueAmount)} درهم</b>. ابدأ فيها.`;
+  } else {
+    lede.textContent = `${T.events} مناسبة جاية — كل الدفعات منتظمة.`;
+  }
+
+  // الإحصائيات
+  const stats = document.getElementById('stats');
+  stats.innerHTML = `
+    <div class="stat">
+      <div class="k">الباقي عليك تحصيله</div>
+      <div class="v">${fmt(T.remaining)} <small>درهم</small></div>
+    </div>
+    <div class="stat alert">
+      <div class="k">متأخر</div>
+      <div class="v">${fmt(T.overdueAmount)} <small>درهم</small></div>
+    </div>
+    <div class="stat">
+      <div class="k">قيمة العقود الجاية</div>
+      <div class="v">${fmt(T.contractValue)} <small>درهم</small></div>
+    </div>`;
+
+  // المهام
+  const tasksEl = document.getElementById('tasks');
+  document.getElementById('taskCount').textContent = `${D.tasks.length} بند`;
+  tasksEl.innerHTML = D.tasks.map(t => {
+    if(t.kind === 'summary_overdue'){
+      return `<div class="task summary">
+        <div class="dot red"></div>
+        <div class="task-body">
+          <div class="task-t">${t.title}</div>
+          <div class="task-s">${t.sub}</div>
+        </div>
+        <div class="task-amt red">${fmt(t.amount)}</div>
+      </div>`;
+    }
+    const cls = t.kind === 'payment_overdue' ? 'red' : 'amber';
+    return `<div class="task">
+      <div class="dot ${cls}"></div>
+      <div class="task-body">
+        <div class="task-t">${t.title}</div>
+        <div class="task-s">${t.sub}</div>
+      </div>
+      <div class="task-amt ${cls}">${fmt(t.amount)}</div>
+    </div>`;
+  }).join('');
+
+  // المناسبات
+  const evEl = document.getElementById('events');
+  document.getElementById('evCount').textContent = `${D.events.length} مناسبة`;
+  evEl.innerHTML = D.events.map(e => {
+    const dt = arabicDate(e.date);
+    let tagCls = 'ok', tagTxt = `بعد ${e.days} يوم`;
+    if(e.remaining === 0){ tagCls='paid'; tagTxt='مدفوع كامل'; }
+    else if(e.overdue){ tagCls='overdue'; tagTxt=`متأخر ${Math.abs(e.daysToDue)} يوم`; }
+    else if(e.urgent){ tagCls='urgent'; tagTxt=`الدفع قبل ${e.daysToDue} يوم`; }
+    const remCls = e.remaining === 0 ? 'zero' : '';
+    return `<div class="ev">
+      <div class="ev-date"><div class="ev-d">${dt.d}</div><div class="ev-m">${dt.m}</div></div>
+      <div class="ev-main">
+        <div class="ev-name">${e.client}</div>
+        <div class="ev-meta">${e.location} · ${e.contractNo}</div>
+      </div>
+      <div class="ev-right">
+        <div class="ev-rem ${remCls}">${e.remaining===0?'—':fmt(e.remaining)}</div>
+        <div class="ev-tag ${tagCls}">${tagTxt}</div>
+      </div>
+    </div>`;
+  }).join('');
+
+  // الفوتر
+  document.getElementById('foot').innerHTML =
+    `<b>المصدر:</b> ${D.source}<br>` +
+    `<b>ملاحظة:</b> ${D.note} · الباقي = العقد − الدفعة المدفوعة · الموعد النهائي = 7 أيام قبل العرس (حسب شروط العقد)`;
+}
+go();
+</script>
+</body>
+</html>

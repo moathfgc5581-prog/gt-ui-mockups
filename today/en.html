@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FBFBFD">
+<title>Golden Touch — Today</title>
+<style>
+  @font-face{font-family:'NotoAr';src:url('fonts/NotoSansArabic-400.woff2') format('woff2');font-weight:400;font-display:swap}
+  @font-face{font-family:'NotoAr';src:url('fonts/NotoSansArabic-500.woff2') format('woff2');font-weight:500;font-display:swap}
+  @font-face{font-family:'NotoAr';src:url('fonts/NotoSansArabic-600.woff2') format('woff2');font-weight:600;font-display:swap}
+  @font-face{font-family:'NotoAr';src:url('fonts/NotoSansArabic-700.woff2') format('woff2');font-weight:700;font-display:swap}
+
+  :root{
+    --bg:#FBFBFD; --card:#FFFFFF;
+    --ink:#1D1D1F; --ink2:#6E6E73; --ink3:#86868B;
+    --line:#EDEDF0; --line2:#E5E5EA;
+    --red:#D70015; --redBg:#FFF5F5;
+    --amber:#C93400; --amberBg:#FFF9F2;
+    --green:#1D7A3E;
+    --radius:18px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    background:var(--bg); color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,'SF Pro Display','Inter','Helvetica Neue',system-ui,sans-serif;
+    font-size:17px; line-height:1.5;
+    -webkit-font-smoothing:antialiased;
+    padding-bottom:env(safe-area-inset-bottom);
+  }
+  .wrap{max-width:1100px;margin:0 auto;padding:0 20px}
+
+  header{padding:28px 0 8px}
+  .brandrow{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+  .brand{font-size:15px;font-weight:600;letter-spacing:-.01em}
+  .brand span{color:var(--ink3);font-weight:400}
+  .stamp{font-size:12px;color:var(--ink3)}
+  h1{font-size:44px;font-weight:700;letter-spacing:-.032em;line-height:1.06;margin:22px 0 8px}
+  .lede{font-size:18px;color:var(--ink2);letter-spacing:-.012em}
+
+  .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:26px 0 10px}
+  .stat{background:var(--card);border-radius:var(--radius);padding:18px 18px 16px;border:1px solid var(--line)}
+  .stat .k{font-size:12.5px;color:var(--ink3);letter-spacing:.01em;margin-bottom:8px;text-transform:uppercase;font-weight:500}
+  .stat .v{font-size:29px;font-weight:600;letter-spacing:-.035em;line-height:1.1;font-variant-numeric:tabular-nums}
+  .stat .v small{font-size:14px;font-weight:500;color:var(--ink3);letter-spacing:0;margin-left:3px}
+  .stat.alert{background:var(--redBg);border-color:#FFE0E0}
+  .stat.alert .v{color:var(--red)}
+  .stat.alert .k{color:#B33A3A}
+
+  .sec{margin-top:34px}
+  .sec-h{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:12px;padding:0 2px}
+  .sec-t{font-size:22px;font-weight:600;letter-spacing:-.024em}
+  .sec-c{font-size:13px;color:var(--ink3)}
+
+  .tasks{background:var(--card);border-radius:var(--radius);border:1px solid var(--line);overflow:hidden}
+  .task{display:flex;align-items:flex-start;gap:14px;padding:16px 18px;border-bottom:1px solid var(--line);transition:background .15s}
+  .task:last-child{border-bottom:0}
+  .task:active{background:#F5F5F7}
+  .dot{width:9px;height:9px;border-radius:50%;margin-top:8px;flex-shrink:0}
+  .dot.red{background:var(--red)} .dot.amber{background:var(--amber)}
+  .task-body{flex:1;min-width:0}
+  .task-t{font-size:16px;font-weight:500;letter-spacing:-.012em;line-height:1.35}
+  .task-s{font-size:13.5px;color:var(--ink3);margin-top:3px;line-height:1.4}
+  .task-amt{font-size:16px;font-weight:600;letter-spacing:-.02em;white-space:nowrap;padding-top:1px;font-variant-numeric:tabular-nums}
+  .task-amt.red{color:var(--red)} .task-amt.amber{color:var(--amber)}
+  .task.summary{background:#FAFAFC}
+  .task.summary .task-t{font-weight:600}
+
+  .events{background:var(--card);border-radius:var(--radius);border:1px solid var(--line);overflow:hidden}
+  .ev{display:grid;grid-template-columns:64px 1fr auto;gap:16px;align-items:center;padding:16px 18px;border-bottom:1px solid var(--line);transition:background .15s}
+  .ev:last-child{border-bottom:0}
+  .ev:active{background:#F5F5F7}
+  .ev-date{text-align:center;border-right:1px solid var(--line2);padding-right:12px}
+  .ev-d{font-size:23px;font-weight:600;letter-spacing:-.03em;line-height:1;font-variant-numeric:tabular-nums}
+  .ev-m{font-size:11px;color:var(--ink3);margin-top:4px;letter-spacing:.05em;text-transform:uppercase;font-weight:500}
+  .ev-main{min-width:0}
+  .ev-name{font-size:16px;font-weight:500;letter-spacing:-.012em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .ev-meta{font-size:13px;color:var(--ink3);margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .ev-right{text-align:right;min-width:104px}
+  .ev-rem{font-size:16px;font-weight:600;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+  .ev-rem.zero{color:var(--green)}
+  .ev-tag{font-size:11.5px;font-weight:500;margin-top:4px}
+  .ev-tag.overdue{color:var(--red)}
+  .ev-tag.urgent{color:var(--amber)}
+  .ev-tag.ok{color:var(--ink3)}
+  .ev-tag.paid{color:var(--green)}
+
+  footer{margin-top:36px;padding:22px 0 40px;border-top:1px solid var(--line)}
+  .foot{font-size:12.5px;color:var(--ink3);line-height:1.8}
+  .foot b{color:var(--ink2);font-weight:500}
+
+  @media(max-width:640px){
+    .wrap{padding:0 16px}
+    h1{font-size:34px;margin-top:18px}
+    .lede{font-size:16px}
+    .stats{grid-template-columns:1fr;gap:10px;margin-top:20px}
+    .stat{display:flex;align-items:center;justify-content:space-between;padding:15px 16px}
+    .stat .k{margin-bottom:0;font-size:12px}
+    .stat .v{font-size:22px}
+    .sec-t{font-size:19px}
+    .ev{grid-template-columns:54px 1fr;gap:14px;position:relative;padding:15px 16px}
+    .ev-date{padding-right:10px}
+    .ev-d{font-size:20px}
+    .ev-right{grid-column:2;text-align:left;display:flex;align-items:baseline;gap:10px;min-width:0;margin-top:2px}
+    .ev-tag{margin-top:0}
+    .task{padding:15px 16px}
+    .task-amt{font-size:15px}
+  }
+  @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="brandrow">
+      <div class="brand">Golden Touch <span>· Today</span></div>
+      <div class="stamp" id="stamp"></div>
+    </div>
+    <h1>What needs doing today</h1>
+    <p class="lede" id="lede"></p>
+  </header>
+
+  <section class="stats" id="stats"></section>
+
+  <section class="sec">
+    <div class="sec-h">
+      <div class="sec-t">Needs your action</div>
+      <div class="sec-c" id="taskCount"></div>
+    </div>
+    <div class="tasks" id="tasks"></div>
+  </section>
+
+  <section class="sec">
+    <div class="sec-h">
+      <div class="sec-t">Upcoming events</div>
+      <div class="sec-c" id="evCount"></div>
+    </div>
+    <div class="events" id="events"></div>
+  </section>
+
+  <footer><div class="foot" id="foot"></div></footer>
+</div>
+
+<script>
+const MON = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const fmt = n => n.toLocaleString('en-US',{maximumFractionDigits:0});
+
+async function go(){
+  const D = await (await fetch('src/data.json')).json();
+  const T = D.totals;
+
+  document.getElementById('stamp').textContent = D.generatedAtLocal;
+
+  const lede = document.getElementById('lede');
+  if(T.overdueCount > 0){
+    lede.innerHTML = `${T.overdueCount} final payments overdue — <b style="color:var(--red);font-weight:600">AED ${fmt(T.overdueAmount)}</b> in total. Start here.`;
+  } else {
+    lede.textContent = `${T.events} upcoming events — all payments on track.`;
+  }
+
+  document.getElementById('stats').innerHTML = `
+    <div class="stat"><div class="k">Outstanding</div><div class="v">${fmt(T.remaining)} <small>AED</small></div></div>
+    <div class="stat alert"><div class="k">Overdue</div><div class="v">${fmt(T.overdueAmount)} <small>AED</small></div></div>
+    <div class="stat"><div class="k">Contract value ahead</div><div class="v">${fmt(T.contractValue)} <small>AED</small></div></div>`;
+
+  document.getElementById('taskCount').textContent = `${D.tasks.length} items`;
+  document.getElementById('tasks').innerHTML = D.tasks.map(t=>{
+    const cls = t.kind==='payment_overdue' ? 'red' : (t.kind==='payment_due_soon' ? 'amber' : 'red');
+    const isSum = t.kind==='summary_overdue';
+    return `<div class="task${isSum?' summary':''}"><div class="dot ${cls}"></div>
+      <div class="task-body"><div class="task-t">${t.titleEn}</div>
+      <div class="task-s">${t.subEn}</div></div>
+      <div class="task-amt ${cls}">${fmt(t.amount)}</div></div>`;
+  }).join('');
+
+  document.getElementById('evCount').textContent = `${D.events.length} events`;
+  document.getElementById('events').innerHTML = D.events.map(e=>{
+    const [y,m,d] = e.date.split('-').map(Number);
+    let tagCls='ok', tagTxt=`in ${e.days} days`;
+    if(e.remaining===0){ tagCls='paid'; tagTxt='Paid in full'; }
+    else if(e.overdue){ tagCls='overdue'; tagTxt=`${Math.abs(e.daysToDue)}d overdue`; }
+    else if(e.urgent){ tagCls='urgent'; tagTxt=`due in ${e.daysToDue}d`; }
+    return `<div class="ev">
+      <div class="ev-date"><div class="ev-d">${d}</div><div class="ev-m">${MON[m-1]}</div></div>
+      <div class="ev-main"><div class="ev-name">${e.client}</div>
+      <div class="ev-meta">${e.location} · ${e.contractNo}</div></div>
+      <div class="ev-right"><div class="ev-rem ${e.remaining===0?'zero':''}">${e.remaining===0?'—':fmt(e.remaining)}</div>
+      <div class="ev-tag ${tagCls}">${tagTxt}</div></div>
+    </div>`;
+  }).join('');
+
+  document.getElementById('foot').innerHTML =
+    `<b>Source:</b> Live CRM query · crm_list_records (contracts) · 22/12/2026 04:40<br>` +
+    `<b>Note:</b> Every figure comes from a real CRM contract · Balance = contract − deposit paid · Due date = 7 days before the event (per contract terms)`;
+}
+go();
+</script>
+</body>
+</html>
