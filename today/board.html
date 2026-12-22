@@ -1,0 +1,1007 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Golden Touch — النظام كامل</title>
+<style>
+@font-face{font-family:'NotoAr';src:url('fonts/NotoSansArabic-400.woff2') format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:'NotoAr';src:url('fonts/NotoSansArabic-500.woff2') format('woff2');font-weight:500;font-display:swap}
+@font-face{font-family:'NotoAr';src:url('fonts/NotoSansArabic-600.woff2') format('woff2');font-weight:600;font-display:swap}
+
+:root{
+  --s0:#0e0d0c; --s1:#161514; --s2:#1e1c1a; --s3:#282523; --s4:#332f2c;
+  --t1:#f4f0ea; --t2:#b3aaa0; --t3:#857d74;
+  --hair:rgba(244,240,234,.10); --hair-2:rgba(244,240,234,.06);
+  --red:#e06a5f; --amber:#d99b52; --green:#6dbf87;
+  --copper:#c98b5c; --copper-2:#a96f45; --halo:#d4a961;
+  --r-xs:4px; --r-sm:6px; --r-md:10px; --r-lg:14px; --r-xl:18px;
+}
+
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html[lang=ar] *{letter-spacing:0 !important}
+body{
+  background:#070706;color:var(--t1);
+  font-family:'NotoAr',-apple-system,system-ui,sans-serif;
+  font-size:15px;line-height:1.65;padding:40px 32px 120px;
+}
+bdi{unicode-bidi:isolate}
+.num{font-variant-numeric:tabular-nums;direction:ltr;unicode-bidi:isolate}
+
+/* ═══ لوح الموود ═══ */
+header{max-width:1900px;margin:0 auto 48px}
+.h-title{font-size:42px;font-weight:600;margin-bottom:10px;line-height:1.25}
+.h-sub{font-size:16px;color:var(--t2);max-width:720px;line-height:1.7}
+.h-meta{display:flex;gap:24px;margin-top:20px;flex-wrap:wrap;font-size:13px;color:var(--t3)}
+.h-meta b{color:var(--copper);font-weight:600}
+
+.frames{max-width:1900px;margin:0 auto;display:flex;flex-direction:column;gap:64px}
+
+.frame-h{display:flex;align-items:baseline;gap:16px;margin-bottom:16px;
+  padding-bottom:12px;border-bottom:1px solid var(--hair)}
+.frame-n{font-size:13px;font-weight:600;color:var(--copper);
+  font-variant-numeric:tabular-nums;min-width:24px}
+.frame-t{font-size:20px;font-weight:600}
+.frame-d{font-size:13px;color:var(--t3);margin-top:2px}
+
+.frame-b{border-radius:18px;overflow:hidden;border:1px solid var(--hair);
+  box-shadow:0 24px 64px rgba(0,0,0,.6)}
+
+/* ═══ الشاشة ═══ */
+.screen{background:var(--s0);min-height:700px}
+.bar{display:flex;align-items:center;justify-content:space-between;
+  padding:12px 32px;border-bottom:1px solid var(--hair-2);
+  background:rgba(14,13,12,.72)}
+.bmark{width:7px;height:7px;border-radius:50%;background:var(--halo);
+  box-shadow:0 0 0 3px rgba(212,169,97,.12)}
+.bname{font-size:14px;font-weight:600;margin-inline-start:10px;flex:1}
+.bstamp{font-size:12px;color:var(--t3);font-variant-numeric:tabular-nums}
+.body{padding:32px}
+
+/* ── أعلى الشاشة: هيرو + مهام ── */
+.top{display:grid;grid-template-columns:1.25fr 1fr;gap:24px;margin-bottom:40px;align-items:stretch}
+.hero{background:var(--s1);border:1px solid var(--hair-2);border-radius:18px;
+  padding:32px;position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:center;min-height:340px}
+.hero::before{content:'';position:absolute;top:0;left:32px;right:32px;height:1px;
+  background:linear-gradient(90deg,transparent,rgba(212,169,97,.45),transparent)}
+.eyebrow{font-size:13px;font-weight:600;color:var(--copper);
+  display:flex;align-items:center;gap:8px;margin-bottom:20px}
+.eyebrow::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--halo)}
+.hcount{display:flex;align-items:baseline;gap:12px;margin-bottom:16px}
+.hn{font-size:88px;font-weight:600;line-height:.9;font-variant-numeric:tabular-nums}
+.hu{font-size:26px;font-weight:500;color:var(--t3)}
+.hname{font-size:34px;font-weight:600;line-height:1.2;margin-bottom:8px}
+.hvenue{font-size:14px;color:var(--t2);display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:20px}
+.hvenue i{width:3px;height:3px;border-radius:50%;background:var(--t3);flex-shrink:0}
+.hfacts{display:flex;gap:24px;flex-wrap:wrap;padding-top:16px;
+  border-top:1px solid var(--hair-2);margin-bottom:20px}
+.fact{display:flex;flex-direction:column;gap:3px}
+.fk{font-size:11px;color:var(--t3)}
+.fv{font-size:17px;font-weight:600;font-variant-numeric:tabular-nums}
+.fv.is-red{color:var(--red)}
+.hacts{display:flex;gap:8px}
+
+.btn-primary{font-family:inherit;font-size:14px;font-weight:600;background:var(--copper);
+  color:#17110c;border:1px solid transparent;border-radius:10px;padding:0 20px;
+  min-height:40px;cursor:pointer}
+.btn-ghost{font-family:inherit;font-size:14px;font-weight:500;background:var(--s2);
+  color:var(--t1);border:1px solid var(--hair);border-radius:10px;padding:0 16px;
+  min-height:40px;cursor:pointer}
+
+.side{background:var(--s1);border:1px solid var(--hair-2);border-radius:18px;padding:20px}
+.side-h{display:flex;justify-content:space-between;align-items:baseline;
+  padding-bottom:12px;border-bottom:1px solid var(--hair-2);margin-bottom:16px;
+  font-size:20px;font-weight:600}
+.sc{font-size:12px;color:var(--t3);font-weight:400}
+.tasks{display:flex;flex-direction:column;gap:1px}
+.task{display:flex;align-items:flex-start;gap:12px;padding:10px 8px;border-radius:6px}
+.task.wide{padding:14px 16px;background:var(--s1);border-bottom:1px solid var(--hair-2)}
+.task:hover{background:var(--s2)}
+.chk{width:18px;height:18px;border-radius:50%;border:1.5px solid var(--s4);
+  flex-shrink:0;margin-top:2px;display:inline-block}
+.chk.done{background:var(--green);border-color:var(--green)}
+.tbody{flex:1;min-width:0}
+.tname{font-size:14px;font-weight:600;line-height:1.35}
+.tact{font-size:12px;color:var(--t3);margin-top:2px}
+.tamt{font-size:14px;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+.tright{display:flex;flex-direction:column;align-items:flex-end;gap:3px;flex-shrink:0}
+
+.sech{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:16px;font-size:20px;font-weight:600}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.grid.wide{grid-template-columns:repeat(3,1fr)}
+
+/* ── كرت عرس ── */
+.card{background:var(--s1);border:1px solid var(--hair-2);border-radius:14px;
+  padding:20px 20px 16px;position:relative;overflow:hidden;
+  display:flex;flex-direction:column;gap:12px;min-height:210px}
+.card::after{content:'';position:absolute;top:0;left:0;right:0;height:3px}
+.card.crit::after{background:var(--red)}
+.card.soon::after{background:var(--amber)}
+.ctop{display:flex;align-items:flex-start;justify-content:space-between;gap:16px}
+.ccount{display:flex;align-items:baseline;gap:8px}
+.cn{font-size:52px;font-weight:600;line-height:.9;font-variant-numeric:tabular-nums}
+.card.crit .cn{color:var(--red)}
+.cu{font-size:14px;font-weight:500;color:var(--t3)}
+.cdate{font-size:14px;font-weight:600;color:var(--t2);font-variant-numeric:tabular-nums}
+.cname{font-size:17px;font-weight:600;line-height:1.35;min-height:2.7em}
+.cvenue{font-size:12px;color:var(--t3);line-height:1.5}
+.cfoot{display:flex;justify-content:space-between;align-items:baseline;
+  padding-top:12px;border-top:1px solid var(--hair-2);margin-top:auto}
+.camt{font-size:20px;font-weight:600;font-variant-numeric:tabular-nums}
+.camt small{font-size:12px;font-weight:400;color:var(--t3);margin-inline-start:3px}
+.cflag{font-size:12px;font-weight:600;white-space:nowrap}
+.flag-crit{color:var(--red)}
+.flag-attn{color:var(--amber)}
+.flag-ok{color:var(--green)}
+.flag-mute{color:var(--t3);font-weight:500}
+
+/* ── صفحات ── */
+.page-h{display:flex;align-items:baseline;justify-content:space-between;
+  margin-bottom:24px;gap:16px}
+.page-h h1{font-size:34px;font-weight:600;margin:0}
+.pc{font-size:13px;color:var(--t3)}
+.filters{display:flex;gap:8px;margin-bottom:24px;flex-wrap:wrap}
+.chip{font-size:13px;font-weight:500;padding:7px 14px;border-radius:999px;
+  background:var(--s2);color:var(--t2);border:1px solid var(--hair);
+  white-space:nowrap;display:inline-block}
+.chip.on{background:var(--copper);color:#17110c;border-color:transparent}
+
+/* ── تفاصيل ── */
+.detail .dhead{display:flex;align-items:center;gap:24px;margin-bottom:32px;flex-wrap:wrap}
+.badge-crit{font-size:13px;font-weight:600;color:var(--red);
+  background:rgba(224,106,95,.1);padding:5px 12px;border-radius:6px;margin-inline-start:auto}
+.dcols{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-bottom:24px}
+.panel{background:var(--s1);border:1px solid var(--hair-2);border-radius:14px;
+  padding:20px;margin-bottom:0}
+.panel-h{font-size:15px;font-weight:600;margin-bottom:16px}
+.kv{background:rgba(14,13,12,.4);border:1px solid var(--hair-2);
+  border-radius:10px;overflow:hidden;margin-bottom:16px}
+.kvrow{display:flex;justify-content:space-between;align-items:center;
+  padding:11px 16px;border-bottom:1px solid var(--hair-2)}
+.kvrow:last-child{border-bottom:0}
+.kvk{font-size:13px;color:var(--t3)}
+.kvv{font-size:13px;font-weight:500}
+.dacts{display:flex;gap:8px;flex-wrap:wrap}
+.note{font-size:12px;color:var(--t3);line-height:1.6;padding:12px;
+  background:rgba(14,13,12,.3);border-radius:8px}
+.servs{display:flex;flex-wrap:wrap;gap:8px}
+.serv{font-size:12px;padding:6px 12px;border-radius:6px;
+  background:var(--s2);color:var(--t2);border:1px solid var(--hair-2)}
+
+/* ── قوائم ── */
+.tasks.full{background:var(--s1);border:1px solid var(--hair-2);
+  border-radius:14px;overflow:hidden;gap:0}
+.crow{display:flex;align-items:center;gap:16px;padding:14px 18px;
+  border-bottom:1px solid var(--hair-2)}
+.crow:last-child{border-bottom:0}
+.cav{width:36px;height:36px;border-radius:50%;background:var(--s3);
+  display:flex;align-items:center;justify-content:center;
+  font-size:15px;font-weight:600;color:var(--copper);flex-shrink:0}
+.cmain{flex:1;min-width:0}
+.cname2{font-size:15px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cmeta{font-size:12px;color:var(--t3);margin-top:2px}
+.cright{text-align:end;flex-shrink:0;display:flex;flex-direction:column;gap:2px}
+.camt2{font-size:15px;font-weight:600;font-variant-numeric:tabular-nums}
+.ctype{font-size:11px;color:var(--t3)}
+
+/* ── حالات ── */
+.states{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+.state-card{background:var(--s1);border:1px solid var(--hair-2);
+  border-radius:14px;overflow:hidden}
+.state-l{font-size:12px;font-weight:600;color:var(--copper);
+  padding:12px 16px;border-bottom:1px solid var(--hair-2)}
+.state-body{padding:40px 24px;min-height:180px;display:flex;
+  flex-direction:column;justify-content:center}
+.empty-state{align-items:center;text-align:center}
+.empty-t{font-size:17px;font-weight:500;color:var(--t2)}
+.empty-s{font-size:13px;color:var(--t3);margin-top:4px}
+.loading{gap:0}
+.skel{background:linear-gradient(90deg,var(--s2),var(--s3),var(--s2));
+  background-size:200% 100%;border-radius:8px;animation:none;opacity:.7}
+.stale-demo{font-size:13px;color:var(--amber);text-align:center}
+
+/* ── تقويم ── */
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:8px}
+.cal-day{background:var(--s1);border:1px solid var(--hair-2);border-radius:10px;
+  padding:12px 8px;min-height:130px;display:flex;flex-direction:column;gap:4px}
+.cal-day.today{background:var(--s3);border-color:var(--s4)}
+.cal-day.has{border-color:var(--hair)}
+.cal-d{font-size:20px;font-weight:600;text-align:center;font-variant-numeric:tabular-nums}
+.cal-w{font-size:10px;color:var(--t3);text-align:center;margin-bottom:6px}
+.cal-ev{font-size:10px;padding:4px 6px;border-radius:4px;
+  background:var(--s2);color:var(--t2);
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cal-ev.crit{background:rgba(224,106,95,.15);color:var(--red)}
+.cal-ev.soon{background:rgba(217,155,82,.13);color:var(--amber)}
+.months{display:grid;grid-template-columns:repeat(5,1fr);gap:16px}
+.mo{background:var(--s1);border:1px solid var(--hair-2);border-radius:10px;padding:16px}
+.mo-n{font-size:14px;font-weight:600;margin-bottom:6px}
+.mo-c{font-size:12px;color:var(--t3);margin-bottom:10px}
+.mo-bar{height:4px;background:var(--s2);border-radius:2px;overflow:hidden}
+.mo-bar div{height:100%;background:var(--copper);border-radius:2px}
+
+/* ── توكنز ── */
+.sws{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:12px}
+.sw{display:flex;flex-direction:column;gap:4px}
+.sw-c{height:56px;border-radius:8px;border:1px solid var(--hair)}
+.sw-n{font-size:12px;font-weight:600;margin-top:6px}
+.sw-h{font-size:11px;color:var(--t3);font-variant-numeric:tabular-nums}
+.sw-u{font-size:11px;color:var(--t3)}
+.typerows{display:flex;flex-direction:column;gap:14px}
+.typerow{display:flex;align-items:baseline;gap:16px;padding-bottom:12px;
+  border-bottom:1px solid var(--hair-2)}
+.typerow:last-child{border-bottom:0}
+.type-n{font-size:12px;color:var(--t3);min-width:60px}
+.type-sample{flex:1;font-weight:600}
+.type-sz{font-size:12px;color:var(--t3);font-variant-numeric:tabular-nums}
+.spacing{display:flex;gap:24px;align-items:flex-end;flex-wrap:wrap}
+.sp{display:flex;flex-direction:column;align-items:center;gap:6px;font-size:11px;color:var(--t3)}
+.sp-box{background:var(--copper);border-radius:2px}
+
+/* ── مكونات ── */
+.comps{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+.comp{background:var(--s1);border:1px solid var(--hair-2);border-radius:14px;padding:20px}
+.comp-l{font-size:12px;font-weight:600;color:var(--copper);margin-bottom:16px}
+.comp-b{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.field{background:var(--s2);border:1px solid var(--hair);border-radius:10px;
+  padding:11px 16px;color:var(--t3);font-size:14px;flex:1;min-width:200px}
+
+@media(max-width:1400px){
+  .grid{grid-template-columns:repeat(2,1fr)}
+  .grid.wide{grid-template-columns:repeat(2,1fr)}
+  .h-meta{gap:16px}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="h-title"><bdi>Golden Touch</bdi> · النظام كامل</div>
+  <div class="h-sub">كل شاشة، كل حالة، كل توكن — بمكان واحد.
+    أساس الشركة اللي بيتبني عليه التطبيق.</div>
+  <div class="h-meta">
+    <span><b>10</b> شاشات</span>
+    <span><b>13</b> عرس حقيقي</span>
+    <span><b>1</b> نظام تصميم</span>
+    <span>مبني على: apple-design · design-system · unslop</span>
+  </div>
+</header>
+
+<div class="frames">
+
+    <div class="frame">
+      <div class="frame-h">
+        <span class="frame-n">01</span>
+        <div style="flex:1"><div class="frame-t">لوحة اليوم</div><div class="frame-d">نظرة شاملة — العرس القادم بطل الشاشة</div></div>
+      </div>
+      <div class="frame-b">
+    <div class="screen">
+      <div class="bar"><span class="bmark"></span><span class="bname">Golden Touch · إدارة الأعراس</span>
+        <span class="bstamp">04:55 22/12/2026</span></div>
+      <div class="body">
+        <div class="top">
+    <section class="hero">
+      <div class="eyebrow">أقرب عرس — دفعة متأخرة</div>
+      <div class="hcount"><span class="hn">4</span><span class="hu">أيام</span></div>
+      <div class="hname"><bdi>Zakaria Basmaji</bdi></div>
+      <div class="hvenue"><bdi>Rozana Al Reem Restaurant &amp; Cafe-AbuDhabi</bdi><i></i><bdi></bdi></div>
+      <div class="hfacts">
+        <div class="fact"><span class="fk">الباقي</span><span class="fv is-red">5,600</span></div>
+        <div class="fact"><span class="fk">المدفوع</span><span class="fv">2,400</span></div>
+        <div class="fact"><span class="fk">قيمة العقد</span><span class="fv">8,000</span></div>
+      </div>
+      <div class="hacts"><button class="btn-primary">واتساب</button><button class="btn-ghost">التفاصيل</button></div>
+    </section><section class="side">
+          <div class="side-h"><span>مهام اليوم</span><span class="sc">7 متبقي</span></div>
+          <div class="tasks">
+      <div class="task">
+        <span class="chk"></span>
+        <div class="tbody"><div class="tname"><bdi>Amal Al Hammadi</bdi></div>
+        <div class="tact"><bdi>الدفعة متأخرة — تواصل</bdi></div></div>
+        <span class="tamt">30,000</span>
+      </div>
+      <div class="task">
+        <span class="chk"></span>
+        <div class="tbody"><div class="tname"><bdi>Hamid Al Marri</bdi></div>
+        <div class="tact"><bdi>الدفعة متأخرة — تواصل</bdi></div></div>
+        <span class="tamt">18,000</span>
+      </div>
+      <div class="task">
+        <span class="chk"></span>
+        <div class="tbody"><div class="tname"><bdi>Zakaria Basmaji</bdi></div>
+        <div class="tact"><bdi>الدفعة متأخرة — تواصل</bdi></div></div>
+        <span class="tamt">5,600</span>
+      </div>
+      <div class="task">
+        <span class="chk"></span>
+        <div class="tbody"><div class="tname"><bdi>Mohammed Abdulkarim Ahli</bdi></div>
+        <div class="tact"><bdi>الدفعة مستحقة اليوم</bdi></div></div>
+        <span class="tamt">13,500</span>
+      </div>
+      <div class="task">
+        <span class="chk"></span>
+        <div class="tbody"><div class="tname"><bdi>Ahmed Rami Ahmed Al Omari</bdi></div>
+        <div class="tact"><bdi>الدفعة قريبة</bdi></div></div>
+        <span class="tamt">30,000</span>
+      </div>
+      <div class="task">
+        <span class="chk"></span>
+        <div class="tbody"><div class="tname"><bdi>Essa Al Rumaithi</bdi></div>
+        <div class="tact"><bdi>الدفعة قريبة</bdi></div></div>
+        <span class="tamt">24,120</span>
+      </div>
+      <div class="task">
+        <span class="chk"></span>
+        <div class="tbody"><div class="tname"><bdi>Mohannad Al Abed</bdi></div>
+        <div class="tact"><bdi>الدفعة قريبة</bdi></div></div>
+        <span class="tamt">13,200</span>
+      </div></div>
+        </section></div>
+        <div class="sech"><span>الأعراس الجاية</span><span class="sc">13 عرس</span></div>
+        <div class="grid"><div class="card crit">
+      <div class="ctop"><div class="ccount"><span class="cn">4</span><span class="cu">أيام</span></div>
+      <span class="cdate">26/12</span></div>
+      <div class="cname"><bdi>Zakaria Basmaji</bdi></div>
+      <div class="cvenue"><bdi>Rozana Al Reem Restaurant &amp; Cafe-AbuDhabi</bdi></div>
+      <div class="cfoot"><span class="camt">5,600<small>درهم</small></span>
+      <span class="cflag flag-crit">متأخرة 3 أيام</span></div>
+    </div><div class="card crit">
+      <div class="ctop"><div class="ccount"><span class="cn">4</span><span class="cu">أيام</span></div>
+      <span class="cdate">26/12</span></div>
+      <div class="cname"><bdi>Amal Al Hammadi</bdi></div>
+      <div class="cvenue"><bdi>Bin Ham Hall – Al Ain</bdi></div>
+      <div class="cfoot"><span class="camt">30,000<small>درهم</small></span>
+      <span class="cflag flag-crit">متأخرة 3 أيام</span></div>
+    </div><div class="card crit">
+      <div class="ctop"><div class="ccount"><span class="cn">4</span><span class="cu">أيام</span></div>
+      <span class="cdate">26/12</span></div>
+      <div class="cname"><bdi>Hamid Al Marri</bdi></div>
+      <div class="cvenue"><bdi>Farm in Dubai</bdi></div>
+      <div class="cfoot"><span class="camt">18,000<small>درهم</small></span>
+      <span class="cflag flag-crit">متأخرة 3 أيام</span></div>
+    </div><div class="card soon">
+      <div class="ctop"><div class="ccount"><span class="cn">7</span><span class="cu">أيام</span></div>
+      <span class="cdate">29/12</span></div>
+      <div class="cname"><bdi>Mohammed Abdulkarim Ahli</bdi></div>
+      <div class="cvenue"><bdi>Hideaway Oasis</bdi></div>
+      <div class="cfoot"><span class="camt">13,500<small>درهم</small></span>
+      <span class="cflag flag-attn">مستحقة اليوم</span></div>
+    </div><div class="card soon">
+      <div class="ctop"><div class="ccount"><span class="cn">10</span><span class="cu">أيام</span></div>
+      <span class="cdate">01/01</span></div>
+      <div class="cname"><bdi>Ahmed Rami Ahmed Al Omari</bdi></div>
+      <div class="cvenue"><bdi>Danat Al Ain Resort</bdi></div>
+      <div class="cfoot"><span class="camt">30,000<small>درهم</small></span>
+      <span class="cflag flag-attn">الدفع قبل 3 أيام</span></div>
+    </div><div class="card soon">
+      <div class="ctop"><div class="ccount"><span class="cn">11</span><span class="cu">أيام</span></div>
+      <span class="cdate">02/01</span></div>
+      <div class="cname"><bdi>Essa Al Rumaithi</bdi></div>
+      <div class="cvenue"><bdi>The Abu Dhabi EDITION</bdi></div>
+      <div class="cfoot"><span class="camt">24,120<small>درهم</small></span>
+      <span class="cflag flag-attn">الدفع قبل 4 أيام</span></div>
+    </div></div>
+      </div>
+    </div></div>
+    </div>
+    <div class="frame">
+      <div class="frame-h">
+        <span class="frame-n">02</span>
+        <div style="flex:1"><div class="frame-t">كل الأعراس</div><div class="frame-d">قائمة كاملة مع فلترة</div></div>
+      </div>
+      <div class="frame-b">
+    <div class="screen">
+      <div class="bar"><span class="bmark"></span><span class="bname">Golden Touch · الأعراس</span></div>
+      <div class="body">
+        <div class="page-h"><h1>الأعراس</h1><span class="pc">13 عرس · 248,020 درهم</span></div>
+        <div class="filters">
+          <span class="chip on">الكل</span><span class="chip">متأخر</span>
+          <span class="chip">هالأسبوع</span><span class="chip">الشهر الجاي</span>
+          <span class="chip">مدفوع</span>
+        </div>
+        <div class="grid wide"><div class="card crit">
+      <div class="ctop"><div class="ccount"><span class="cn">4</span><span class="cu">أيام</span></div>
+      <span class="cdate">26/12</span></div>
+      <div class="cname"><bdi>Zakaria Basmaji</bdi></div>
+      <div class="cvenue"><bdi>Rozana Al Reem Restaurant &amp; Cafe-AbuDhabi</bdi></div>
+      <div class="cfoot"><span class="camt">5,600<small>درهم</small></span>
+      <span class="cflag flag-crit">متأخرة 3 أيام</span></div>
+    </div><div class="card crit">
+      <div class="ctop"><div class="ccount"><span class="cn">4</span><span class="cu">أيام</span></div>
+      <span class="cdate">26/12</span></div>
+      <div class="cname"><bdi>Amal Al Hammadi</bdi></div>
+      <div class="cvenue"><bdi>Bin Ham Hall – Al Ain</bdi></div>
+      <div class="cfoot"><span class="camt">30,000<small>درهم</small></span>
+      <span class="cflag flag-crit">متأخرة 3 أيام</span></div>
+    </div><div class="card crit">
+      <div class="ctop"><div class="ccount"><span class="cn">4</span><span class="cu">أيام</span></div>
+      <span class="cdate">26/12</span></div>
+      <div class="cname"><bdi>Hamid Al Marri</bdi></div>
+      <div class="cvenue"><bdi>Farm in Dubai</bdi></div>
+      <div class="cfoot"><span class="camt">18,000<small>درهم</small></span>
+      <span class="cflag flag-crit">متأخرة 3 أيام</span></div>
+    </div><div class="card soon">
+      <div class="ctop"><div class="ccount"><span class="cn">7</span><span class="cu">أيام</span></div>
+      <span class="cdate">29/12</span></div>
+      <div class="cname"><bdi>Mohammed Abdulkarim Ahli</bdi></div>
+      <div class="cvenue"><bdi>Hideaway Oasis</bdi></div>
+      <div class="cfoot"><span class="camt">13,500<small>درهم</small></span>
+      <span class="cflag flag-attn">مستحقة اليوم</span></div>
+    </div><div class="card soon">
+      <div class="ctop"><div class="ccount"><span class="cn">10</span><span class="cu">أيام</span></div>
+      <span class="cdate">01/01</span></div>
+      <div class="cname"><bdi>Ahmed Rami Ahmed Al Omari</bdi></div>
+      <div class="cvenue"><bdi>Danat Al Ain Resort</bdi></div>
+      <div class="cfoot"><span class="camt">30,000<small>درهم</small></span>
+      <span class="cflag flag-attn">الدفع قبل 3 أيام</span></div>
+    </div><div class="card soon">
+      <div class="ctop"><div class="ccount"><span class="cn">11</span><span class="cu">أيام</span></div>
+      <span class="cdate">02/01</span></div>
+      <div class="cname"><bdi>Essa Al Rumaithi</bdi></div>
+      <div class="cvenue"><bdi>The Abu Dhabi EDITION</bdi></div>
+      <div class="cfoot"><span class="camt">24,120<small>درهم</small></span>
+      <span class="cflag flag-attn">الدفع قبل 4 أيام</span></div>
+    </div><div class="card soon">
+      <div class="ctop"><div class="ccount"><span class="cn">11</span><span class="cu">أيام</span></div>
+      <span class="cdate">02/01</span></div>
+      <div class="cname"><bdi>Mohannad Al Abed</bdi></div>
+      <div class="cvenue"><bdi>VOGO Abu Dhabi Golf Resort &amp; Spa </bdi></div>
+      <div class="cfoot"><span class="camt">13,200<small>درهم</small></span>
+      <span class="cflag flag-attn">الدفع قبل 4 أيام</span></div>
+    </div><div class="card ok">
+      <div class="ctop"><div class="ccount"><span class="cn">17</span><span class="cu">أيام</span></div>
+      <span class="cdate">08/01</span></div>
+      <div class="cname"><bdi>Khalifa Ibrahim Al Shehhi</bdi></div>
+      <div class="cvenue"><bdi>Rabdan Rest House – Al Saad</bdi></div>
+      <div class="cfoot"><span class="camt">14,400<small>درهم</small></span>
+      <span class="cflag flag-mute">بعد 10 يوم</span></div>
+    </div><div class="card ok">
+      <div class="ctop"><div class="ccount"><span class="cn">17</span><span class="cu">أيام</span></div>
+      <span class="cdate">08/01</span></div>
+      <div class="cname"><bdi>Akbar khan</bdi></div>
+      <div class="cvenue"><bdi>Fairmont Bab Al Bahr, Abu Dhabi</bdi></div>
+      <div class="cfoot"><span class="camt">16,200<small>درهم</small></span>
+      <span class="cflag flag-mute">بعد 10 يوم</span></div>
+    </div><div class="card ok">
+      <div class="ctop"><div class="ccount"><span class="cn">18</span><span class="cu">أيام</span></div>
+      <span class="cdate">09/01</span></div>
+      <div class="cname"><bdi>Mansoor Hassan Mohammed Al Ghafri</bdi></div>
+      <div class="cvenue"><bdi>Marriott Hotel Al Forsan, Abu Dhabi</bdi></div>
+      <div class="cfoot"><span class="camt">15,000<small>درهم</small></span>
+      <span class="cflag flag-mute">بعد 11 يوم</span></div>
+    </div><div class="card ok">
+      <div class="ctop"><div class="ccount"><span class="cn">79</span><span class="cu">أيام</span></div>
+      <span class="cdate">11/03</span></div>
+      <div class="cname"><bdi>Adel Abdulhamid Al Hammadi</bdi></div>
+      <div class="cvenue"><bdi>Sharjah Ladies Club-Sharjah</bdi></div>
+      <div class="cfoot"><span class="camt">25,000<small>درهم</small></span>
+      <span class="cflag flag-mute">بعد 72 يوم</span></div>
+    </div><div class="card ok">
+      <div class="ctop"><div class="ccount"><span class="cn">88</span><span class="cu">أيام</span></div>
+      <span class="cdate">20/03</span></div>
+      <div class="cname"><bdi>Abdullah Hamandy</bdi></div>
+      <div class="cvenue"><bdi>Kempinski The Boulevard Dubai</bdi></div>
+      <div class="cfoot"><span class="camt">23,200<small>درهم</small></span>
+      <span class="cflag flag-mute">بعد 81 يوم</span></div>
+    </div><div class="card ok">
+      <div class="ctop"><div class="ccount"><span class="cn">151</span><span class="cu">أيام</span></div>
+      <span class="cdate">22/05</span></div>
+      <div class="cname"><bdi>Saif Alketbi</bdi></div>
+      <div class="cvenue"><bdi>Al Bait Metwahid Hall or Expo Al Dhaid</bdi></div>
+      <div class="cfoot"><span class="camt">19,800<small>درهم</small></span>
+      <span class="cflag flag-mute">بعد 144 يوم</span></div>
+    </div></div>
+      </div>
+    </div></div>
+    </div>
+    <div class="frame">
+      <div class="frame-h">
+        <span class="frame-n">03</span>
+        <div style="flex:1"><div class="frame-t">تفاصيل عرس</div><div class="frame-d">كل شي عن مناسبة وحدة</div></div>
+      </div>
+      <div class="frame-b">
+    <div class="screen">
+      <div class="bar"><span class="bmark"></span><span class="bname">Golden Touch · عرس</span></div>
+      <div class="body detail">
+        <div class="dhead">
+          <div class="hcount"><span class="hn">4</span><span class="hu">أيام</span></div>
+          <div>
+            <h1 style="margin:0"><bdi>Zakaria Basmaji</bdi></h1>
+            <div class="hvenue" style="margin-top:8px"><bdi>Rozana Al Reem Restaurant &amp; Cafe-AbuDhabi</bdi><i></i><bdi></bdi></div>
+          </div>
+          <span class="badge-crit">متأخرة 3 أيام</span>
+        </div>
+        <div class="dcols">
+          <div class="panel">
+            <div class="panel-h">المالية</div>
+            <div class="kv"><div class="kvrow"><span class="kvk">باقي للعرس</span>
+      <span class="kvv num">4 أيام</span></div><div class="kvrow"><span class="kvk">الباقي</span>
+      <span class="kvv num" style="color:var(--red)">5,600</span></div><div class="kvrow"><span class="kvk">المدفوع</span>
+      <span class="kvv num">2,400</span></div><div class="kvrow"><span class="kvk">قيمة العقد</span>
+      <span class="kvv num">8,000</span></div><div class="kvrow"><span class="kvk">آخر موعد للدفع</span>
+      <span class="kvv num" style="color:var(--red)">2026-12-19</span></div><div class="kvrow"><span class="kvk">رقم العقد</span>
+      <span class="kvv num">CT-2026-0071</span></div><div class="kvrow"><span class="kvk">الرقم</span>
+      <span class="kvv num">+971 54 556 6332</span></div></div>
+            <div class="dacts">
+              <button class="btn-primary" style="flex:1">واتساب</button>
+              <button class="btn-ghost" style="flex:1">اتصال</button>
+              <button class="btn-ghost">نسخ الرقم</button>
+            </div>
+          </div>
+          <div class="panel">
+            <div class="panel-h">المصاريف المربوطة</div>
+            <div class="kv">
+              <div class="kvrow"><span class="kvk">مصاريف مسجّلة</span><span class="kvv num">0</span></div>
+              <div class="kvrow"><span class="kvk">الهامش المتوقع</span><span class="kvv" style="color:var(--t3)">غير محسوب</span></div>
+            </div>
+            <div class="note">ما في مصاريف مربوطة بهالعرس — الهامش يظهر بعد ما تنزل.</div>
+          </div>
+        </div>
+        <div class="panel">
+          <div class="panel-h">الخدمات المتعاقد عليها</div>
+          <div class="servs">
+            <span class="serv">كوشة فاخرة</span><span class="serv">ممر عروس</span>
+            <span class="serv">تنسيق مدخل</span><span class="serv">إضاءة كوشة</span>
+            <span class="serv">سبوتلايت عروس</span><span class="serv">DJ</span>
+            <span class="serv">نظام صوت</span><span class="serv">تصوير 8 ساعات</span>
+            <span class="serv">كروت شكر</span><span class="serv">مرآة استقبال</span>
+          </div>
+        </div>
+      </div>
+    </div></div>
+    </div>
+    <div class="frame">
+      <div class="frame-h">
+        <span class="frame-n">04</span>
+        <div style="flex:1"><div class="frame-t">المهام</div><div class="frame-d">شو لازم تعمله اليوم</div></div>
+      </div>
+      <div class="frame-b">
+    <div class="screen">
+      <div class="bar"><span class="bmark"></span><span class="bname">Golden Touch · المهام</span></div>
+      <div class="body">
+        <div class="page-h"><h1>شو لازم تعمله</h1><span class="pc">7 بند · 53,600 درهم متأخر</span></div>
+        <div class="tasks full">
+      <div class="task wide">
+        <span class="chk"></span>
+        <div class="tbody">
+          <div class="tname"><bdi>Amal Al Hammadi</bdi></div>
+          <div class="tact"><bdi>الدفعة متأخرة — تواصل</bdi></div>
+          <div class="tact" style="color:var(--t3);margin-top:4px"><bdi>Bin Ham Hall – Al Ain</bdi></div>
+        </div>
+        <div class="tright">
+          <span class="tamt">30,000</span>
+          <span class="cflag flag-crit"></span>
+        </div>
+      </div>
+      <div class="task wide">
+        <span class="chk"></span>
+        <div class="tbody">
+          <div class="tname"><bdi>Hamid Al Marri</bdi></div>
+          <div class="tact"><bdi>الدفعة متأخرة — تواصل</bdi></div>
+          <div class="tact" style="color:var(--t3);margin-top:4px"><bdi>Farm in Dubai</bdi></div>
+        </div>
+        <div class="tright">
+          <span class="tamt">18,000</span>
+          <span class="cflag flag-crit"></span>
+        </div>
+      </div>
+      <div class="task wide">
+        <span class="chk"></span>
+        <div class="tbody">
+          <div class="tname"><bdi>Zakaria Basmaji</bdi></div>
+          <div class="tact"><bdi>الدفعة متأخرة — تواصل</bdi></div>
+          <div class="tact" style="color:var(--t3);margin-top:4px"><bdi>Rozana Al Reem Restaurant &amp; Cafe-AbuDhabi</bdi></div>
+        </div>
+        <div class="tright">
+          <span class="tamt">5,600</span>
+          <span class="cflag flag-crit"></span>
+        </div>
+      </div>
+      <div class="task wide">
+        <span class="chk"></span>
+        <div class="tbody">
+          <div class="tname"><bdi>Mohammed Abdulkarim Ahli</bdi></div>
+          <div class="tact"><bdi>الدفعة مستحقة اليوم</bdi></div>
+          <div class="tact" style="color:var(--t3);margin-top:4px"><bdi>Hideaway Oasis</bdi></div>
+        </div>
+        <div class="tright">
+          <span class="tamt">13,500</span>
+          <span class="cflag flag-crit"></span>
+        </div>
+      </div>
+      <div class="task wide">
+        <span class="chk"></span>
+        <div class="tbody">
+          <div class="tname"><bdi>Ahmed Rami Ahmed Al Omari</bdi></div>
+          <div class="tact"><bdi>الدفعة قريبة</bdi></div>
+          <div class="tact" style="color:var(--t3);margin-top:4px"><bdi>Danat Al Ain Resort</bdi></div>
+        </div>
+        <div class="tright">
+          <span class="tamt">30,000</span>
+          <span class="cflag flag-crit"></span>
+        </div>
+      </div>
+      <div class="task wide">
+        <span class="chk"></span>
+        <div class="tbody">
+          <div class="tname"><bdi>Essa Al Rumaithi</bdi></div>
+          <div class="tact"><bdi>الدفعة قريبة</bdi></div>
+          <div class="tact" style="color:var(--t3);margin-top:4px"><bdi>The Abu Dhabi EDITION</bdi></div>
+        </div>
+        <div class="tright">
+          <span class="tamt">24,120</span>
+          <span class="cflag flag-crit"></span>
+        </div>
+      </div>
+      <div class="task wide">
+        <span class="chk"></span>
+        <div class="tbody">
+          <div class="tname"><bdi>Mohannad Al Abed</bdi></div>
+          <div class="tact"><bdi>الدفعة قريبة</bdi></div>
+          <div class="tact" style="color:var(--t3);margin-top:4px"><bdi>VOGO Abu Dhabi Golf Resort &amp; Spa </bdi></div>
+        </div>
+        <div class="tright">
+          <span class="tamt">13,200</span>
+          <span class="cflag flag-crit"></span>
+        </div>
+      </div></div>
+      </div>
+    </div></div>
+    </div>
+    <div class="frame">
+      <div class="frame-h">
+        <span class="frame-n">05</span>
+        <div style="flex:1"><div class="frame-t">الزباين</div><div class="frame-d">كل عميل وسجلّه</div></div>
+      </div>
+      <div class="frame-b">
+    <div class="screen">
+      <div class="bar"><span class="bmark"></span><span class="bname">Golden Touch · الزباين</span></div>
+      <div class="body">
+        <div class="page-h"><h1>الزباين</h1><span class="pc">13 زبون</span></div>
+        <div class="tasks full"><div class="crow">
+          <div class="cav">Z</div>
+          <div class="cmain"><div class="cname2"><bdi>Zakaria Basmaji</bdi></div>
+          <div class="cmeta">CT-2026-0071 · </div></div>
+          <div class="cright"><span class="camt2">5,600</span>
+          <span class="cflag flag-crit">متأخرة 3 أيام</span></div>
+        </div><div class="crow">
+          <div class="cav">A</div>
+          <div class="cmain"><div class="cname2"><bdi>Amal Al Hammadi</bdi></div>
+          <div class="cmeta">CT-2026-0058 · </div></div>
+          <div class="cright"><span class="camt2">30,000</span>
+          <span class="cflag flag-crit">متأخرة 3 أيام</span></div>
+        </div><div class="crow">
+          <div class="cav">H</div>
+          <div class="cmain"><div class="cname2"><bdi>Hamid Al Marri</bdi></div>
+          <div class="cmeta">CT-2026-0052 · </div></div>
+          <div class="cright"><span class="camt2">18,000</span>
+          <span class="cflag flag-crit">متأخرة 3 أيام</span></div>
+        </div><div class="crow">
+          <div class="cav">M</div>
+          <div class="cmain"><div class="cname2"><bdi>Mohammed Abdulkarim Ahli</bdi></div>
+          <div class="cmeta">CT-2026-0081 · </div></div>
+          <div class="cright"><span class="camt2">13,500</span>
+          <span class="cflag flag-attn">مستحقة اليوم</span></div>
+        </div><div class="crow">
+          <div class="cav">A</div>
+          <div class="cmain"><div class="cname2"><bdi>Ahmed Rami Ahmed Al Omari</bdi></div>
+          <div class="cmeta">CT-2026-0079 · </div></div>
+          <div class="cright"><span class="camt2">30,000</span>
+          <span class="cflag flag-attn">الدفع قبل 3 أيام</span></div>
+        </div><div class="crow">
+          <div class="cav">E</div>
+          <div class="cmain"><div class="cname2"><bdi>Essa Al Rumaithi</bdi></div>
+          <div class="cmeta">CT-2026-0077 · </div></div>
+          <div class="cright"><span class="camt2">24,120</span>
+          <span class="cflag flag-attn">الدفع قبل 4 أيام</span></div>
+        </div><div class="crow">
+          <div class="cav">M</div>
+          <div class="cmain"><div class="cname2"><bdi>Mohannad Al Abed</bdi></div>
+          <div class="cmeta">CT-2026-0047 · </div></div>
+          <div class="cright"><span class="camt2">13,200</span>
+          <span class="cflag flag-attn">الدفع قبل 4 أيام</span></div>
+        </div><div class="crow">
+          <div class="cav">K</div>
+          <div class="cmain"><div class="cname2"><bdi>Khalifa Ibrahim Al Shehhi</bdi></div>
+          <div class="cmeta">CT-2026-0070 · </div></div>
+          <div class="cright"><span class="camt2">14,400</span>
+          <span class="cflag flag-mute">بعد 10 يوم</span></div>
+        </div><div class="crow">
+          <div class="cav">A</div>
+          <div class="cmain"><div class="cname2"><bdi>Akbar khan</bdi></div>
+          <div class="cmeta">CT-2026-0043 · </div></div>
+          <div class="cright"><span class="camt2">16,200</span>
+          <span class="cflag flag-mute">بعد 10 يوم</span></div>
+        </div><div class="crow">
+          <div class="cav">M</div>
+          <div class="cmain"><div class="cname2"><bdi>Mansoor Hassan Mohammed Al Ghafri</bdi></div>
+          <div class="cmeta">CT-2026-0080 · </div></div>
+          <div class="cright"><span class="camt2">15,000</span>
+          <span class="cflag flag-mute">بعد 11 يوم</span></div>
+        </div><div class="crow">
+          <div class="cav">A</div>
+          <div class="cmain"><div class="cname2"><bdi>Adel Abdulhamid Al Hammadi</bdi></div>
+          <div class="cmeta">CT-2026-0063 · </div></div>
+          <div class="cright"><span class="camt2">25,000</span>
+          <span class="cflag flag-mute">بعد 72 يوم</span></div>
+        </div><div class="crow">
+          <div class="cav">A</div>
+          <div class="cmain"><div class="cname2"><bdi>Abdullah Hamandy</bdi></div>
+          <div class="cmeta">CT-2026-0067 · </div></div>
+          <div class="cright"><span class="camt2">23,200</span>
+          <span class="cflag flag-mute">بعد 81 يوم</span></div>
+        </div><div class="crow">
+          <div class="cav">S</div>
+          <div class="cmain"><div class="cname2"><bdi>Saif Alketbi</bdi></div>
+          <div class="cmeta">CT-2026-0054 · </div></div>
+          <div class="cright"><span class="camt2">19,800</span>
+          <span class="cflag flag-mute">بعد 144 يوم</span></div>
+        </div></div>
+      </div>
+    </div></div>
+    </div>
+    <div class="frame">
+      <div class="frame-h">
+        <span class="frame-n">06</span>
+        <div style="flex:1"><div class="frame-t">الفواتير</div><div class="frame-d">الحالة المالية</div></div>
+      </div>
+      <div class="frame-b">
+    <div class="screen">
+      <div class="bar"><span class="bmark"></span><span class="bname">Golden Touch · الفواتير</span></div>
+      <div class="body">
+        <div class="page-h"><h1>الفواتير</h1><span class="pc">114 فاتورة</span></div>
+        <div class="tasks full"><div class="crow">
+      <div class="cmain"><div class="cname2 num">INV-2026-041</div>
+      <div class="cmeta"><bdi>Zakaria Basmaji</bdi></div></div>
+      <div class="cright"><span class="camt2">8,000</span>
+      <span class="cflag flag-attn">متأخرة</span></div>
+    </div><div class="crow">
+      <div class="cmain"><div class="cname2 num">INV-2026-040</div>
+      <div class="cmeta"><bdi>Amal Al Hammadi</bdi></div></div>
+      <div class="cright"><span class="camt2">50,000</span>
+      <span class="cflag flag-attn">متأخرة</span></div>
+    </div><div class="crow">
+      <div class="cmain"><div class="cname2 num">INV-2026-039</div>
+      <div class="cmeta"><bdi>Hamid Al Marri</bdi></div></div>
+      <div class="cright"><span class="camt2">30,000</span>
+      <span class="cflag flag-attn">متأخرة</span></div>
+    </div><div class="crow">
+      <div class="cmain"><div class="cname2 num">INV-2026-038</div>
+      <div class="cmeta"><bdi>Mohammed Ahli</bdi></div></div>
+      <div class="cright"><span class="camt2">27,000</span>
+      <span class="cflag flag-attn">مستحقة اليوم</span></div>
+    </div><div class="crow">
+      <div class="cmain"><div class="cname2 num">INV-2026-037</div>
+      <div class="cmeta"><bdi>Ahmed Al Omari</bdi></div></div>
+      <div class="cright"><span class="camt2">50,000</span>
+      <span class="cflag flag-attn">قريباً</span></div>
+    </div><div class="crow">
+      <div class="cmain"><div class="cname2 num">INV-2026-036</div>
+      <div class="cmeta"><bdi>Essa Al Rumaithi</bdi></div></div>
+      <div class="cright"><span class="camt2">40,200</span>
+      <span class="cflag flag-attn">قريباً</span></div>
+    </div></div>
+      </div>
+    </div></div>
+    </div>
+    <div class="frame">
+      <div class="frame-h">
+        <span class="frame-n">07</span>
+        <div style="flex:1"><div class="frame-t">المصاريف</div><div class="frame-d">وين راحت الفلوس</div></div>
+      </div>
+      <div class="frame-b">
+    <div class="screen">
+      <div class="bar"><span class="bmark"></span><span class="bname">Golden Touch · المصاريف</span></div>
+      <div class="body">
+        <div class="page-h"><h1>المصاريف</h1><span class="pc">1,876 قيد</span></div>
+        <div class="tasks full"><div class="crow">
+      <div class="cmain"><div class="cname2"><bdi>ود طبيعي</bdi></div>
+      <div class="cmeta">شيرين ومصطفى</div></div>
+      <div class="cright"><span class="camt2">1,612</span>
+      <span class="ctype">مناسبة</span></div>
+    </div><div class="crow">
+      <div class="cmain"><div class="cname2"><bdi>كوشة خارجية</bdi></div>
+      <div class="cmeta">كلبا 2025</div></div>
+      <div class="cright"><span class="camt2">4,500</span>
+      <span class="ctype">مناسبة</span></div>
+    </div><div class="crow">
+      <div class="cmain"><div class="cname2"><bdi>ديزل</bdi></div>
+      <div class="cmeta">مصروف عام</div></div>
+      <div class="cright"><span class="camt2">300</span>
+      <span class="ctype">عام</span></div>
+    </div><div class="crow">
+      <div class="cmain"><div class="cname2"><bdi>مستهلكات ورشة</bdi></div>
+      <div class="cmeta">مصروف عام</div></div>
+      <div class="cright"><span class="camt2">129</span>
+      <span class="ctype">عام</span></div>
+    </div><div class="crow">
+      <div class="cmain"><div class="cname2"><bdi>ورد صناعي</bdi></div>
+      <div class="cmeta">مصروف عام</div></div>
+      <div class="cright"><span class="camt2">1,738</span>
+      <span class="ctype">رأسمال</span></div>
+    </div><div class="crow">
+      <div class="cmain"><div class="cname2"><bdi>اشتراكات</bdi></div>
+      <div class="cmeta">مصروف عام</div></div>
+      <div class="cright"><span class="camt2">410</span>
+      <span class="ctype">عام</span></div>
+    </div></div>
+      </div>
+    </div></div>
+    </div>
+    <div class="frame">
+      <div class="frame-h">
+        <span class="frame-n">08</span>
+        <div style="flex:1"><div class="frame-t">التقويم</div><div class="frame-d">الأسبوع والموسم</div></div>
+      </div>
+      <div class="frame-b">
+    <div class="screen">
+      <div class="bar"><span class="bmark"></span><span class="bname">Golden Touch · التقويم</span></div>
+      <div class="body">
+        <div class="page-h"><h1>الأسبوع</h1><span class="pc">7 أيام · 4 أعراس</span></div>
+        <div class="cal"><div class="cal-day today"><div class="cal-d">22</div><div class="cal-w">ثلاثاء</div></div><div class="cal-day"><div class="cal-d">23</div><div class="cal-w">أربعاء</div></div><div class="cal-day"><div class="cal-d">24</div><div class="cal-w">خميس</div></div><div class="cal-day"><div class="cal-d">25</div><div class="cal-w">جمعة</div></div><div class="cal-day has"><div class="cal-d">26</div><div class="cal-w">سبت</div><div class="cal-ev crit"><bdi>Zakaria Basmaji</bdi></div><div class="cal-ev crit"><bdi>Amal Al Hammadi</bdi></div><div class="cal-ev crit"><bdi>Hamid Al Marri</bdi></div></div><div class="cal-day"><div class="cal-d">27</div><div class="cal-w">أحد</div></div><div class="cal-day"><div class="cal-d">28</div><div class="cal-w">اثنين</div></div></div>
+        <div class="sech" style="margin-top:32px"><span>نوفمبر — مارس</span><span class="sc">ذروة الموسم</span></div>
+        <div class="months">
+          <div class="mo"><div class="mo-n">نوفمبر</div><div class="mo-c">14</div><div class="mo-bar"><div style="width:58%"></div></div></div><div class="mo"><div class="mo-n">ديسمبر</div><div class="mo-c">11</div><div class="mo-bar"><div style="width:46%"></div></div></div><div class="mo"><div class="mo-n">يناير</div><div class="mo-c">6</div><div class="mo-bar"><div style="width:25%"></div></div></div><div class="mo"><div class="mo-n">فبراير</div><div class="mo-c">4</div><div class="mo-bar"><div style="width:17%"></div></div></div><div class="mo"><div class="mo-n">مارس</div><div class="mo-c">3</div><div class="mo-bar"><div style="width:13%"></div></div></div>
+        </div>
+      </div>
+    </div></div>
+    </div>
+    <div class="frame">
+      <div class="frame-h">
+        <span class="frame-n">09</span>
+        <div style="flex:1"><div class="frame-t">الحالات</div><div class="frame-d">فاضية · تحميل · خطأ · بيانات قديمة</div></div>
+      </div>
+      <div class="frame-b">
+    <div class="screen">
+      <div class="bar"><span class="bmark"></span><span class="bname">Golden Touch · الحالات</span></div>
+      <div class="body">
+        <div class="page-h"><h1>الحالات</h1><span class="pc">كيف تتصرف الشاشة</span></div>
+        <div class="states">
+          <div class="state-card">
+            <div class="state-l">فاضية</div>
+            <div class="state-body empty-state">
+              <div class="empty-t">خلصت كل شي لليوم</div>
+              <div class="empty-s">ما في شي متأخر</div>
+            </div>
+          </div>
+          <div class="state-card">
+            <div class="state-l">تحميل</div>
+            <div class="state-body loading">
+              <div class="skel" style="width:70%;height:52px"></div>
+              <div class="skel" style="width:45%;height:16px;margin-top:12px"></div>
+              <div class="skel" style="width:60%;height:16px;margin-top:8px"></div>
+            </div>
+          </div>
+          <div class="state-card">
+            <div class="state-l">خطأ</div>
+            <div class="state-body empty-state">
+              <div class="empty-t" style="color:var(--red)">ما قدرت أجيب البيانات</div>
+              <div class="empty-s">تحقّق من الاتصال بالـCRM</div>
+            </div>
+          </div>
+          <div class="state-card">
+            <div class="state-l">بيانات قديمة</div>
+            <div class="state-body">
+              <div class="stale-demo">البيانات عمرها 8 ساعة — حدّثها</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div></div>
+    </div>
+    <div class="frame">
+      <div class="frame-h">
+        <span class="frame-n">10</span>
+        <div style="flex:1"><div class="frame-t">التوكنز</div><div class="frame-d">الألوان والخط والمسافات</div></div>
+      </div>
+      <div class="frame-b">
+    <div class="screen">
+      <div class="bar"><span class="bmark"></span><span class="bname">Golden Touch · التوكنز</span></div>
+      <div class="body">
+        <div class="page-h"><h1>التوكنز</h1><span class="pc">الأساس اللي كل شي مبني عليه</span></div>
+        <div class="panel">
+          <div class="panel-h">الألوان</div>
+          <div class="sws"><div class="sw"><div class="sw-c" style="background:#0e0d0c"></div>
+      <div class="sw-n">s0</div><div class="sw-h">#0e0d0c</div><div class="sw-u">أرضية</div></div><div class="sw"><div class="sw-c" style="background:#161514"></div>
+      <div class="sw-n">s1</div><div class="sw-h">#161514</div><div class="sw-u">سطح</div></div><div class="sw"><div class="sw-c" style="background:#1e1c1a"></div>
+      <div class="sw-n">s2</div><div class="sw-h">#1e1c1a</div><div class="sw-u">مرتفع</div></div><div class="sw"><div class="sw-c" style="background:#282523"></div>
+      <div class="sw-n">s3</div><div class="sw-h">#282523</div><div class="sw-u">hover</div></div><div class="sw"><div class="sw-c" style="background:#332f2c"></div>
+      <div class="sw-n">s4</div><div class="sw-h">#332f2c</div><div class="sw-u">حد</div></div><div class="sw"><div class="sw-c" style="background:#f4f0ea"></div>
+      <div class="sw-n">t1</div><div class="sw-h">#f4f0ea</div><div class="sw-u">نص 1</div></div><div class="sw"><div class="sw-c" style="background:#b3aaa0"></div>
+      <div class="sw-n">t2</div><div class="sw-h">#b3aaa0</div><div class="sw-u">نص 2</div></div><div class="sw"><div class="sw-c" style="background:#857d74"></div>
+      <div class="sw-n">t3</div><div class="sw-h">#857d74</div><div class="sw-u">نص 3</div></div><div class="sw"><div class="sw-c" style="background:#e06a5f"></div>
+      <div class="sw-n">red</div><div class="sw-h">#e06a5f</div><div class="sw-u">حرج</div></div><div class="sw"><div class="sw-c" style="background:#d99b52"></div>
+      <div class="sw-n">amber</div><div class="sw-h">#d99b52</div><div class="sw-u">انتباه</div></div><div class="sw"><div class="sw-c" style="background:#6dbf87"></div>
+      <div class="sw-n">green</div><div class="sw-h">#6dbf87</div><div class="sw-u">نجاح</div></div><div class="sw"><div class="sw-c" style="background:#c98b5c"></div>
+      <div class="sw-n">copper</div><div class="sw-h">#c98b5c</div><div class="sw-u">أكسنت</div></div><div class="sw"><div class="sw-c" style="background:#d4a961"></div>
+      <div class="sw-n">halo</div><div class="sw-h">#d4a961</div><div class="sw-u">ضوء</div></div></div>
+        </div>
+        <div class="panel">
+          <div class="panel-h">الخط</div>
+          <div class="typerows"><div class="typerow">
+      <span class="type-n">72</span>
+      <span class="type-sample" style="font-size:44px">العدّ التنازلي</span>
+      <span class="type-sz">85px</span>
+    </div><div class="typerow">
+      <span class="type-n">h1</span>
+      <span class="type-sample" style="font-size:52px">عنوان الصفحة</span>
+      <span class="type-sz">52px</span>
+    </div><div class="typerow">
+      <span class="type-n">h2</span>
+      <span class="type-sample" style="font-size:34px">عنوان القسم</span>
+      <span class="type-sz">34px</span>
+    </div><div class="typerow">
+      <span class="type-n">h3</span>
+      <span class="type-sample" style="font-size:26px">عنوان بطاقة</span>
+      <span class="type-sz">26px</span>
+    </div><div class="typerow">
+      <span class="type-n">b</span>
+      <span class="type-sample" style="font-size:17px">النص الأساسي</span>
+      <span class="type-sz">17px</span>
+    </div><div class="typerow">
+      <span class="type-n">s</span>
+      <span class="type-sample" style="font-size:13px">بيانات ثانوية</span>
+      <span class="type-sz">13px</span>
+    </div></div>
+        </div>
+        <div class="panel">
+          <div class="panel-h">المسافات والحواف</div>
+          <div class="spacing">
+            <div class="sp"><div class="sp-box" style="width:4px;height:4px"></div><span>4</span></div>
+            <div class="sp"><div class="sp-box" style="width:8px;height:8px"></div><span>8</span></div>
+            <div class="sp"><div class="sp-box" style="width:12px;height:12px"></div><span>12</span></div>
+            <div class="sp"><div class="sp-box" style="width:16px;height:16px"></div><span>16</span></div>
+            <div class="sp"><div class="sp-box" style="width:24px;height:24px"></div><span>24</span></div>
+            <div class="sp"><div class="sp-box" style="width:32px;height:32px"></div><span>32</span></div>
+            <div class="sp"><div class="sp-box" style="width:48px;height:48px"></div><span>48</span></div>
+          </div>
+        </div>
+      </div>
+    </div></div>
+    </div>
+    <div class="frame">
+      <div class="frame-h">
+        <span class="frame-n">11</span>
+        <div style="flex:1"><div class="frame-t">المكونات</div><div class="frame-d">القطع القابلة لإعادة الاستخدام</div></div>
+      </div>
+      <div class="frame-b">
+    <div class="screen">
+      <div class="bar"><span class="bmark"></span><span class="bname">Golden Touch · المكونات</span></div>
+      <div class="body">
+        <div class="page-h"><h1>المكونات</h1><span class="pc">القطع اللي بتتركب منها الشاشات</span></div>
+        <div class="comps">
+          <div class="comp">
+            <div class="comp-l">أزرار</div>
+            <div class="comp-b">
+              <button class="btn-primary">إجراء أساسي</button>
+              <button class="btn-ghost">ثانوي</button>
+            </div>
+          </div>
+          <div class="comp">
+            <div class="comp-l">شارات الحالة</div>
+            <div class="comp-b">
+              <span class="cflag flag-crit">متأخرة 3 أيام</span>
+              <span class="cflag flag-attn">مستحقة اليوم</span>
+              <span class="cflag flag-ok">مدفوع</span>
+              <span class="cflag flag-mute">بعد 12 يوم</span>
+            </div>
+          </div>
+          <div class="comp">
+            <div class="comp-l">حقل الإدخال</div>
+            <div class="comp-b"><div class="field">ابحث عن زبون</div></div>
+          </div>
+          <div class="comp">
+            <div class="comp-l">مربع الاختيار</div>
+            <div class="comp-b">
+              <span class="chk"></span>
+              <span class="chk done"></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div></div>
+    </div>
+</div>
+
+</body>
+</html>
