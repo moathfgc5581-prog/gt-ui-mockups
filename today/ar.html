@@ -12,122 +12,127 @@
   @font-face{font-family:'NotoAr';src:url('fonts/NotoSansArabic-700.woff2') format('woff2');font-weight:700;font-display:swap}
 
   :root{
-    --bg:#FBFBFD;
-    --card:#FFFFFF;
-    --ink:#1D1D1F;
-    --ink2:#6E6E73;
-    --ink3:#86868B;
-    --line:#EDEDF0;
-    --line2:#E5E5EA;
-    --red:#D70015;
-    --redBg:#FFF5F5;
-    --amber:#C93400;
-    --amberBg:#FFF9F2;
-    --green:#1D7A3E;
-    --greenBg:#F2FAF5;
+    --bg:#FBFBFD; --card:#FFF;
+    --ink:#1D1D1F; --ink2:#6E6E73; --ink3:#86868B;
+    --line:#EDEDF0; --line2:#E5E5EA;
+    --red:#D70015; --redBg:#FFF5F5;
+    --amber:#B25000; --amberBg:#FFF9F2;
+    --green:#1D7A3E; --greenBg:#F2FAF5;
     --blue:#0071E3;
     --radius:18px;
-    --radius-sm:12px;
   }
   *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
   html{-webkit-text-size-adjust:100%}
-  body{
-    background:var(--bg);
-    color:var(--ink);
-    font-family:'NotoAr',-apple-system,BlinkMacSystemFont,'SF Pro Text',system-ui,sans-serif;
-    font-size:17px;
-    line-height:1.5;
-    -webkit-font-smoothing:antialiased;
-    padding-bottom:env(safe-area-inset-bottom);
-  }
-  .wrap{max-width:1100px;margin:0 auto;padding:0 20px}
+  body{background:var(--bg);color:var(--ink);
+    font-family:'NotoAr',-apple-system,BlinkMacSystemFont,system-ui,sans-serif;
+    font-size:17px;line-height:1.5;-webkit-font-smoothing:antialiased;
+    padding-bottom:env(safe-area-inset-bottom)}
+  bdi{unicode-bidi:isolate}
+  .wrap{max-width:760px;margin:0 auto;padding:0 20px}
 
-  /* ═══ الرأس ═══ */
-  header{padding:28px 0 8px}
-  .brandrow{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
-  .brand{font-size:15px;font-weight:600;letter-spacing:-.01em;color:var(--ink)}
+  header{padding:30px 0 10px}
+  .top{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+  .brand{font-size:15px;font-weight:600;letter-spacing:-.01em}
   .brand span{color:var(--ink3);font-weight:400}
-  .stamp{font-size:12px;color:var(--ink3);letter-spacing:.01em}
-  h1{font-size:40px;font-weight:700;letter-spacing:-.025em;line-height:1.1;margin:22px 0 6px}
-  .lede{font-size:17px;color:var(--ink2);letter-spacing:-.01em}
+  .stamp{font-size:11.5px;color:var(--ink3)}
+  h1{font-size:38px;font-weight:700;letter-spacing:-.028em;line-height:1.12;margin:20px 0 8px}
+  .lede{font-size:17px;color:var(--ink2);letter-spacing:-.01em;line-height:1.5}
+  .lede b{color:var(--red);font-weight:600}
 
-  /* ═══ الأرقام ═══ */
-  .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:26px 0 10px}
-  .stat{background:var(--card);border-radius:var(--radius);padding:18px 18px 16px;border:1px solid var(--line)}
-  .stat .k{font-size:13.5px;color:var(--ink3);letter-spacing:-.005em;margin-bottom:6px}
-  .stat .v{font-size:28px;font-weight:600;letter-spacing:-.03em;line-height:1.1}
-  .stat .v small{font-size:14px;font-weight:500;color:var(--ink3);letter-spacing:0;margin-inline-start:2px}
-  .stat.alert{background:var(--redBg);border-color:#FFE0E0}
-  .stat.alert .v{color:var(--red)}
-  .stat.alert .k{color:#B33A3A}
+  /* ═══ الهيرو: رقم واحد كبير ═══ */
+  .hero{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    padding:26px 24px;margin:24px 0 10px;
+    display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
+  .hero-l{min-width:0}
+  .hero-r{text-align:end;flex-shrink:0}
+  .hero .k{font-size:13px;color:var(--ink3);letter-spacing:.01em;font-weight:500;margin-bottom:8px}
+  .hero .v{font-size:46px;font-weight:700;letter-spacing:-.045em;line-height:1;font-variant-numeric:tabular-nums}
+  .hero .v small{font-size:17px;font-weight:500;color:var(--ink3);letter-spacing:0;margin-inline-start:5px}
+  .hero .m{font-size:14px;color:var(--ink2);margin-top:10px}
+  .hero .m b{color:var(--ink);font-weight:600}
 
-  /* ═══ القسم ═══ */
-  .sec{margin-top:34px}
+  .mini{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:6px}
+  .mini .stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+  .mini .stat .k{font-size:12px;color:var(--ink3);margin-bottom:5px}
+  .mini .stat .v{font-size:20px;font-weight:600;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+  .mini .stat .v small{font-size:12px;font-weight:500;color:var(--ink3);margin-inline-start:2px}
+  .mini .stat.red{background:var(--redBg);border-color:#FFE0E0}
+  .mini .stat.red .k{color:#B33A3A} .mini .stat.red .v{color:var(--red)}
+
+  .sec{margin-top:32px}
   .sec-h{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:12px;padding:0 2px}
-  .sec-t{font-size:21px;font-weight:600;letter-spacing:-.02em}
+  .sec-t{font-size:21px;font-weight:600;letter-spacing:-.022em}
   .sec-c{font-size:13px;color:var(--ink3)}
 
   /* ═══ المهام ═══ */
-  .tasks{background:var(--card);border-radius:var(--radius);border:1px solid var(--line);overflow:hidden}
-  .task{display:flex;align-items:flex-start;gap:14px;padding:16px 18px;border-bottom:1px solid var(--line);transition:background .15s}
-  .task:last-child{border-bottom:0}
-  .task:active{background:#F5F5F7}
-  .dot{width:9px;height:9px;border-radius:50%;margin-top:8px;flex-shrink:0}
-  .dot.red{background:var(--red)}
-  .dot.amber{background:var(--amber)}
-  .dot.green{background:var(--green)}
+  .tasks{display:flex;flex-direction:column;gap:10px}
+  .task{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;
+    display:flex;align-items:flex-start;gap:13px;transition:border-color .15s}
+  .task.s3{border-inline-start:3px solid var(--red)}
+  .task.s2{border-inline-start:3px solid var(--amber)}
+  .task.s1{border-inline-start:3px solid var(--line2)}
   .task-body{flex:1;min-width:0}
-  .task-t{font-size:16px;font-weight:500;letter-spacing:-.01em;line-height:1.35}
-  .task-s{font-size:14px;color:var(--ink3);margin-top:3px;line-height:1.4}
-  .task-amt{font-size:16px;font-weight:600;letter-spacing:-.02em;white-space:nowrap;padding-top:1px}
-  .task-amt.red{color:var(--red)}
-  .task-amt.amber{color:var(--amber)}
-  .task.summary{background:#FAFAFC}
-  .task.summary .task-t{font-weight:600}
+  .task-t{font-size:16px;font-weight:600;letter-spacing:-.012em;line-height:1.35;margin-bottom:4px}
+  .task-t bdi{font-weight:600}
+  .task-s{font-size:13.5px;color:var(--ink3);line-height:1.45}
+  .task-right{text-align:center;flex-shrink:0}
+  .task-amt{font-size:16px;font-weight:600;letter-spacing:-.02em;white-space:nowrap;font-variant-numeric:tabular-nums}
+  .task-amt.red{color:var(--red)} .task-amt.amber{color:var(--amber)}
+  .act{display:inline-flex;align-items:center;gap:5px;margin-top:9px;padding:7px 13px;border-radius:999px;
+    background:var(--blue);color:#fff;font-size:13px;font-weight:600;text-decoration:none;transition:opacity .15s}
+  .act:active{opacity:.7}
 
   /* ═══ المناسبات ═══ */
+  .group-h{font-size:12px;font-weight:600;color:var(--ink3);letter-spacing:.04em;
+    margin:18px 0 8px;padding-inline-start:2px}
+  .group-h:first-child{margin-top:0}
   .events{background:var(--card);border-radius:var(--radius);border:1px solid var(--line);overflow:hidden}
-  .ev{display:grid;grid-template-columns:64px 1fr auto;gap:16px;align-items:center;padding:16px 18px;border-bottom:1px solid var(--line);transition:background .15s}
+  .ev{display:grid;grid-template-columns:56px 1fr auto;gap:14px;align-items:center;
+    padding:15px 18px;border-bottom:1px solid var(--line)}
   .ev:last-child{border-bottom:0}
-  .ev:active{background:#F5F5F7}
   .ev-date{text-align:center;border-inline-end:1px solid var(--line2);padding-inline-end:12px}
-  .ev-d{font-size:22px;font-weight:600;letter-spacing:-.03em;line-height:1}
-  .ev-m{font-size:12px;color:var(--ink3);margin-top:3px;letter-spacing:.02em}
+  .ev-d{font-size:21px;font-weight:600;letter-spacing:-.03em;line-height:1;font-variant-numeric:tabular-nums}
+  .ev-m{font-size:11px;color:var(--ink3);margin-top:4px;letter-spacing:.03em}
   .ev-main{min-width:0}
-  .ev-name{font-size:16px;font-weight:500;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .ev-meta{font-size:13px;color:var(--ink3);margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .ev-right{text-align:start;min-width:96px}
-  .ev-rem{font-size:16px;font-weight:600;letter-spacing:-.02em}
+  .ev-name{font-size:15.5px;font-weight:700;letter-spacing:-.012em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
+  .ev-meta{font-size:12.5px;color:var(--ink3);margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .ev-right{text-align:start;min-width:98px}
+  .ev-rem{font-size:15.5px;font-weight:600;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
   .ev-rem.zero{color:var(--green)}
-  .ev-tag{font-size:12px;font-weight:500;margin-top:4px;letter-spacing:.01em}
+  .ev-tag{font-size:11.5px;font-weight:600;margin-top:4px;white-space:nowrap}
   .ev-tag.overdue{color:var(--red)}
-  .ev-tag.urgent{color:var(--amber)}
-  .ev-tag.ok{color:var(--ink3)}
+  .ev-tag.due_today{color:var(--amber)}
+  .ev-tag.due_soon{color:var(--amber)}
+  .ev-tag.later{color:var(--ink3);font-weight:500}
   .ev-tag.paid{color:var(--green)}
 
-  /* ═══ الفوتر ═══ */
-  footer{margin-top:36px;padding:22px 0 40px;border-top:1px solid var(--line)}
-  .foot{font-size:12.5px;color:var(--ink3);line-height:1.8}
-  .foot b{color:var(--ink2);font-weight:500}
+  footer{margin-top:34px;padding:20px 0 40px;border-top:1px solid var(--line)}
+  .foot{font-size:12px;color:var(--ink3);line-height:1.75}
+  .foot b{color:var(--ink2);font-weight:600}
+  .warn{background:var(--amberBg);border:1px solid #F5E3D0;border-radius:12px;padding:12px 14px;
+    font-size:12.5px;color:#8A4B00;line-height:1.6;margin-top:14px}
 
-  /* ═══ موبايل ═══ */
   @media(max-width:640px){
     .wrap{padding:0 16px}
-    h1{font-size:32px;margin-top:18px}
+    h1{font-size:31px;margin-top:16px}
     .lede{font-size:15.5px}
-    .stats{grid-template-columns:1fr;gap:10px;margin-top:20px}
-    .stat{display:flex;align-items:center;justify-content:space-between;padding:15px 16px}
-    .stat .k{margin-bottom:0;font-size:14px}
-    .stat .v{font-size:22px}
+    .hero{padding:20px 18px}
+    .hero .v{font-size:36px}
     .sec-t{font-size:19px}
-    .ev{grid-template-columns:54px 1fr;gap:14px;position:relative;padding:15px 16px}
+    .task{padding:14px 15px;flex-wrap:wrap;gap:10px}
+    .task-body{width:100%}
+    .task-t{font-size:15.5px;line-height:1.4}
+    .task-s{font-size:13px;margin-top:2px}
+    .task-right{width:100%;display:flex;align-items:center;
+      justify-content:space-between;gap:10px;margin-top:2px;padding-top:9px;
+      border-top:1px solid var(--line)}
+    .task-amt{order:2;font-size:17px;font-weight:700}
+    .act{margin-top:0;padding:8px 16px;font-size:13.5px}
+    .ev{grid-template-columns:50px 1fr;gap:12px;padding:14px 16px}
     .ev-date{padding-inline-end:10px}
     .ev-d{font-size:19px}
-    .ev-right{grid-column:2;text-align:start;display:flex;align-items:baseline;gap:10px;min-width:0;margin-top:2px}
+    .ev-right{grid-column:2;display:flex;align-items:baseline;gap:9px;min-width:0;margin-top:3px;text-align:start}
     .ev-tag{margin-top:0}
-    .task{padding:15px 16px}
-    .task-amt{font-size:15px}
-    .foot{font-size:12px}
   }
   @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
@@ -135,7 +140,7 @@
 <body>
 <div class="wrap">
   <header>
-    <div class="brandrow">
+    <div class="top">
       <div class="brand">Golden Touch <span>· لوحة اليوم</span></div>
       <div class="stamp" id="stamp"></div>
     </div>
@@ -143,7 +148,8 @@
     <p class="lede" id="lede"></p>
   </header>
 
-  <section class="stats" id="stats"></section>
+  <section class="hero" id="hero"></section>
+  <section class="mini" id="mini"></section>
 
   <section class="sec">
     <div class="sec-h">
@@ -158,107 +164,108 @@
       <div class="sec-t">المناسبات الجاية</div>
       <div class="sec-c" id="evCount"></div>
     </div>
-    <div class="events" id="events"></div>
+    <div id="events"></div>
   </section>
 
-  <footer>
-    <div class="foot" id="foot"></div>
-  </footer>
+  <footer><div class="foot" id="foot"></div></footer>
 </div>
 
 <script>
-const MONTHS_AR = ['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
-const fmt = n => n.toLocaleString('en-US', {maximumFractionDigits:0});
-
-function arabicDate(iso){
-  const [y,m,d] = iso.split('-').map(Number);
-  return {d:d, m:MONTHS_AR[m-1], y:y};
-}
+const MON = ['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
+const fmt = n => Math.round(n).toLocaleString('en-US');
+const esc = s => (s||'').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const clip = (s, n) => {
+  s = (s||'').trim();
+  if (s.length <= n) return esc(s);
+  const cut = s.slice(0, n);
+  const sp = cut.lastIndexOf(' ');
+  return esc((sp > n*0.6 ? cut.slice(0, sp) : cut).replace(/[\-–,·]+$/, '').trim()) + '…';
+};
 
 async function go(){
-  const res = await fetch('src/data.json');
-  const D = await res.json();
+  const D = await (await fetch('src/data.json', {cache:'no-store'})).json();
   const T = D.totals;
 
   document.getElementById('stamp').textContent = D.generatedAtLocal;
 
-  // الليد
-  const overdueN = T.overdueCount;
+  // الليد — يقول الحقيقة
   const lede = document.getElementById('lede');
-  if(overdueN > 0){
-    lede.innerHTML = `${overdueN} دفعة نهائية متأخرة — مجموعها <b style="color:var(--red);font-weight:600">${fmt(T.overdueAmount)} درهم</b>. ابدأ فيها.`;
+  if (T.overdueCount > 0) {
+    lede.innerHTML = `${T.overdueCount} دفعات متأخرة عن موعدها — لازم تتواصل اليوم.`;
+  } else if (T.dueTodayCount > 0) {
+    lede.innerHTML = `ما في شي متأخر. في ${T.dueTodayCount} دفعة مستحقة اليوم.`;
   } else {
-    lede.textContent = `${T.events} مناسبة جاية — كل الدفعات منتظمة.`;
+    lede.textContent = 'كل الدفعات منتظمة.';
   }
 
-  // الإحصائيات
-  const stats = document.getElementById('stats');
-  stats.innerHTML = `
-    <div class="stat">
-      <div class="k">الباقي عليك تحصيله</div>
-      <div class="v">${fmt(T.remaining)} <small>درهم</small></div>
+  // الهيرو — رقم واحد كبير
+  document.getElementById('hero').innerHTML = `
+    <div class="hero-r">
+      <div class="k">لازم يدخل هالأسبوع</div>
+      <div class="v">${fmt(T.thisWeekAmount)} <small>درهم</small></div>
     </div>
-    <div class="stat alert">
-      <div class="k">متأخر</div>
-      <div class="v">${fmt(T.overdueAmount)} <small>درهم</small></div>
-    </div>
-    <div class="stat">
-      <div class="k">قيمة العقود الجاية</div>
-      <div class="v">${fmt(T.contractValue)} <small>درهم</small></div>
+    <div class="hero-l">
+      <div class="m"><b>${T.thisWeekCount}</b> مناسبات خلال 7 أيام<br>منها <b style="color:var(--red)">${T.overdueCount}</b> متأخرة عن موعدها</div>
     </div>`;
 
-  // المهام
-  const tasksEl = document.getElementById('tasks');
+  document.getElementById('mini').innerHTML = `
+    <div class="stat red"><div class="k">متأخر</div><div class="v">${fmt(T.overdueAmount)} <small>درهم</small></div></div>
+    <div class="stat"><div class="k">الباقي كله</div><div class="v">${fmt(T.remaining)} <small>درهم</small></div></div>`;
+
   document.getElementById('taskCount').textContent = `${D.tasks.length} بند`;
-  tasksEl.innerHTML = D.tasks.map(t => {
-    if(t.kind === 'summary_overdue'){
-      return `<div class="task summary">
-        <div class="dot red"></div>
-        <div class="task-body">
-          <div class="task-t">${t.title}</div>
-          <div class="task-s">${t.sub}</div>
-        </div>
-        <div class="task-amt red">${fmt(t.amount)}</div>
-      </div>`;
-    }
-    const cls = t.kind === 'payment_overdue' ? 'red' : 'amber';
-    return `<div class="task">
-      <div class="dot ${cls}"></div>
+  document.getElementById('tasks').innerHTML = D.tasks.map(t => {
+    const sev = t.severity || 1;
+    const amtCls = t.kind.includes('overdue') ? 'red' : (t.kind.includes('due') ? 'amber' : '');
+    const amt = t.amount ? `<div class="task-amt ${amtCls}">${fmt(t.amount)}</div>` : '';
+    const act = t.phone
+      ? `<a class="act" href="https://wa.me/${t.phone.replace(/[^\d]/g,'')}" target="_blank" rel="noopener">واتساب</a>`
+      : '';
+    return `<div class="task s${sev}">
       <div class="task-body">
-        <div class="task-t">${t.title}</div>
-        <div class="task-s">${t.sub}</div>
+        <div class="task-t">${esc(t.titleAr)}</div>
+        <div class="task-s">${esc(t.subAr)}</div>
       </div>
-      <div class="task-amt ${cls}">${fmt(t.amount)}</div>
+      <div class="task-right">${amt}${act}</div>
     </div>`;
   }).join('');
 
-  // المناسبات
-  const evEl = document.getElementById('events');
+  // المناسبات — مجمّعة
+  const groups = [
+    {h:'هالأسبوع', f:e => e.days <= 7},
+    {h:'الشهر الجاي', f:e => e.days > 7 && e.days <= 31},
+    {h:'لاحقاً', f:e => e.days > 31},
+  ];
   document.getElementById('evCount').textContent = `${D.events.length} مناسبة`;
-  evEl.innerHTML = D.events.map(e => {
-    const dt = arabicDate(e.date);
-    let tagCls = 'ok', tagTxt = `بعد ${e.days} يوم`;
-    if(e.remaining === 0){ tagCls='paid'; tagTxt='مدفوع كامل'; }
-    else if(e.overdue){ tagCls='overdue'; tagTxt=`متأخر ${Math.abs(e.daysToDue)} يوم`; }
-    else if(e.urgent){ tagCls='urgent'; tagTxt=`الدفع قبل ${e.daysToDue} يوم`; }
-    const remCls = e.remaining === 0 ? 'zero' : '';
-    return `<div class="ev">
-      <div class="ev-date"><div class="ev-d">${dt.d}</div><div class="ev-m">${dt.m}</div></div>
-      <div class="ev-main">
-        <div class="ev-name">${e.client}</div>
-        <div class="ev-meta">${e.location} · ${e.contractNo}</div>
-      </div>
-      <div class="ev-right">
-        <div class="ev-rem ${remCls}">${e.remaining===0?'—':fmt(e.remaining)}</div>
-        <div class="ev-tag ${tagCls}">${tagTxt}</div>
-      </div>
-    </div>`;
-  }).join('');
+  let html = '';
+  for (const g of groups) {
+    const list = D.events.filter(g.f);
+    if (!list.length) continue;
+    html += `<div class="group-h">${g.h} · ${list.length}</div><div class="events">`;
+    html += list.map(e => {
+      const [y,m,d] = e.date.split('-').map(Number);
+      const remCls = e.remaining === 0 ? 'zero' : '';
+      return `<div class="ev">
+        <div class="ev-date"><div class="ev-d">${d}</div><div class="ev-m">${MON[m-1]}</div></div>
+        <div class="ev-main">
+          <span class="ev-name"><bdi>${clip(e.client, 26)}</bdi></span>
+          <div class="ev-meta"><bdi>${e.location ? clip(e.location, 34) : 'مكان غير مسجّل'}</bdi> · <bdi>${esc(e.contractNo)}</bdi></div>
+        </div>
+        <div class="ev-right">
+          <div class="ev-rem ${remCls}">${e.remaining===0?'—':fmt(e.remaining)}</div>
+          <div class="ev-tag ${e.state}">${esc(e.tagAr)}</div>
+        </div>
+      </div>`;
+    }).join('');
+    html += `</div>`;
+  }
+  document.getElementById('events').innerHTML = html;
 
-  // الفوتر
+  // الفوتر — صادق
+  const unconfirmed = D.events.filter(e => e.collectedSource && e.collectedSource.includes('downPayment')).length;
   document.getElementById('foot').innerHTML =
-    `<b>المصدر:</b> ${D.source}<br>` +
-    `<b>ملاحظة:</b> ${D.note} · الباقي = العقد − الدفعة المدفوعة · الموعد النهائي = 7 أيام قبل العرس (حسب شروط العقد)`;
+    `<b>المصدر:</b> ${esc(D.source)} · ${esc(D.sourceAt)}<br>` +
+    `<b>الحساب:</b> الباقي = العقد − المحصّل فعلاً · الموعد النهائي = 7 أيام قبل العرس (شرط العقد)` +
+    (unconfirmed ? `<div class="warn"><b>تنبيه:</b> ${unconfirmed} عقود محصّلها مأخوذ من الدفعة الأولى وليس من الدفعات الفعلية — يحتاج تأكيد.</div>` : '');
 }
 go();
 </script>

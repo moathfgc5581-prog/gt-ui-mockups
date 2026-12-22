@@ -12,100 +12,127 @@
   @font-face{font-family:'NotoAr';src:url('fonts/NotoSansArabic-700.woff2') format('woff2');font-weight:700;font-display:swap}
 
   :root{
-    --bg:#FBFBFD; --card:#FFFFFF;
+    --bg:#FBFBFD; --card:#FFF;
     --ink:#1D1D1F; --ink2:#6E6E73; --ink3:#86868B;
     --line:#EDEDF0; --line2:#E5E5EA;
     --red:#D70015; --redBg:#FFF5F5;
-    --amber:#C93400; --amberBg:#FFF9F2;
-    --green:#1D7A3E;
+    --amber:#B25000; --amberBg:#FFF9F2;
+    --green:#1D7A3E; --greenBg:#F2FAF5;
+    --blue:#0071E3;
     --radius:18px;
   }
   *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
   html{-webkit-text-size-adjust:100%}
-  body{
-    background:var(--bg); color:var(--ink);
-    font-family:-apple-system,BlinkMacSystemFont,'SF Pro Display','Inter','Helvetica Neue',system-ui,sans-serif;
-    font-size:17px; line-height:1.5;
-    -webkit-font-smoothing:antialiased;
-    padding-bottom:env(safe-area-inset-bottom);
-  }
-  .wrap{max-width:1100px;margin:0 auto;padding:0 20px}
+  body{background:var(--bg);color:var(--ink);
+    font-family:'NotoAr',-apple-system,BlinkMacSystemFont,system-ui,sans-serif;
+    font-size:17px;line-height:1.5;-webkit-font-smoothing:antialiased;
+    padding-bottom:env(safe-area-inset-bottom)}
+  bdi{unicode-bidi:isolate}
+  .wrap{max-width:760px;margin:0 auto;padding:0 20px}
 
-  header{padding:28px 0 8px}
-  .brandrow{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+  header{padding:30px 0 10px}
+  .top{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
   .brand{font-size:15px;font-weight:600;letter-spacing:-.01em}
   .brand span{color:var(--ink3);font-weight:400}
-  .stamp{font-size:12px;color:var(--ink3)}
-  h1{font-size:44px;font-weight:700;letter-spacing:-.032em;line-height:1.06;margin:22px 0 8px}
-  .lede{font-size:18px;color:var(--ink2);letter-spacing:-.012em}
+  .stamp{font-size:11.5px;color:var(--ink3)}
+  h1{font-size:38px;font-weight:700;letter-spacing:-.028em;line-height:1.12;margin:20px 0 8px}
+  .lede{font-size:17px;color:var(--ink2);letter-spacing:-.01em;line-height:1.5}
+  .lede b{color:var(--red);font-weight:600}
 
-  .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:26px 0 10px}
-  .stat{background:var(--card);border-radius:var(--radius);padding:18px 18px 16px;border:1px solid var(--line)}
-  .stat .k{font-size:12.5px;color:var(--ink3);letter-spacing:.01em;margin-bottom:8px;text-transform:uppercase;font-weight:500}
-  .stat .v{font-size:29px;font-weight:600;letter-spacing:-.035em;line-height:1.1;font-variant-numeric:tabular-nums}
-  .stat .v small{font-size:14px;font-weight:500;color:var(--ink3);letter-spacing:0;margin-left:3px}
-  .stat.alert{background:var(--redBg);border-color:#FFE0E0}
-  .stat.alert .v{color:var(--red)}
-  .stat.alert .k{color:#B33A3A}
+  /* ═══ الهيرو: رقم واحد كبير ═══ */
+  .hero{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    padding:26px 24px;margin:24px 0 10px;
+    display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
+  .hero-l{min-width:0}
+  .hero-r{text-align:end;flex-shrink:0}
+  .hero .k{font-size:13px;color:var(--ink3);letter-spacing:.01em;font-weight:500;margin-bottom:8px}
+  .hero .v{font-size:46px;font-weight:700;letter-spacing:-.045em;line-height:1;font-variant-numeric:tabular-nums}
+  .hero .v small{font-size:17px;font-weight:500;color:var(--ink3);letter-spacing:0;margin-inline-start:5px}
+  .hero .m{font-size:14px;color:var(--ink2);margin-top:10px}
+  .hero .m b{color:var(--ink);font-weight:600}
 
-  .sec{margin-top:34px}
+  .mini{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:6px}
+  .mini .stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+  .mini .stat .k{font-size:12px;color:var(--ink3);margin-bottom:5px}
+  .mini .stat .v{font-size:20px;font-weight:600;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+  .mini .stat .v small{font-size:12px;font-weight:500;color:var(--ink3);margin-inline-start:2px}
+  .mini .stat.red{background:var(--redBg);border-color:#FFE0E0}
+  .mini .stat.red .k{color:#B33A3A} .mini .stat.red .v{color:var(--red)}
+
+  .sec{margin-top:32px}
   .sec-h{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:12px;padding:0 2px}
-  .sec-t{font-size:22px;font-weight:600;letter-spacing:-.024em}
+  .sec-t{font-size:21px;font-weight:600;letter-spacing:-.022em}
   .sec-c{font-size:13px;color:var(--ink3)}
 
-  .tasks{background:var(--card);border-radius:var(--radius);border:1px solid var(--line);overflow:hidden}
-  .task{display:flex;align-items:flex-start;gap:14px;padding:16px 18px;border-bottom:1px solid var(--line);transition:background .15s}
-  .task:last-child{border-bottom:0}
-  .task:active{background:#F5F5F7}
-  .dot{width:9px;height:9px;border-radius:50%;margin-top:8px;flex-shrink:0}
-  .dot.red{background:var(--red)} .dot.amber{background:var(--amber)}
+  /* ═══ المهام ═══ */
+  .tasks{display:flex;flex-direction:column;gap:10px}
+  .task{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;
+    display:flex;align-items:flex-start;gap:13px;transition:border-color .15s}
+  .task.s3{border-inline-start:3px solid var(--red)}
+  .task.s2{border-inline-start:3px solid var(--amber)}
+  .task.s1{border-inline-start:3px solid var(--line2)}
   .task-body{flex:1;min-width:0}
-  .task-t{font-size:16px;font-weight:500;letter-spacing:-.012em;line-height:1.35}
-  .task-s{font-size:13.5px;color:var(--ink3);margin-top:3px;line-height:1.4}
-  .task-amt{font-size:16px;font-weight:600;letter-spacing:-.02em;white-space:nowrap;padding-top:1px;font-variant-numeric:tabular-nums}
+  .task-t{font-size:16px;font-weight:600;letter-spacing:-.012em;line-height:1.35;margin-bottom:4px}
+  .task-t bdi{font-weight:600}
+  .task-s{font-size:13.5px;color:var(--ink3);line-height:1.45}
+  .task-right{text-align:center;flex-shrink:0}
+  .task-amt{font-size:16px;font-weight:600;letter-spacing:-.02em;white-space:nowrap;font-variant-numeric:tabular-nums}
   .task-amt.red{color:var(--red)} .task-amt.amber{color:var(--amber)}
-  .task.summary{background:#FAFAFC}
-  .task.summary .task-t{font-weight:600}
+  .act{display:inline-flex;align-items:center;gap:5px;margin-top:9px;padding:7px 13px;border-radius:999px;
+    background:var(--blue);color:#fff;font-size:13px;font-weight:600;text-decoration:none;transition:opacity .15s}
+  .act:active{opacity:.7}
 
+  /* ═══ المناسبات ═══ */
+  .group-h{font-size:12px;font-weight:600;color:var(--ink3);letter-spacing:.04em;
+    margin:18px 0 8px;padding-inline-start:2px}
+  .group-h:first-child{margin-top:0}
   .events{background:var(--card);border-radius:var(--radius);border:1px solid var(--line);overflow:hidden}
-  .ev{display:grid;grid-template-columns:64px 1fr auto;gap:16px;align-items:center;padding:16px 18px;border-bottom:1px solid var(--line);transition:background .15s}
+  .ev{display:grid;grid-template-columns:56px 1fr auto;gap:14px;align-items:center;
+    padding:15px 18px;border-bottom:1px solid var(--line)}
   .ev:last-child{border-bottom:0}
-  .ev:active{background:#F5F5F7}
-  .ev-date{text-align:center;border-right:1px solid var(--line2);padding-right:12px}
-  .ev-d{font-size:23px;font-weight:600;letter-spacing:-.03em;line-height:1;font-variant-numeric:tabular-nums}
-  .ev-m{font-size:11px;color:var(--ink3);margin-top:4px;letter-spacing:.05em;text-transform:uppercase;font-weight:500}
+  .ev-date{text-align:center;border-inline-end:1px solid var(--line2);padding-inline-end:12px}
+  .ev-d{font-size:21px;font-weight:600;letter-spacing:-.03em;line-height:1;font-variant-numeric:tabular-nums}
+  .ev-m{font-size:11px;color:var(--ink3);margin-top:4px;letter-spacing:.03em}
   .ev-main{min-width:0}
-  .ev-name{font-size:16px;font-weight:500;letter-spacing:-.012em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .ev-meta{font-size:13px;color:var(--ink3);margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .ev-right{text-align:right;min-width:104px}
-  .ev-rem{font-size:16px;font-weight:600;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+  .ev-name{font-size:15.5px;font-weight:700;letter-spacing:-.012em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
+  .ev-meta{font-size:12.5px;color:var(--ink3);margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .ev-right{text-align:start;min-width:98px}
+  .ev-rem{font-size:15.5px;font-weight:600;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
   .ev-rem.zero{color:var(--green)}
-  .ev-tag{font-size:11.5px;font-weight:500;margin-top:4px}
+  .ev-tag{font-size:11.5px;font-weight:600;margin-top:4px;white-space:nowrap}
   .ev-tag.overdue{color:var(--red)}
-  .ev-tag.urgent{color:var(--amber)}
-  .ev-tag.ok{color:var(--ink3)}
+  .ev-tag.due_today{color:var(--amber)}
+  .ev-tag.due_soon{color:var(--amber)}
+  .ev-tag.later{color:var(--ink3);font-weight:500}
   .ev-tag.paid{color:var(--green)}
 
-  footer{margin-top:36px;padding:22px 0 40px;border-top:1px solid var(--line)}
-  .foot{font-size:12.5px;color:var(--ink3);line-height:1.8}
-  .foot b{color:var(--ink2);font-weight:500}
+  footer{margin-top:34px;padding:20px 0 40px;border-top:1px solid var(--line)}
+  .foot{font-size:12px;color:var(--ink3);line-height:1.75}
+  .foot b{color:var(--ink2);font-weight:600}
+  .warn{background:var(--amberBg);border:1px solid #F5E3D0;border-radius:12px;padding:12px 14px;
+    font-size:12.5px;color:#8A4B00;line-height:1.6;margin-top:14px}
 
   @media(max-width:640px){
     .wrap{padding:0 16px}
-    h1{font-size:34px;margin-top:18px}
-    .lede{font-size:16px}
-    .stats{grid-template-columns:1fr;gap:10px;margin-top:20px}
-    .stat{display:flex;align-items:center;justify-content:space-between;padding:15px 16px}
-    .stat .k{margin-bottom:0;font-size:12px}
-    .stat .v{font-size:22px}
+    h1{font-size:31px;margin-top:16px}
+    .lede{font-size:15.5px}
+    .hero{padding:20px 18px}
+    .hero .v{font-size:36px}
     .sec-t{font-size:19px}
-    .ev{grid-template-columns:54px 1fr;gap:14px;position:relative;padding:15px 16px}
-    .ev-date{padding-right:10px}
-    .ev-d{font-size:20px}
-    .ev-right{grid-column:2;text-align:left;display:flex;align-items:baseline;gap:10px;min-width:0;margin-top:2px}
+    .task{padding:14px 15px;flex-wrap:wrap;gap:10px}
+    .task-body{width:100%}
+    .task-t{font-size:15.5px;line-height:1.4}
+    .task-s{font-size:13px;margin-top:2px}
+    .task-right{width:100%;display:flex;align-items:center;
+      justify-content:space-between;gap:10px;margin-top:2px;padding-top:9px;
+      border-top:1px solid var(--line)}
+    .task-amt{order:2;font-size:17px;font-weight:700}
+    .act{margin-top:0;padding:8px 16px;font-size:13.5px}
+    .ev{grid-template-columns:50px 1fr;gap:12px;padding:14px 16px}
+    .ev-date{padding-inline-end:10px}
+    .ev-d{font-size:19px}
+    .ev-right{grid-column:2;display:flex;align-items:baseline;gap:9px;min-width:0;margin-top:3px;text-align:start}
     .ev-tag{margin-top:0}
-    .task{padding:15px 16px}
-    .task-amt{font-size:15px}
   }
   @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
@@ -113,7 +140,7 @@
 <body>
 <div class="wrap">
   <header>
-    <div class="brandrow">
+    <div class="top">
       <div class="brand">Golden Touch <span>· Today</span></div>
       <div class="stamp" id="stamp"></div>
     </div>
@@ -121,7 +148,8 @@
     <p class="lede" id="lede"></p>
   </header>
 
-  <section class="stats" id="stats"></section>
+  <section class="hero" id="hero"></section>
+  <section class="mini" id="mini"></section>
 
   <section class="sec">
     <div class="sec-h">
@@ -136,7 +164,7 @@
       <div class="sec-t">Upcoming events</div>
       <div class="sec-c" id="evCount"></div>
     </div>
-    <div class="events" id="events"></div>
+    <div id="events"></div>
   </section>
 
   <footer><div class="foot" id="foot"></div></footer>
@@ -144,55 +172,100 @@
 
 <script>
 const MON = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
-const fmt = n => n.toLocaleString('en-US',{maximumFractionDigits:0});
+const fmt = n => Math.round(n).toLocaleString('en-US');
+const esc = s => (s||'').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const clip = (s, n) => {
+  s = (s||'').trim();
+  if (s.length <= n) return esc(s);
+  const cut = s.slice(0, n);
+  const sp = cut.lastIndexOf(' ');
+  return esc((sp > n*0.6 ? cut.slice(0, sp) : cut).replace(/[\-–,·]+$/, '').trim()) + '…';
+};
 
 async function go(){
-  const D = await (await fetch('src/data.json')).json();
+  const D = await (await fetch('src/data.json', {cache:'no-store'})).json();
   const T = D.totals;
 
   document.getElementById('stamp').textContent = D.generatedAtLocal;
 
+  // الليد — يقول الحقيقة
   const lede = document.getElementById('lede');
-  if(T.overdueCount > 0){
-    lede.innerHTML = `${T.overdueCount} final payments overdue — <b style="color:var(--red);font-weight:600">AED ${fmt(T.overdueAmount)}</b> in total. Start here.`;
+  if (T.overdueCount > 0) {
+    lede.innerHTML = `<b>${T.overdueCount}</b> payments past their due date — reach out today.`;
+  } else if (T.dueTodayCount > 0) {
+    lede.innerHTML = `Nothing overdue. <b>${T.dueTodayCount}</b> payment due today.`;
   } else {
-    lede.textContent = `${T.events} upcoming events — all payments on track.`;
+    lede.textContent = 'All payments on track.';
   }
 
-  document.getElementById('stats').innerHTML = `
-    <div class="stat"><div class="k">Outstanding</div><div class="v">${fmt(T.remaining)} <small>AED</small></div></div>
-    <div class="stat alert"><div class="k">Overdue</div><div class="v">${fmt(T.overdueAmount)} <small>AED</small></div></div>
-    <div class="stat"><div class="k">Contract value ahead</div><div class="v">${fmt(T.contractValue)} <small>AED</small></div></div>`;
+  // الهيرو — رقم واحد كبير
+  document.getElementById('hero').innerHTML = `
+    <div class="hero-r">
+      <div class="k">Due to come in this week</div>
+      <div class="v">${fmt(T.thisWeekAmount)} <small>AED</small></div>
+    </div>
+    <div class="hero-l">
+      <div class="m"><b>${T.thisWeekCount}</b> events within 7 days<br><b style="color:var(--red)">${T.overdueCount}</b> of them overdue</div>
+    </div>`;
+
+  document.getElementById('mini').innerHTML = `
+    <div class="stat red"><div class="k">Overdue</div><div class="v">${fmt(T.overdueAmount)} <small>AED</small></div></div>
+    <div class="stat"><div class="k">Total outstanding</div><div class="v">${fmt(T.remaining)} <small>AED</small></div></div>`;
 
   document.getElementById('taskCount').textContent = `${D.tasks.length} items`;
-  document.getElementById('tasks').innerHTML = D.tasks.map(t=>{
-    const cls = t.kind==='payment_overdue' ? 'red' : (t.kind==='payment_due_soon' ? 'amber' : 'red');
-    const isSum = t.kind==='summary_overdue';
-    return `<div class="task${isSum?' summary':''}"><div class="dot ${cls}"></div>
-      <div class="task-body"><div class="task-t">${t.titleEn}</div>
-      <div class="task-s">${t.subEn}</div></div>
-      <div class="task-amt ${cls}">${fmt(t.amount)}</div></div>`;
-  }).join('');
-
-  document.getElementById('evCount').textContent = `${D.events.length} events`;
-  document.getElementById('events').innerHTML = D.events.map(e=>{
-    const [y,m,d] = e.date.split('-').map(Number);
-    let tagCls='ok', tagTxt=`in ${e.days} days`;
-    if(e.remaining===0){ tagCls='paid'; tagTxt='Paid in full'; }
-    else if(e.overdue){ tagCls='overdue'; tagTxt=`${Math.abs(e.daysToDue)}d overdue`; }
-    else if(e.urgent){ tagCls='urgent'; tagTxt=`due in ${e.daysToDue}d`; }
-    return `<div class="ev">
-      <div class="ev-date"><div class="ev-d">${d}</div><div class="ev-m">${MON[m-1]}</div></div>
-      <div class="ev-main"><div class="ev-name">${e.client}</div>
-      <div class="ev-meta">${e.location} · ${e.contractNo}</div></div>
-      <div class="ev-right"><div class="ev-rem ${e.remaining===0?'zero':''}">${e.remaining===0?'—':fmt(e.remaining)}</div>
-      <div class="ev-tag ${tagCls}">${tagTxt}</div></div>
+  document.getElementById('tasks').innerHTML = D.tasks.map(t => {
+    const sev = t.severity || 1;
+    const amtCls = t.kind.includes('overdue') ? 'red' : (t.kind.includes('due') ? 'amber' : '');
+    const amt = t.amount ? `<div class="task-amt ${amtCls}">${fmt(t.amount)}</div>` : '';
+    const act = t.phone
+      ? `<a class="act" href="https://wa.me/${t.phone.replace(/[^\d]/g,'')}" target="_blank" rel="noopener">WhatsApp</a>`
+      : '';
+    return `<div class="task s${sev}">
+      <div class="task-body">
+        <div class="task-t"><bdi>${esc(t.titleEn)}</bdi></div>
+        <div class="task-s"><bdi>${esc(t.subEn)}</bdi></div>
+      </div>
+      <div class="task-right">${amt}${act}</div>
     </div>`;
   }).join('');
 
+  // المناسبات — مجمّعة
+  const groups = [
+    {h:'This week', f:e => e.days <= 7},
+    {h:'Next month', f:e => e.days > 7 && e.days <= 31},
+    {h:'Later', f:e => e.days > 31},
+  ];
+  document.getElementById('evCount').textContent = `${D.events.length} events`;
+  let html = '';
+  for (const g of groups) {
+    const list = D.events.filter(g.f);
+    if (!list.length) continue;
+    html += `<div class="group-h">${g.h} · ${list.length}</div><div class="events">`;
+    html += list.map(e => {
+      const [y,m,d] = e.date.split('-').map(Number);
+      const remCls = e.remaining === 0 ? 'zero' : '';
+      return `<div class="ev">
+        <div class="ev-date"><div class="ev-d">${d}</div><div class="ev-m">${MON[m-1]}</div></div>
+        <div class="ev-main">
+          <span class="ev-name"><bdi>${clip(e.client, 26)}</bdi></span>
+          <div class="ev-meta"><bdi>${e.location ? clip(e.location, 34) : 'مكان غير مسجّل'}</bdi> · <bdi>${esc(e.contractNo)}</bdi></div>
+        </div>
+        <div class="ev-right">
+          <div class="ev-rem ${remCls}">${e.remaining===0?'—':fmt(e.remaining)}</div>
+          <div class="ev-tag ${e.state}">${esc(e.tagEn)}</div>
+        </div>
+      </div>`;
+    }).join('');
+    html += `</div>`;
+  }
+  document.getElementById('events').innerHTML = html;
+
+  // الفوتر — صادق
+  const unconfirmed = D.events.filter(e => e.collectedSource && e.collectedSource.includes('downPayment')).length;
   document.getElementById('foot').innerHTML =
-    `<b>Source:</b> Live CRM query · crm_list_records (contracts) · 22/12/2026 04:40<br>` +
-    `<b>Note:</b> Every figure comes from a real CRM contract · Balance = contract − deposit paid · Due date = 7 days before the event (per contract terms)`;
+    `<b>Source:</b> Live CRM · crm_list_records (contracts) · ${esc(D.sourceAt)}<br>` +
+    `<b>Method:</b> Balance = contract − actually collected · Due date = 7 days before the event (contract term)` +
+    (unconfirmed ? `<div class="warn"><b>Note:</b> ${unconfirmed} contracts use the first deposit rather than actual collections — needs confirmation.</div>` : '');
 }
 go();
 </script>
