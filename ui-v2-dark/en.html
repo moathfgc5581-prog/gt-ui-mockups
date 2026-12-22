@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<title>Golden Touch — Today</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="theme.css">
+</head>
+<body>
+<div class="amb"></div>
+
+<header class="topbar">
+  <div class="brand">
+    <div class="mark">GT</div>
+    <div class="name">Golden Touch <span>· Today</span></div>
+  </div>
+  <div class="spacer"></div>
+  <span class="pill live" aria-hidden="true">Live source</span>
+  <a class="pill" href="curtain.html">Week ↗</a>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <h1>What to do <span class="dim">today</span></h1>
+    <p class="lede" id="lede"></p>
+  </section>
+
+  <div class="cols">
+    <section>
+      <div class="figure">
+        <div>
+          <div class="k">Still owed to you</div>
+          <div class="v" id="outTotal"></div>
+        </div>
+        <div class="side">
+          <div class="n red" id="outCount"></div>
+          <div class="l" id="outCountLabel">overdue payments</div>
+        </div>
+      </div>
+
+      <div class="stats" id="stats"></div>
+
+      <div class="sec">
+        <h2>Start here</h2>
+        <span class="meta" id="focusMeta"></span>
+      </div>
+      <div id="focus"></div>
+
+      <div class="sec">
+        <h2>Tasks</h2>
+        <span class="meta" id="taskMeta"></span>
+      </div>
+      <div class="list" id="tasks"></div>
+    </section>
+
+    <aside>
+      <a class="alllink" href="events.html" id="allLink"></a>
+    </aside>
+  </div>
+
+  <div class="foot" id="foot"></div>
+</main>
+
+<nav class="nav">
+  <a class="on" href="index.html"><span id="nav1"></span>Today</a>
+  <a href="curtain.html"><span id="nav2"></span>Week</a>
+  <a href="events.html"><span id="nav3"></span>Events</a>
+</nav>
+
+<script src="scripts/app.js"></script>
+<script>
+(async function () {
+  const D = await fetch('data/live-snapshot.json').then(r => r.json());
+  const N = GT.num, E = GT.esc, t = D.tasks, tot = D.totals;
+
+  document.getElementById('nav1').innerHTML = GT.ico.check;
+  document.getElementById('nav2').innerHTML = GT.ico.cal;
+  document.getElementById('nav3').innerHTML = GT.ico.grid;
+  document.getElementById('allLink').innerHTML =
+    '<span class="al-t">All events</span>' +
+    '<span class="al-s">' + N(D.events.length) + ' events · ' + N(D.totals.remaining) + ' AED outstanding</span>' +
+    '<span class="al-arrow">↗</span>';
+
+  /* ── hero lede: who + what, one sentence ── */
+  const first = t[0];
+  const d0 = first ? first.days : 0;
+  document.getElementById('lede').innerHTML =
+    'Next wedding in ' + d0 + ' days — <b>start with what is overdue</b>, the rest can wait.';
+
+  /* ── the one number ── */
+  document.getElementById('outTotal').innerHTML = N(tot.remaining) + ' <small>AED</small>';
+  document.getElementById('outCount').textContent = N(tot.overdueCount);
+  const oc = tot.overdueCount;
+  document.getElementById('outCountLabel').textContent = oc === 1 ? 'overdue payment' : 'overdue payments';
+
+  /* ── stats ── */
+  document.getElementById('stats').innerHTML = [
+    { k: 'Contract value', v: N(tot.contractValue), s: 'AED' },
+    { k: 'Collected', v: N(tot.collected), s: 'AED', c: 'is-green' },
+    { k: 'Overdue', v: N(tot.overdueAmount), s: 'AED', c: 'is-red' },
+  ].map(x => `<div class="stat ${x.c || ''}"><div class="k">${x.k}</div><div class="v">${x.v}<small>${x.s}</small></div></div>`).join('');
+
+  /* ── focus: the single most urgent item ── */
+  document.getElementById('focusMeta').textContent = t.length ? '' : 'خلصت كل شي';
+  if (first) {
+    document.getElementById('focus').innerHTML = `
+      <div class="focus" data-focus>
+        <div class="head"><span class="flag">Overdue</span><span class="meta" style="font-size:12px;color:var(--ink-3)">Priority 1</span></div>
+        <div class="mid">
+          <div>
+            <div class="who">${GT.bdi(first.client)}</div>
+            <div class="when">Wedding in ${first.days} days · ${E(first.subEn.split('·')[2] || '')}</div>
+          </div>
+          <div class="big">${N(first.amount)}<small>AED</small></div>
+        </div>
+        <div class="acts">
+          <button class="btn wa" data-wa="${E(first.phone)}">${GT.ico.wa} WhatsApp</button>
+          <button class="btn" data-call="${E(first.phone)}">Call</button>
+          <button class="btn" data-copy="${E(first.phone)}">Copy number</button>
+        </div>
+      </div>`;
+  }
+
+  /* ── task list (rest, excluding the focus card) ── */
+  const rest = t.slice(1);
+  document.getElementById('taskMeta').textContent = rest.length ? N(rest.length) + ' tasks' : '';
+  document.getElementById('tasks').innerHTML = rest.length
+    ? rest.map(x => `
+      <div class="row ${x.severity === 3 ? 'wa' : ''}" data-row>
+        <div class="lead">
+          <div class="name">${GT.bdi(x.client)}</div>
+          <div class="sub">${E(x.subEn)}</div>
+        </div>
+        <div class="amt ${x.severity === 3 ? 'red' : 'amber'}">${N(x.amount)}<small>AED</small></div>
+        <button class="go wa-go" data-wa="${E(x.phone)}">${GT.ico.wa}<span>WhatsApp</span></button>
+      </div>`).join('')
+    : `<div class="empty">No other tasks today.</div>`;
+
+
+  /* ── footer: honest provenance ── */
+  document.getElementById('foot').innerHTML =
+    `Live <bdi dir="ltr">CRM</bdi> figures · <bdi dir="ltr">${E(D.sourceAt)}</bdi> · <bdi dir="ltr">AED</bdi>`;
+
+  /* ── interactions ── */
+  document.addEventListener('click', (ev) => {
+    const wa = ev.target.closest('[data-wa]');
+    if (wa) {
+      const phone = wa.getAttribute('data-wa').replace(/[^0-9]/g, '');
+      window.location.href = 'https://wa.me/' + phone;
+      return;
+    }
+    const cl = ev.target.closest('[data-call]');
+    if (cl) { window.location.href = 'tel:' + cl.getAttribute('data-call'); return; }
+    const cp = ev.target.closest('[data-copy]');
+    if (cp) {
+      const phone = cp.getAttribute('data-copy');
+      if (navigator.clipboard) navigator.clipboard.writeText(phone);
+      GT.toast('انتسخ الرقم ' + phone, null, null);
+      return;
+    }
+    const row = ev.target.closest('[data-ev]');
+    if (row) {
+      const e = JSON.parse(row.getAttribute('data-ev'));
+      const pct = e.total ? Math.round((e.collected / e.total) * 100) : 0;
+      const R = 34, C = 2 * Math.PI * R;
+      GT.openSheet(`
+        <h3>${GT.bdi(e.client)}</h3>
+        <div class="ring">
+          <svg width="88" height="88" viewBox="0 0 88 88" aria-hidden="true">
+            <circle cx="44" cy="44" r="${R}" fill="none" stroke="rgba(255,255,255,.10)" stroke-width="7"/>
+            <circle cx="44" cy="44" r="${R}" fill="none" stroke="var(--green)" stroke-width="7"
+              stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${C - (C * pct) / 100}"
+              transform="rotate(-90 44 44)"/>
+            <text x="44" y="49" text-anchor="middle" font-size="17" font-weight="700" fill="#F5F5F7"
+              font-family="-apple-system,system-ui,sans-serif">${pct}%</text>
+          </svg>
+          <div class="ring-t"><b>Collected AED ${N(e.collected)}</b>of AED ${N(e.total)}</div>
+        </div>
+        <div class="kvs">
+          <div class="kv"><div class="k">Event date</div><div class="v num">${e.date}</div></div>
+          <div class="kv"><div class="k">Venue</div><div class="v">${E(e.location || 'مكان غير مسجّل')}</div></div>
+          <div class="kv"><div class="k">Contract</div><div class="v num">${E(e.contractNo)}</div></div>
+          <div class="kv"><div class="k">Outstanding</div><div class="v num" style="color:var(--red)">${N(e.remaining)} AED</div></div>
+        </div>
+        <div class="acts"><button class="btn primary" onclick="GT.closeSheet()">Done</button></div>
+      `);
+    }
+  });
+
+  /* mark focus card done → simple demo state */
+  document.addEventListener('click', (ev) => {
+    const f = ev.target.closest('[data-focus] [data-copy]');
+  });
+})();
+</script>
+</body>
+</html>

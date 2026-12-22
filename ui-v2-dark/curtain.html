@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<title>جولدن تتش — الأسبوع</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="theme.css">
+</head>
+<body>
+<div class="amb"></div>
+
+<header class="topbar">
+  <div class="brand">
+    <div class="mark">GT</div>
+    <div class="name">جولدن تتش <span>· الأسبوع</span></div>
+  </div>
+  <div class="spacer"></div>
+  <span class="pill live">مصدر حي</span>
+  <a class="pill" href="index.html">اليوم ↗</a>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    
+    <h1>وين الفلوس <span class="dim">والوقت</span></h1>
+    <p class="lede" id="lede"></p>
+  </section>
+
+  <div class="stats" id="stats"></div>
+
+  <div class="sec">
+    <h2>حسب الشهر</h2>
+    <span class="meta" id="mMeta"></span>
+  </div>
+  <div id="months"></div>
+
+
+  <div class="foot" id="foot"></div>
+</main>
+
+<nav class="nav">
+  <a href="index.html"><span id="nav1"></span>اليوم</a>
+  <a class="on" href="curtain.html"><span id="nav2"></span>الأسبوع</a>
+  <a href="events.html"><span id="nav3"></span>المناسبات</a>
+</nav>
+
+<script src="scripts/app.js"></script>
+<script>
+(async function () {
+  const D = await fetch('data/live-snapshot.json').then(r => r.json());
+  const N = GT.num, E = GT.esc, tot = D.totals, ev = D.events;
+  document.getElementById('nav1').innerHTML = GT.ico.check;
+  document.getElementById('nav2').innerHTML = GT.ico.cal;
+  document.getElementById('nav3').innerHTML = GT.ico.grid;
+
+  document.getElementById('lede').innerHTML =
+    '<b>' + N(tot.events) + ' مناسبة</b> قدامك · <b>' + N(tot.remaining) + ' درهم</b> باقي عليك — ' +
+    'اكبس على أي شهر تشوف تفاصيله.';
+
+  document.getElementById('stats').innerHTML = [
+    { k: 'قيمة العقود', v: N(tot.contractValue), s: 'درهم' },
+    { k: 'المدفوع', v: N(tot.collected), s: 'درهم', c: 'is-green' },
+    { k: 'الباقي', v: N(tot.remaining), s: 'درهم', c: 'is-blue' },
+  ].map(x => `<div class="stat ${x.c || ''}"><div class="k">${x.k}</div><div class="v">${x.v}<small>${x.s}</small></div></div>`).join('');
+
+  const months = GT.bars(ev, 'ar');
+  document.getElementById('mMeta').textContent = N(months.length) + ' شهر';
+  document.getElementById('months').innerHTML = months.map(m => {
+    const pt = m.total ? Math.round((m.paid / m.total) * 100) : 0;
+    const ot = 100 - pt;
+    return `
+    <div class="month" data-month="${m.key}">
+      <div class="mh">
+        <div class="t">${GT.monthLabel(m.key, 'ar')}</div>
+        <div class="s">${N(m.count)} مناسبة · ${N(m.total)} درهم</div>
+      </div>
+      <div class="track"><div class="tp" style="width:${pt}%"></div><div class="to" style="width:${ot}%"></div></div>
+      <div class="mpay">
+        <span><span class="dot g"></span>محصّل <b>${N(m.paid)}</b></span>
+        <span><span class="dot o"></span>باقي <b>${N(m.out)}</b></span>
+      </div>
+      <div class="mlist">
+        ${m.list.map(e => {
+          const dm = GT.dayMonth(e.date);
+          return `<div class="ev" data-ev='${JSON.stringify({ client: e.client, date: e.date, total: e.total, collected: e.collected, remaining: e.remaining, location: e.location, contractNo: e.contractNo, state: e.state, tagAr: e.tagAr, phone: e.phone })}'>
+            <div class="date"><div class="d">${dm.d}</div><div class="m">${GT.D.ar[dm.m]}</div></div>
+            <div class="body">
+              <div class="who">${GT.bdi(e.client)}</div>
+              <div class="where">${E(e.location || 'مكان غير مسجّل')}</div>
+            </div>
+            <div class="money">
+              <div class="out">${N(e.remaining)}</div>
+              <div class="of">باقي من ${N(e.total)}</div>
+              <span class="tag ${e.state}">${E(e.tagAr)}</span>
+            </div>
+          </div>`;
+        }).join('')}
+      </div>
+    </div>`;
+  }).join('');
+
+  document.getElementById('foot').innerHTML =
+    `أرقام حيّة من <bdi dir="ltr">CRM</bdi> · <bdi dir="ltr">${E(D.sourceAt)}</bdi> · <bdi dir="ltr">AED</bdi>`;
+
+  document.addEventListener('click', (ev2) => {
+    const row = ev2.target.closest('[data-ev]');
+    if (row) {
+      const e = JSON.parse(row.getAttribute('data-ev'));
+      const pct = e.total ? Math.round((e.collected / e.total) * 100) : 0;
+      GT.openSheet(`
+        <h3>${GT.bdi(e.client)}</h3>
+        <div class="kvs">
+          <div class="kv"><div class="k">تاريخ العرس</div><div class="v num">${e.date}</div></div>
+          <div class="kv"><div class="k">المكان</div><div class="v">${E(e.location || 'مكان غير مسجّل')}</div></div>
+          <div class="kv"><div class="k">العقد</div><div class="v num">${E(e.contractNo)}</div></div>
+          <div class="kv"><div class="k">قيمة العقد</div><div class="v num">${N(e.total)} درهم</div></div>
+          <div class="kv"><div class="k">المدفوع (${pct}%)</div><div class="v num" style="color:var(--green)">${N(e.collected)} درهم</div></div>
+          <div class="kv"><div class="k">الباقي</div><div class="v num" style="color:var(--red)">${N(e.remaining)} درهم</div></div>
+        </div>
+        <div class="acts">
+          ${e.phone ? `<button class="btn wa" data-wa="${E(e.phone)}">${GT.ico.wa} واتساب</button>` : ''}
+          <button class="btn primary" onclick="GT.closeSheet()">تم</button>
+        </div>
+      `);
+      ev2.stopPropagation();
+      return;
+    }
+    const wa = ev2.target.closest('[data-wa]');
+    if (wa) {
+      window.location.href = 'https://wa.me/' + wa.getAttribute('data-wa').replace(/[^0-9]/g, '');
+    }
+  });
+})();
+</script>
+</body>
+</html>
